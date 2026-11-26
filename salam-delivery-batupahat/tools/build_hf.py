@@ -84,7 +84,7 @@ def caps(prefix, groups):
 CAP_JS = """
     QA('.cap-%(p)s').forEach((g) => {
       const s = +g.dataset.s, e = +g.dataset.e;
-      tl.fromTo(g, { opacity: 0, y: 18, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.16, ease: 'power3.out' }, Math.max(0, s - 0.06));
+      tl.fromTo(g, { opacity: 0, y: 18, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.16, ease: 'power3.out' }, s);
       g.querySelectorAll('.w').forEach((w) => {
         const t = +w.dataset.t;
         if (w.classList.contains('g')) {
