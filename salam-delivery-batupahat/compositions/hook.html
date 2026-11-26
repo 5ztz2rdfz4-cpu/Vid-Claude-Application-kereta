@@ -1,0 +1,82 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;color:#fff;}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;}
+.wrap{position:absolute;inset:0;overflow:hidden;}
+.brand{position:absolute;left:56px;top:176px;display:flex;align-items:center;gap:14px;opacity:.95;}
+.brand img{height:44px;width:auto;}
+.brand .bt{display:flex;flex-direction:column;line-height:1;}
+.brand .bt b{font-weight:900;font-size:22px;letter-spacing:.22em;}
+.brand .bt span{font-weight:600;font-size:12px;letter-spacing:.42em;color:#cfcfcf;margin-top:4px;}
+.shade-b{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.55) 55%,rgba(8,8,10,.8) 100%);}
+.shade-t{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(8,8,10,.62) 0%,rgba(8,8,10,0) 100%);}
+.caps{position:absolute;left:120px;right:250px;top:1000px;height:248px;}
+.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:60px;line-height:1.12;letter-spacing:-.01em;opacity:0;text-shadow:0 4px 22px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.5);}
+.cap .w{display:inline-block;color:rgba(255,255,255,.55);margin:0 .06em;}
+.gold{background:linear-gradient(180deg,#F6DDA0 0%,#E3B868 45%,#B8863C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:1.5px solid rgba(227,184,104,.7);border-radius:999px;font-weight:800;font-size:27px;letter-spacing:.18em;color:#E3B868;background:rgba(14,14,17,.55);}
+.card{background:rgba(16,16,19,.78);border:1.5px solid rgba(227,184,104,.38);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+
+.hk-txt{position:absolute;left:120px;right:180px;top:320px;}
+.hk-l{font-weight:800;font-size:70px;line-height:1.02;letter-spacing:-.02em;text-shadow:0 6px 30px rgba(0,0,0,.45);}
+.hk-big{font-weight:900;font-size:150px;line-height:.92;letter-spacing:-.03em;margin:10px 0 14px;}
+.hk-q{position:absolute;left:0;right:0;top:110px;}
+.hk-a{position:absolute;left:0;right:0;top:110px;opacity:0;}
+
+.hk-route{display:flex;align-items:center;gap:16px;margin-top:28px;font-weight:800;font-size:28px;letter-spacing:.12em;}
+.hk-route .ln{position:relative;width:220px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;}
+.hk-route .ln i{position:absolute;inset:0;background:linear-gradient(90deg,#B8863C,#F6DDA0);border-radius:4px;transform-origin:left center;}
+.hk-route em{font-style:normal;color:#E3B868;}
+.hk-km{margin-top:18px;font-weight:700;font-size:28px;color:#d9d9d9;letter-spacing:.06em;}
+.hk-dim{position:absolute;inset:0;background:rgba(8,8,10,.38);}
+</style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="4.4" >
+    <div class="wrap" id="hk-cam">
+      <video id="hk-v" class="clip full" data-start="0" data-duration="4.4" data-track-index="0" src="assets/video/hook_hwy.mp4" muted playsinline></video>
+    </div>
+    <div class="hk-dim"></div>
+    <div class="shade-t"></div><div class="shade-b"></div>
+    <div class="brand" data-layout-ignore><img src="assets/img/mark_dark.png" alt=""><div class="bt"><b>SALAM</b><span>AUTOMOBILE</span></div></div>
+    <div class="hk-txt">
+      <div class="chip" id="hk-chip"><svg viewBox="0 0 64 32" width="34" height="17"><path d="M6 22c0-3 1.5-5 4.5-5.6l8.5-1.8 7-6.2c1.4-1.2 3.1-1.9 5-1.9h11.5c2 0 3.9.8 5.2 2.3l5.3 5.6 4.4.9c2.6.5 4.6 2.8 4.6 5.5V24c0 1.1-.9 2-2 2h-3.2a6 6 0 0 0-11.6 0H24.8a6 6 0 0 0-11.6 0H8c-1.1 0-2-.9-2-2z" fill="#E3B868"/><circle cx="19" cy="26" r="4.2" fill="#E3B868"/><circle cx="47" cy="26" r="4.2" fill="#E3B868"/><path d="M28 10.5l-5.3 4.7h12.3V9.2h-3.7c-1.2 0-2.4.5-3.3 1.3zM38 9.2v6h11.5l-4.3-4.5c-.9-.9-2-1.5-3.3-1.5z" fill="#0d0d0f" opacity=".55"/></svg>DELIVERY DAY</div>
+      <div class="hk-q" id="hk-q">
+        <div class="hk-l" id="hk-l1">Customer di</div>
+        <div class="hk-big gold" id="hk-l2">BATU<br>PAHAT,</div>
+        <div class="hk-l" id="hk-l3">kereta di <span class="gold">KL?</span></div>
+      </div>
+      <div class="hk-a" id="hk-a">
+        <div class="hk-l" id="hk-a1">Takpe.</div>
+        <div class="hk-big gold" id="hk-a2">KAMI<br>HANTAR</div>
+        <div class="hk-l" id="hk-a3">sampai depan rumah.</div>
+        <div class="hk-route" id="hk-route">KL<span class="ln"><i id="hk-ln"></i></span><em>BATU PAHAT</em></div>
+        <div class="hk-km" id="hk-km">±250 KM · 1 PERJALANAN</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+    const tl = gsap.timeline({ paused: true });
+    const Q = (s) => document.querySelector(s);
+    const QA = (s) => Array.from(document.querySelectorAll(s));
+
+    // frame 0 already reads (thumbnail); a slow push on the footage carries the motion
+    tl.fromTo('#hk-cam', { scale: 1.0 }, { scale: 1.1, duration: 4.4, ease: 'none' }, 0);
+    tl.fromTo('#hk-l2', { scale: 1.06, transformOrigin: 'left center' }, { scale: 1, duration: 0.5, ease: 'expo.out' }, 0);
+    // question leaves
+    tl.to(['#hk-l1','#hk-l2','#hk-l3'], { opacity: 0, filter: 'blur(10px)', y: -20, duration: 0.18, stagger: 0.04, ease: 'power3.in' }, 2.2);
+    // answer slams
+    tl.set('#hk-a', { opacity: 1 }, 2.42);
+    tl.fromTo('#hk-a1', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.14 }, 2.42);
+    tl.fromTo('#hk-a2', { opacity: 0, scale: 1.35, filter: 'blur(12px)', transformOrigin: 'left center' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'expo.out' }, 2.5);
+    tl.fromTo('#hk-a3', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.16 }, 2.75);
+    tl.fromTo('#hk-route', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.9);
+    tl.fromTo('#hk-ln', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.inOut' }, 2.92);
+    tl.fromTo('#hk-km', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18 }, 3.0);
+    // whip out
+    tl.to('.hk-txt', { y: -90, opacity: 0, filter: 'blur(14px)', duration: 0.2, ease: 'power3.in' }, 4.20);
+    tl.to('#hk-cam', { filter: 'blur(14px)', duration: 0.2, ease: 'power3.in' }, 4.20);
+
+    window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

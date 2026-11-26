@@ -1,0 +1,42 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;color:#fff;}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;}
+.wrap{position:absolute;inset:0;overflow:hidden;}
+.brand{position:absolute;left:56px;top:176px;display:flex;align-items:center;gap:14px;opacity:.95;}
+.brand img{height:44px;width:auto;}
+.brand .bt{display:flex;flex-direction:column;line-height:1;}
+.brand .bt b{font-weight:900;font-size:22px;letter-spacing:.22em;}
+.brand .bt span{font-weight:600;font-size:12px;letter-spacing:.42em;color:#cfcfcf;margin-top:4px;}
+.shade-b{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.55) 55%,rgba(8,8,10,.8) 100%);}
+.shade-t{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(8,8,10,.62) 0%,rgba(8,8,10,0) 100%);}
+.caps{position:absolute;left:120px;right:250px;top:1000px;height:248px;}
+.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:60px;line-height:1.12;letter-spacing:-.01em;opacity:0;text-shadow:0 4px 22px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.5);}
+.cap .w{display:inline-block;color:rgba(255,255,255,.55);margin:0 .06em;}
+.gold{background:linear-gradient(180deg,#F6DDA0 0%,#E3B868 45%,#B8863C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:1.5px solid rgba(227,184,104,.7);border-radius:999px;font-weight:800;font-size:27px;letter-spacing:.18em;color:#E3B868;background:rgba(14,14,17,.55);}
+.card{background:rgba(16,16,19,.78);border:1.5px solid rgba(227,184,104,.38);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+</style>
+  <div id="root" data-composition-id="leg2" data-width="1080" data-height="1920" data-duration="13.7" >
+      <div class="wrap" id="leg2-w0"><video id="leg2-v0" class="clip full" data-start="0.000" data-duration="4.270" data-track-index="0" src="assets/video/l2a.mp4" muted playsinline></video></div>
+      <div class="wrap" id="leg2-w1"><video id="leg2-v1" class="clip full" data-start="4.270" data-duration="3.270" data-track-index="0" src="assets/video/l2b.mp4" muted playsinline></video></div>
+      <div class="wrap" id="leg2-w2"><video id="leg2-v2" class="clip full" data-start="7.540" data-duration="3.270" data-track-index="0" src="assets/video/l2c.mp4" muted playsinline></video></div>
+      <div class="wrap" id="leg2-w3"><video id="leg2-v3" class="clip full" data-start="10.810" data-duration="2.890" data-track-index="0" src="assets/video/l2d.mp4" muted playsinline></video></div>
+    <div class="shade-t"></div>
+    <div class="brand" data-layout-ignore><img src="assets/img/mark_dark.png" alt=""><div class="bt"><b>SALAM</b><span>AUTOMOBILE</span></div></div>
+  </div>
+  <script>
+    (function(){
+    const tl = gsap.timeline({ paused: true });
+    const Q = (s) => document.querySelector(s);
+    const QA = (s) => Array.from(document.querySelectorAll(s));
+    tl.fromTo('#leg2-w0', { scale: 1.1, filter: 'blur(14px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }, 0);
+    tl.fromTo('#leg2-w1', { scale: 1.07 }, { scale: 1, duration: 0.45, ease: 'expo.out' }, 4.270);
+    tl.fromTo('#leg2-w2', { scale: 1.07 }, { scale: 1, duration: 0.45, ease: 'expo.out' }, 7.540);
+    tl.fromTo('#leg2-w3', { scale: 1.07 }, { scale: 1, duration: 0.45, ease: 'expo.out' }, 10.810);
+    tl.to('#leg2-w3', { filter: 'blur(12px)', scale: 1.05, duration: 0.18, ease: 'power3.in' }, 13.520);
+
+    window.__timelines["leg2"] = tl;
+    })();
+  </script>
+</template>

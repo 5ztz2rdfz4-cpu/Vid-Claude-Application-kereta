@@ -1,0 +1,67 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;color:#fff;}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;}
+.wrap{position:absolute;inset:0;overflow:hidden;}
+.brand{position:absolute;left:56px;top:176px;display:flex;align-items:center;gap:14px;opacity:.95;}
+.brand img{height:44px;width:auto;}
+.brand .bt{display:flex;flex-direction:column;line-height:1;}
+.brand .bt b{font-weight:900;font-size:22px;letter-spacing:.22em;}
+.brand .bt span{font-weight:600;font-size:12px;letter-spacing:.42em;color:#cfcfcf;margin-top:4px;}
+.shade-b{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.55) 55%,rgba(8,8,10,.8) 100%);}
+.shade-t{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(8,8,10,.62) 0%,rgba(8,8,10,0) 100%);}
+.caps{position:absolute;left:120px;right:250px;top:1000px;height:248px;}
+.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:60px;line-height:1.12;letter-spacing:-.01em;opacity:0;text-shadow:0 4px 22px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.5);}
+.cap .w{display:inline-block;color:rgba(255,255,255,.55);margin:0 .06em;}
+.gold{background:linear-gradient(180deg,#F6DDA0 0%,#E3B868 45%,#B8863C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:1.5px solid rgba(227,184,104,.7);border-radius:999px;font-weight:800;font-size:27px;letter-spacing:.18em;color:#E3B868;background:rgba(14,14,17,.55);}
+.card{background:rgba(16,16,19,.78);border:1.5px solid rgba(227,184,104,.38);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+
+#ou-bg{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 42%,#FBF7EF 0%,#F2EADC 60%,#E9DFCC 100%);}
+#ou-curves{position:absolute;left:0;top:0;}
+.lg{position:absolute;}
+.lg img{display:block;width:100%;height:100%;}
+#ou-mark{left:179.8px;top:470.0px;width:770.6px;height:332.9px;}
+#ou-salam{left:110.0px;top:825.1px;width:860.0px;height:96.2px;}
+#ou-auto{left:111.7px;top:952.8px;width:858.3px;height:35.8px;}
+#ou-tag{left:141.5px;top:1026.0px;width:797.0px;height:17.0px;}
+#ou-shine{position:absolute;left:110.0px;top:470.0px;width:860.0px;height:573.0px;-webkit-mask-image:url(assets/img/logo_full_light.png);mask-image:url(assets/img/logo_full_light.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;overflow:hidden;}
+#ou-band{position:absolute;top:-20%;left:0;width:160px;height:140%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(255,255,255,0));transform:skewX(-18deg);}
+.ou-t{position:absolute;left:0;right:0;top:1100px;text-align:center;color:#1d1d22;}
+.ou-t .a{font-weight:700;font-size:34px;letter-spacing:.01em;}
+.ou-t .b{font-weight:900;font-size:56px;margin-top:8px;letter-spacing:-.01em;}
+.ou-t .b span{display:inline-block;margin:0 .12em;}
+.ou-t .b .z{color:#A06F28;}
+</style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920" data-duration="6.0" >
+    <div id="ou-bg"></div>
+    <svg id="ou-curves" width="1080" height="1920" viewBox="0 0 1080 1920"><path id="ou-c1" d="M-40 1520 C 260 1430, 640 1640, 1120 1480" fill="none" stroke="#D9C49F" stroke-width="2" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/><path id="ou-c2" d="M-40 1580 C 320 1500, 700 1700, 1120 1550" fill="none" stroke="#E5D6BA" stroke-width="2" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110"/></svg>
+    <div class="lg" id="ou-mark"><img src="assets/img/mark_light.png" alt=""></div>
+    <div class="lg" id="ou-salam"><img src="assets/img/salam_light.png" alt=""></div>
+    <div class="lg" id="ou-auto"><img src="assets/img/automobile_light.png" alt=""></div>
+    <div class="lg" id="ou-tag"><img src="assets/img/tagline_light.png" alt=""></div>
+    <div id="ou-shine"><div id="ou-band"></div></div>
+    <div class="ou-t"><div class="a" id="ou-a">Kami guide anda dari</div><div class="b"><span class="z" id="ou-A">A</span><span id="ou-h">hingga</span><span class="z" id="ou-Z">Z</span></div></div>
+  </div>
+  <script>
+    (function(){
+    const tl = gsap.timeline({ paused: true });
+    const Q = (s) => document.querySelector(s);
+    const QA = (s) => Array.from(document.querySelectorAll(s));
+
+    tl.fromTo('#ou-mark', { clipPath: 'inset(0% 100% 0% 0%)', x: -30 }, { clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 0.75, ease: 'power3.inOut' }, 0.15);
+    tl.fromTo('#ou-salam', { clipPath: 'inset(100% 0% 0% 0%)', y: 30 }, { clipPath: 'inset(0% 0% 0% 0%)', y: 0, duration: 0.5, ease: 'expo.out' }, 0.55);
+    tl.fromTo('#ou-auto', { opacity: 0, scaleX: 0.86 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: 'expo.out' }, 0.85);
+    tl.fromTo('#ou-tag', { opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.35 }, 1.1);
+    tl.fromTo(['#ou-c1','#ou-c2'], { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 1.4, stagger: 0.15, ease: 'power2.inOut' }, 0.3);
+    tl.fromTo('#ou-a', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2 }, 1.2);
+    tl.fromTo('#ou-A', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: 'expo.out' }, 1.55);
+    tl.fromTo('#ou-h', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: 'expo.out' }, 1.8);
+    tl.fromTo('#ou-Z', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: 'expo.out' }, 2.05);
+    tl.fromTo('#ou-band', { x: -220 }, { x: 980, duration: 0.8, ease: 'power2.inOut' }, 1.75);
+    tl.fromTo('#ou-band', { x: -220 }, { x: 980, duration: 0.8, ease: 'power2.inOut', immediateRender: false }, 4.2);
+
+    window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>

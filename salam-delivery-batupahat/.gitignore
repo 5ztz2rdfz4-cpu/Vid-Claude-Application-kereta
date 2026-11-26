@@ -1,0 +1,8 @@
+# heavy media lives outside git (re-create with tools/cutsdr.sh + tools/blurkeys.py from the Drive footage)
+assets/video/
+assets/voice/
+assets/music/
+renders/
+.hyperframes/
+node_modules/
+.transcode-cache/

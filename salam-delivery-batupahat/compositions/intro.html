@@ -1,0 +1,73 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;color:#fff;}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;}
+.wrap{position:absolute;inset:0;overflow:hidden;}
+.brand{position:absolute;left:56px;top:176px;display:flex;align-items:center;gap:14px;opacity:.95;}
+.brand img{height:44px;width:auto;}
+.brand .bt{display:flex;flex-direction:column;line-height:1;}
+.brand .bt b{font-weight:900;font-size:22px;letter-spacing:.22em;}
+.brand .bt span{font-weight:600;font-size:12px;letter-spacing:.42em;color:#cfcfcf;margin-top:4px;}
+.shade-b{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.55) 55%,rgba(8,8,10,.8) 100%);}
+.shade-t{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(8,8,10,.62) 0%,rgba(8,8,10,0) 100%);}
+.caps{position:absolute;left:120px;right:250px;top:1000px;height:248px;}
+.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:60px;line-height:1.12;letter-spacing:-.01em;opacity:0;text-shadow:0 4px 22px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.5);}
+.cap .w{display:inline-block;color:rgba(255,255,255,.55);margin:0 .06em;}
+.gold{background:linear-gradient(180deg,#F6DDA0 0%,#E3B868 45%,#B8863C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:1.5px solid rgba(227,184,104,.7);border-radius:999px;font-weight:800;font-size:27px;letter-spacing:.18em;color:#E3B868;background:rgba(14,14,17,.55);}
+.card{background:rgba(16,16,19,.78);border:1.5px solid rgba(227,184,104,.38);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+
+.sp{position:absolute;left:120px;top:300px;width:560px;padding:26px 30px 28px;opacity:0;}
+.sp small{display:block;font-weight:800;font-size:23px;letter-spacing:.3em;color:#E3B868;}
+.sp h3{font-weight:900;font-size:50px;line-height:1.05;margin:10px 0 12px;letter-spacing:-.01em;}
+.sp .r{display:flex;align-items:center;gap:12px;font-weight:700;font-size:25px;color:#e6e6e6;}
+.sp .r i{display:block;width:70px;height:3px;background:linear-gradient(90deg,#B8863C,#F6DDA0);}
+</style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920" data-duration="6.56" >
+    <div class="wrap" id="in-cam">
+      <video id="in-v" class="clip full" data-start="0" data-duration="6.56" data-track-index="0" src="assets/video/talk_intro.mp4" muted playsinline></video>
+    </div>
+    <div class="shade-t"></div><div class="shade-b"></div>
+    <div class="brand" data-layout-ignore><img src="assets/img/mark_dark.png" alt=""><div class="bt"><b>SALAM</b><span>AUTOMOBILE</span></div></div>
+    <div class="sp card" id="in-sp"><small>UNIT HARI INI</small><h3>Proton Saga <span class="gold">MC3</span></h3><div class="r">KL <i></i> Batu Pahat, Johor</div></div>
+    <div class="caps">
+      <div class="cap cap-in" id="in-cap0" data-s="0.05" data-e="1.56"><span class="w" data-t="0.0">Jom</span>&nbsp;<span class="w" data-t="0.74">ikut</span>&nbsp;<span class="w" data-t="0.96">saya</span>&nbsp;<span class="w" data-t="1.08">hari</span>&nbsp;<span class="w" data-t="1.36">ni</span></div>
+      <div class="cap cap-in" id="in-cap1" data-s="1.56" data-e="3.1"><span class="w" data-t="1.56">nak</span>&nbsp;<span class="w" data-t="1.9">pergi</span>&nbsp;<span class="w g" data-t="2.18">deliver</span>&nbsp;<span class="w" data-t="2.48">kereta</span></div>
+      <div class="cap cap-in" id="in-cap2" data-s="3.1" data-e="4.28"><span class="w g" data-t="3.1">Proton</span>&nbsp;<span class="w g" data-t="3.4">Saga</span>&nbsp;<span class="w g" data-t="3.72">MC3</span></div>
+      <div class="cap cap-in" id="in-cap3" data-s="4.28" data-e="6.5"><span class="w" data-t="4.28">dekat</span>&nbsp;<span class="w" data-t="4.68">customer</span>&nbsp;<span class="w" data-t="5.0">di</span>&nbsp;<span class="w g" data-t="5.74">Batu</span>&nbsp;<span class="w g" data-t="6.26">Pahat</span></div>
+    </div>
+  </div>
+  <script>
+    (function(){
+    const tl = gsap.timeline({ paused: true });
+    const Q = (s) => document.querySelector(s);
+    const QA = (s) => Array.from(document.querySelectorAll(s));
+    tl.fromTo('#in-cam', { scale: 1.08, filter: 'blur(14px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 0);
+    tl.to('#in-cam', { scale: 1.06, filter: 'blur(12px)', duration: 0.18, ease: 'power3.in' }, 6.380);
+
+    QA('.cap-in').forEach((g) => {
+      const s = +g.dataset.s, e = +g.dataset.e;
+      tl.fromTo(g, { opacity: 0, y: 18, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.16, ease: 'power3.out' }, Math.max(0, s - 0.06));
+      g.querySelectorAll('.w').forEach((w) => {
+        const t = +w.dataset.t;
+        if (w.classList.contains('g')) {
+          tl.set(w, { color: '#F4C873' }, t);
+        } else {
+          tl.set(w, { color: '#ffffff' }, t);
+        }
+        tl.fromTo(w, { scale: 1.12 }, { scale: 1, duration: 0.16, ease: 'power2.out', immediateRender: false }, t);
+      });
+      tl.to(g, { opacity: 0, duration: 0.12, ease: 'power2.in' }, e - 0.12);
+      tl.set(g, { opacity: 0, visibility: 'hidden' }, e);
+    });
+
+    // punch-in on "deliver" and back out on the car name
+    tl.to('#in-cam', { scale: 1.12, duration: 0.35, ease: 'power3.out' }, 2.18);
+    tl.to('#in-cam', { scale: 1.0, duration: 0.45, ease: 'power2.inOut' }, 3.05);
+    tl.fromTo('#in-sp', { opacity: 0, x: -60, filter: 'blur(10px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.45, ease: 'expo.out' }, 3.1);
+    tl.to('#in-sp', { opacity: 0, x: -40, filter: 'blur(8px)', duration: 0.22, ease: 'power3.in' }, 6.26);
+
+    window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>

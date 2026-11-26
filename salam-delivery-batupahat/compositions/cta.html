@@ -1,0 +1,69 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;color:#fff;}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;}
+.wrap{position:absolute;inset:0;overflow:hidden;}
+.brand{position:absolute;left:56px;top:176px;display:flex;align-items:center;gap:14px;opacity:.95;}
+.brand img{height:44px;width:auto;}
+.brand .bt{display:flex;flex-direction:column;line-height:1;}
+.brand .bt b{font-weight:900;font-size:22px;letter-spacing:.22em;}
+.brand .bt span{font-weight:600;font-size:12px;letter-spacing:.42em;color:#cfcfcf;margin-top:4px;}
+.shade-b{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.55) 55%,rgba(8,8,10,.8) 100%);}
+.shade-t{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(8,8,10,.62) 0%,rgba(8,8,10,0) 100%);}
+.caps{position:absolute;left:120px;right:250px;top:1000px;height:248px;}
+.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:60px;line-height:1.12;letter-spacing:-.01em;opacity:0;text-shadow:0 4px 22px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.5);}
+.cap .w{display:inline-block;color:rgba(255,255,255,.55);margin:0 .06em;}
+.gold{background:linear-gradient(180deg,#F6DDA0 0%,#E3B868 45%,#B8863C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:1.5px solid rgba(227,184,104,.7);border-radius:999px;font-weight:800;font-size:27px;letter-spacing:.18em;color:#E3B868;background:rgba(14,14,17,.55);}
+.card{background:rgba(16,16,19,.78);border:1.5px solid rgba(227,184,104,.38);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+
+#ct-bg{position:absolute;inset:0;background:radial-gradient(110% 70% at 50% 35%,#1b1b20 0%,#0b0b0d 75%);}
+.ph{position:absolute;left:120px;right:160px;top:320px;height:560px;border-radius:30px;overflow:hidden;border:1.5px solid rgba(227,184,104,.4);box-shadow:0 30px 80px rgba(0,0,0,.6);}
+.ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;}
+.ph .g{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,12,0) 35%,rgba(10,10,12,.88) 100%);}
+.ph .t{position:absolute;left:36px;right:36px;bottom:32px;}
+.ph small{display:block;font-weight:800;font-size:26px;letter-spacing:.3em;color:#E3B868;}
+.ph h2{font-weight:900;font-size:54px;line-height:1.04;letter-spacing:-.02em;margin-top:10px;}
+.btn{position:absolute;left:120px;right:260px;top:940px;height:118px;border-radius:999px;background:linear-gradient(180deg,#F3D79B 0%,#E3B868 45%,#B8863C 100%);display:flex;align-items:center;justify-content:center;gap:16px;color:#141414;font-weight:900;font-size:36px;letter-spacing:.05em;box-shadow:0 0 0 0 rgba(227,184,104,.5),0 20px 50px rgba(227,184,104,.28);}
+.chev{position:absolute;left:120px;right:260px;top:1080px;display:flex;flex-direction:column;align-items:center;gap:0;}
+.chev svg{display:block;margin-top:-14px;}
+#ct-tap{position:absolute;left:420px;top:959px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.55);opacity:0;}
+#ct-iris{position:absolute;left:460px;top:999px;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:#F4EEE3;transform:scale(0);}
+</style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-duration="5.2" >
+    <div id="ct-bg"></div>
+    <div class="brand" data-layout-ignore><img src="assets/img/mark_dark.png" alt=""><div class="bt"><b>SALAM</b><span>AUTOMOBILE</span></div></div>
+    <div class="ph" id="ct-ph"><img id="ct-img" src="assets/img/cta_still.jpg" alt=""><div class="g"></div><div class="t"><small id="ct-k">KERETA IDAMAN?</small><h2 id="ct-h">Nak kami hantar<br><span class="gold">sampai depan rumah?</span></h2></div></div>
+    <div class="btn" id="ct-btn"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="#141414" stroke-width="2.2" stroke-linecap="round"/></svg>ISI FORM DI BAWAH</div>
+    <div class="chev" id="ct-chev"><svg class="cv" width="56" height="34" viewBox="0 0 56 34"><path d="M8 8l20 18 20-18" fill="none" stroke="#E3B868" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="cv" width="56" height="34" viewBox="0 0 56 34"><path d="M8 8l20 18 20-18" fill="none" stroke="#E3B868" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="cv" width="56" height="34" viewBox="0 0 56 34"><path d="M8 8l20 18 20-18" fill="none" stroke="#E3B868" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="ct-tap"></div>
+    <div id="ct-iris"></div>
+  </div>
+  <script>
+    (function(){
+    const tl = gsap.timeline({ paused: true });
+    const Q = (s) => document.querySelector(s);
+    const QA = (s) => Array.from(document.querySelectorAll(s));
+
+    tl.fromTo('#ct-bg', { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0);
+    tl.fromTo('#ct-ph', { opacity: 0, y: 80, scale: 0.94, filter: 'blur(10px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.6, ease: 'expo.out' }, 0.05);
+    tl.fromTo('#ct-img', { scale: 1.12 }, { scale: 1.0, duration: 4.15, ease: 'power1.out' }, 0.05);
+    tl.fromTo('#ct-k', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power2.out' }, 0.45);
+    tl.fromTo('#ct-h', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2 }, 0.6);
+    tl.fromTo('#ct-btn', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.55, ease: 'back.out(1.7)' }, 1.1);
+    // glow pulse, three times, finite
+    [1.8, 2.6, 3.4].forEach((t) => tl.fromTo('#ct-btn', { boxShadow: '0 0 0 0 rgba(227,184,104,.55),0 20px 50px rgba(227,184,104,.28)' }, { boxShadow: '0 0 0 28px rgba(227,184,104,0),0 20px 50px rgba(227,184,104,.28)', duration: 0.75, ease: 'power2.out' }, t));
+    QA('#ct-chev .cv').forEach((c, i) => {
+      [1.5, 2.3, 3.1].forEach((t) => tl.fromTo(c, { opacity: 0.15, y: -6 }, { opacity: 1, y: 4, duration: 0.25, yoyo: true, repeat: 1, ease: 'power1.inOut' }, t + i * 0.12));
+    });
+    // tap and iris into the brand world
+    tl.fromTo('#ct-tap', { opacity: 0, scale: 0.4 }, { opacity: 0.9, scale: 1, duration: 0.12, ease: 'power2.out' }, 4.05);
+    tl.to('#ct-tap', { opacity: 0, scale: 2.2, duration: 0.35, ease: 'power2.out' }, 4.20);
+    tl.to('#ct-btn', { scale: 0.94, duration: 0.08, ease: 'power2.in' }, 4.10);
+    tl.to('#ct-btn', { scale: 1, duration: 0.18, ease: 'power2.out' }, 4.20);
+    tl.fromTo('#ct-iris', { scale: 0 }, { scale: 75, duration: 0.65, ease: 'power3.in' }, 4.35);
+
+    window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>
