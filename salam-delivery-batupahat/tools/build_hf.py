@@ -12,22 +12,17 @@ os.makedirs(f"{P}/compositions", exist_ok=True)
 W, H = 1080, 1920
 GOLD = "#E3B868"
 # ---------------------------------------------------------------- scene slots (absolute seconds)
-HX = 0.8  # extra hook time; everything after the hook moves by this
-S = {
-    "hook": (0.0, 3.6 + HX),
-    "intro": (3.6 + HX, 6.56),
-    "map": (10.16 + HX, 6.44),
-    "leg1": (16.6 + HX, 17.9),
-    "rnr": (34.5 + HX, 4.4),
-    "leg2": (38.9 + HX, 13.7),
-    "arrival": (52.6 + HX, 4.0),
-    "hand": (56.6 + HX, 10.8),
-    "cta": (67.4 + HX, 5.2),
-    "outro": (72.6 + HX, 6.0),
-}
-S = {k: (round(a, 3), round(b, 3)) for k, (a, b) in S.items()}
-TOTAL = round(S["outro"][0] + S["outro"][1], 3)
-TRACK = (round(16.6 + HX, 3), 40.0)  # journey tracker overlay
+ORDER = [("hook", 4.4), ("intro", 6.56), ("map", 7.0), ("leg1", 14.0), ("rnr", 4.4),
+         ("leg2", 12.1), ("arrival", 4.6), ("hand", 11.18), ("cta", 5.2), ("outro", 6.5)]
+S, _t = {}, 0.0
+for _k, _d in ORDER:
+    S[_k] = (round(_t, 3), _d)
+    _t += _d
+TOTAL = round(_t, 3)
+TRACK = (S["leg1"][0], round(S["arrival"][0] + S["arrival"][1] - S["leg1"][0], 3))  # journey tracker overlay
+# transition at the END of each scene (into the next) and inside the montages
+XN = {"hook": "whip", "intro": "wipe", "map": "zoom", "leg1": "wipe", "rnr": "whip",
+      "leg2": "zoom", "arrival": "wipe", "hand": "whip", "cta": "iris"}
 
 BASE_CSS = """
 #root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;color:#fff;}
@@ -109,13 +104,29 @@ def capjs(p):
     return CAP_JS % {"p": p}
 
 
-def wipe_in_out(sel, dur, inn=True, out=True):
-    js = ""
-    if inn:
-        js += f"    tl.fromTo('{sel}', {{ scale: 1.08, filter: 'blur(14px)' }}, {{ scale: 1, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }}, 0);\n"
-    if out:
-        js += f"    tl.to('{sel}', {{ scale: 1.06, filter: 'blur(12px)', duration: 0.18, ease: 'power3.in' }}, {dur - 0.18:.3f});\n"
-    return js
+def t_out(kind, sel, tend):
+    """outgoing half of a transition, ending exactly at tend (scene/clip local)"""
+    if kind == "whip":
+        return f"    tl.to('{sel}', {{ x: -170, scale: 1.3, filter: 'blur(22px)', duration: 0.2, ease: 'power3.in' }}, {tend - 0.2:.3f});\n"
+    if kind == "zoom":
+        return f"    tl.to('{sel}', {{ scale: 1.7, filter: 'blur(20px)', duration: 0.22, ease: 'power3.in' }}, {tend - 0.22:.3f});\n"
+    return ""  # wipe / leak / iris: the overlay covers the cut
+
+
+def t_in(kind, sel, t0=0.0):
+    """incoming half of a transition, starting at t0"""
+    if kind == "whip":
+        return f"    tl.fromTo('{sel}', {{ x: 170, scale: 1.3, filter: 'blur(22px)' }}, {{ x: 0, scale: 1, filter: 'blur(0px)', duration: 0.34, ease: 'expo.out' }}, {t0:.3f});\n"
+    if kind == "zoom":
+        return f"    tl.fromTo('{sel}', {{ scale: 1.35, filter: 'blur(18px)' }}, {{ scale: 1, filter: 'blur(0px)', duration: 0.42, ease: 'expo.out' }}, {t0:.3f});\n"
+    return f"    tl.fromTo('{sel}', {{ scale: 1.06 }}, {{ scale: 1, duration: 0.7, ease: 'expo.out' }}, {t0:.3f});\n"
+
+
+def xin(k):
+    """kind of transition that brings scene k in"""
+    keys = list(S)
+    i = keys.index(k)
+    return XN.get(keys[i - 1], "cut") if i else "cut"
 
 
 CAR_SVG = """<svg viewBox="0 0 64 32" width="%d" height="%d"><path d="M6 22c0-3 1.5-5 4.5-5.6l8.5-1.8 7-6.2c1.4-1.2 3.1-1.9 5-1.9h11.5c2 0 3.9.8 5.2 2.3l5.3 5.6 4.4.9c2.6.5 4.6 2.8 4.6 5.5V24c0 1.1-.9 2-2 2h-3.2a6 6 0 0 0-11.6 0H24.8a6 6 0 0 0-11.6 0H8c-1.1 0-2-.9-2-2z" fill="%s"/><circle cx="19" cy="26" r="4.2" fill="%s"/><circle cx="47" cy="26" r="4.2" fill="%s"/><path d="M28 10.5l-5.3 4.7h12.3V9.2h-3.7c-1.2 0-2.4.5-3.3 1.3zM38 9.2v6h11.5l-4.3-4.5c-.9-.9-2-1.5-3.3-1.5z" fill="%s" opacity=".55"/></svg>"""
@@ -164,7 +175,7 @@ files["hook"] = scene("hook", d, """
       </div>
     </div>""", f"""
     // frame 0 already reads (thumbnail); a slow push on the footage carries the motion
-    tl.fromTo('#hk-cam', {{ scale: 1.0 }}, {{ scale: 1.1, duration: {d}, ease: 'none' }}, 0);
+    tl.fromTo('#hk-cam', {{ scale: 1.0 }}, {{ scale: 1.1, duration: {d - 0.2:.2f}, ease: 'none' }}, 0);
     tl.fromTo('#hk-l2', {{ scale: 1.06, transformOrigin: 'left center' }}, {{ scale: 1, duration: 0.5, ease: 'expo.out' }}, 0);
     // question leaves
     tl.to(['#hk-l1','#hk-l2','#hk-l3'], {{ opacity: 0, filter: 'blur(10px)', y: -20, duration: 0.18, stagger: 0.04, ease: 'power3.in' }}, 2.2);
@@ -177,9 +188,8 @@ files["hook"] = scene("hook", d, """
     tl.fromTo('#hk-ln', {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.5, ease: 'power2.inOut' }}, 2.92);
     tl.fromTo('#hk-km', {{ opacity: 0, filter: 'blur(6px)' }}, {{ opacity: 1, filter: 'blur(0px)', duration: 0.18 }}, 3.0);
     // whip out
-    tl.to('.hk-txt', {{ y: -90, opacity: 0, filter: 'blur(14px)', duration: 0.2, ease: 'power3.in' }}, {d - 0.2:.2f});
-    tl.to('#hk-cam', {{ filter: 'blur(14px)', duration: 0.2, ease: 'power3.in' }}, {d - 0.2:.2f});
-""")
+    tl.to('.hk-txt', {{ x: -170, opacity: 0, filter: 'blur(14px)', duration: 0.2, ease: 'power3.in' }}, {d - 0.2:.2f});
+""" + t_out(XN['hook'], '#hk-cam', d) + f"""""")
 
 # ====================================================================== 2. INTRO (talk)
 d = S["intro"][1]
@@ -201,7 +211,7 @@ files["intro"] = scene("intro", d, """
     <div class="shade-t"></div><div class="shade-b"></div>
 {brand()}
     <div class="sp card" id="in-sp"><small>UNIT HARI INI</small><h3>Proton Saga <span class="gold">MC3</span></h3><div class="r">KL <i></i> Batu Pahat, Johor</div></div>
-{caps('in', intro_caps)}""", wipe_in_out('#in-cam', d) + capjs('in') + f"""
+{caps('in', intro_caps)}""", t_in(xin('intro'), '#in-cam') + t_out(XN['intro'], '#in-cam', d) + capjs('in') + f"""
     // punch-in on "deliver" and back out on the car name
     tl.to('#in-cam', {{ scale: 1.12, duration: 0.35, ease: 'power3.out' }}, 2.18);
     tl.to('#in-cam', {{ scale: 1.0, duration: 0.45, ease: 'power2.inOut' }}, 3.05);
@@ -306,30 +316,32 @@ files["map"] = scene("map", d, """
     tl.fromTo('#mp-bp-ring', {{ attr: {{ r: 14 }}, opacity: 1 }}, {{ attr: {{ r: 60 }}, opacity: 0, duration: 0.9, ease: 'power2.out' }}, {DRAW1 + 0.1});
     tl.fromTo('#mp-car', {{ opacity: 1 }}, {{ opacity: 0, duration: 0.2 }}, {DRAW1 + 0.05});
     tl.fromTo(['#mp-s1','#mp-s2','#mp-s3'], {{ opacity: 0, y: 40, filter: 'blur(8px)' }}, {{ opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.45, stagger: 0.15, ease: 'expo.out' }}, 1.2);
-    // exit: everything whips up
-    tl.to(['.mp-head','#mp-svg','.stats'], {{ y: -80, opacity: 0, filter: 'blur(12px)', duration: 0.22, ease: 'power3.in' }}, {d - 0.22:.2f});
+    // exit: dive into the map
+    tl.to(['.mp-head','.stats','.brand'], {{ opacity: 0, filter: 'blur(10px)', duration: 0.25, ease: 'power2.in' }}, {d - 0.32:.2f});
+    tl.to('#mp-world', {{ scale: 6, filter: 'blur(10px)', opacity: 0.4, duration: 0.42, ease: 'power3.in' }}, {d - 0.42:.2f});
 """)
 
 # ====================================================================== 4/6. LEGS (b-roll montages)
 def leg(cid, clips, d):
+    """clips: [(file, dur, kind-into-next)]"""
     vids, js, t = [], "", 0.0
-    for i, (name, dur) in enumerate(clips):
+    for i, (name, dur, kind) in enumerate(clips):
         vids.append(f'      <div class="wrap" id="{cid}-w{i}"><video id="{cid}-v{i}" class="clip full" data-start="{t:.3f}" data-duration="{dur:.3f}" data-track-index="0" src="assets/video/{name}.mp4" muted playsinline></video></div>')
-        if i == 0:
-            js += f"    tl.fromTo('#{cid}-w{i}', {{ scale: 1.1, filter: 'blur(14px)' }}, {{ scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }}, 0);\n"
-        else:
-            # cut lands slightly large and settles (punch on the beat)
-            js += f"    tl.fromTo('#{cid}-w{i}', {{ scale: 1.07 }}, {{ scale: 1, duration: 0.45, ease: 'expo.out' }}, {t:.3f});\n"
+        js += t_in(xin(cid) if i == 0 else clips[i - 1][2], f"#{cid}-w{i}", t)
+        js += t_out(kind if i < len(clips) - 1 else XN[cid], f"#{cid}-w{i}", t + dur)
         t += dur
-    js += f"    tl.to('#{cid}-w{len(clips)-1}', {{ filter: 'blur(12px)', scale: 1.05, duration: 0.18, ease: 'power3.in' }}, {d - 0.18:.3f});\n"
+    assert abs(t - d) < 0.02, (cid, t, d)
     return "\n".join(vids), js
 
 
-leg1_clips = [("l1a", 4.2), ("l1b", 2.6), ("l1c", 3.67), ("l1d", 3.2), ("l1e", 4.23)]
+# the prettiest shots only: open highway, the overtake, the big sky; toll exit, flyover, palm road
+leg1_clips = [("l1a", 4.9, "whip"), ("l1b", 3.2, "leak"), ("l1e", 5.9, None)]
+LEG_CUTS = {"leg1": leg1_clips}
 v, j = leg("leg1", leg1_clips, S["leg1"][1])
 files["leg1"] = scene("leg1", S["leg1"][1], "", f"{v}\n    <div class=\"shade-t\"></div>\n{brand()}", j)
 
-leg2_clips = [("l2a", 4.27), ("l2b", 3.27), ("l2c", 3.27), ("l2d", 2.89)]
+leg2_clips = [("l2a", 4.5, "zoom"), ("l2b", 4.0, "leak"), ("l2c", 3.6, None)]
+LEG_CUTS["leg2"] = leg2_clips
 v, j = leg("leg2", leg2_clips, S["leg2"][1])
 files["leg2"] = scene("leg2", S["leg2"][1], "", f"{v}\n    <div class=\"shade-t\"></div>\n{brand()}", j)
 
@@ -344,7 +356,7 @@ files["rnr"] = scene("rnr", d, "", f"""    <div class="wrap" id="rr-cam">
     </div>
     <div class="shade-t"></div><div class="shade-b"></div>
 {brand()}
-{caps('rr', rnr_caps)}""", wipe_in_out('#rr-cam', d) + capjs('rr') + """
+{caps('rr', rnr_caps)}""", t_in(xin('rnr'), '#rr-cam') + t_out(XN['rnr'], '#rr-cam', d) + capjs('rr') + """
     tl.to('#rr-cam', { scale: 1.1, duration: 0.35, ease: 'power3.out' }, 2.4);
 """)
 
@@ -369,20 +381,18 @@ files["arrival"] = scene("arrival", d, """
       <p id="ar-p" class="gold">Batu Pahat, Johor</p>
       <small id="ar-s">±250 KM · kereta selamat tiba</small>
     </div>""", f"""
-    tl.fromTo('#ar-cam', {{ scale: 1.08, filter: 'blur(14px)' }}, {{ scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }}, 0);
-    tl.fromTo('#ar-dim', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4, ease: 'power2.inOut' }}, 0.75);
+""" + t_in(xin('arrival'), '#ar-cam') + f"""    tl.fromTo('#ar-dim', {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4, ease: 'power2.inOut' }}, 0.75);
     tl.fromTo('#ar-ok', {{ scale: 0, rotation: -40 }}, {{ scale: 1, rotation: 0, duration: 0.55, ease: 'back.out(1.8)' }}, 0.95);
     tl.fromTo('#ar-tick', {{ strokeDashoffset: 110 }}, {{ strokeDashoffset: 0, duration: 0.35, ease: 'power2.out' }}, 1.25);
     tl.fromTo('#ar-h', {{ opacity: 0, scale: 1.4, filter: 'blur(12px)' }}, {{ opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }}, 1.05);
     tl.fromTo('#ar-p', {{ opacity: 0, filter: 'blur(6px)' }}, {{ opacity: 1, filter: 'blur(0px)', duration: 0.2 }}, 1.35);
     tl.fromTo('#ar-s', {{ opacity: 0, filter: 'blur(6px)' }}, {{ opacity: 1, filter: 'blur(0px)', duration: 0.2 }}, 1.6);
     tl.to('.ar', {{ y: -70, opacity: 0, filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }}, {d - 0.2:.2f});
-    tl.to('#ar-cam', {{ filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }}, {d - 0.2:.2f});
 """)
 
 # ====================================================================== 8. HANDOVER
 d = S["hand"][1]
-h1, h2, h3 = 3.5, 5.0, 2.3
+h1, h2, h3 = 3.5, 5.0, 2.68
 h_caps = [
     (0.05, 1.3, [("Tekan", 0.0, False), ("sini,", 0.34, False), ("dia", 0.5, False), ("keluar", 0.58, True), ("sini", 0.78, False)]),
     (h1 + 0.34, h1 + 1.46, [("Lepas", h1 + 0.34, False), ("tu", h1 + 0.82, False), ("yang", h1 + 1.0, False), ("ni", h1 + 1.22, False)]),
@@ -409,16 +419,12 @@ files["hand"] = scene("hand", d, """
 {caps('ho', h_caps)}
     <div class="fin" id="ho-fin"><span class="w2">Customer</span><span class="w2">faham</span><span class="w2 gold">&#10003;</span><br><span class="w2">baru</span><span class="w2">kami</span><span class="w2 gold">balik.</span></div>""",
     f"""
-    tl.fromTo('#ho-w0', {{ scale: 1.08, filter: 'blur(14px)' }}, {{ scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }}, 0);
-    tl.fromTo('#ho-w1', {{ scale: 1.07 }}, {{ scale: 1, duration: 0.45, ease: 'expo.out' }}, {h1});
-    tl.fromTo('#ho-w2', {{ scale: 1.07 }}, {{ scale: 1, duration: 0.45, ease: 'expo.out' }}, {h1 + h2});
-    tl.fromTo('#ho-chip', {{ opacity: 0, y: -30, filter: 'blur(8px)' }}, {{ opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out' }}, 0.3);
+""" + t_in(xin('hand'), '#ho-w0') + t_out('whip', '#ho-w0', h1) + t_in('whip', '#ho-w1', h1) + t_out('zoom', '#ho-w1', h1 + h2) + t_in('zoom', '#ho-w2', h1 + h2) + t_out(XN['hand'], '#ho-w2', d) + f"""    tl.fromTo('#ho-chip', {{ opacity: 0, y: -30, filter: 'blur(8px)' }}, {{ opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out' }}, 0.3);
     tl.to('#ho-chip', {{ opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in' }}, {h1 - 0.25});
     tl.fromTo('#ho-tip', {{ opacity: 0, x: 60, filter: 'blur(10px)' }}, {{ opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.45, ease: 'expo.out' }}, {h1 + 2.3});
     tl.to('#ho-tip', {{ opacity: 0, x: -40, filter: 'blur(8px)', duration: 0.2, ease: 'power3.in' }}, {h1 + h2 - 0.2});
     tl.fromTo('#ho-fin .w2', {{ opacity: 0, filter: 'blur(8px)' }}, {{ opacity: 1, filter: 'blur(0px)', duration: 0.14, stagger: 0.08 }}, {h1 + h2 + 0.1});
-    tl.to('#ho-fin', {{ y: -60, opacity: 0, filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }}, {d - 0.2:.2f});
-    tl.to('#ho-w2', {{ filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }}, {d - 0.2:.2f});
+    tl.to('#ho-fin', {{ x: -170, opacity: 0, filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }}, {d - 0.2:.2f});
 """ + capjs('ho'))
 
 # ====================================================================== 9. CTA
@@ -544,6 +550,58 @@ files["tracker"] = scene("tracker", td, """
     tl.to('#tk', {{ opacity: 0, y: -30, filter: 'blur(10px)', duration: 0.25, ease: 'power3.in' }}, {td - 0.3:.2f});
 """)
 
+
+# ====================================================================== FX overlay: brand wipe + light leak
+EVENTS = []  # (kind, absolute cut time)
+for k, (st, du) in S.items():
+    if k in XN:
+        EVENTS.append((XN[k], round(st + du, 3)))
+for cid, clips in LEG_CUTS.items():
+    t = S[cid][0]
+    for name, dur, kind in clips[:-1]:
+        t += dur
+        EVENTS.append((kind, round(t, 3)))
+_h = S["hand"][0]
+EVENTS += [("whip", round(_h + 3.5, 3)), ("zoom", round(_h + 8.5, 3))]
+EVENTS.sort(key=lambda e: e[1])
+WIPES = [t for k, t in EVENTS if k == "wipe"]
+LEAKS = [t for k, t in EVENTS if k == "leak"]
+
+fx_js = "    tl.set('#fx-bars', { x: -3000 }, 0);\n    tl.set('#fx-leak', { opacity: 0 }, 0);\n    tl.set('#fx-white', { opacity: 0 }, 0);\n"
+for n, T in enumerate(WIPES):
+    ir = "" if n == 0 else ", immediateRender: false"
+    fx_js += f"""    tl.fromTo('#fx-bars', {{ x: -3000 }}, {{ x: 0, duration: 0.34, ease: 'power3.out'{ir} }}, {T - 0.36:.3f});
+    tl.fromTo('#fx-bars', {{ x: 0 }}, {{ x: 2900, duration: 0.34, ease: 'power3.in', immediateRender: false }}, {T + 0.06:.3f});
+    tl.fromTo('#fx-logo', {{ opacity: 0, scale: 0.82 }}, {{ opacity: 1, scale: 1, duration: 0.14, ease: 'power2.out'{ir} }}, {T - 0.12:.3f});
+    tl.to('#fx-logo', {{ opacity: 0, scale: 1.08, duration: 0.1, ease: 'power2.in' }}, {T + 0.05:.3f});
+"""
+for n, T in enumerate(LEAKS):
+    ir = "" if n == 0 else ", immediateRender: false"
+    fx_js += f"""    tl.fromTo('#fx-leak', {{ opacity: 0 }}, {{ opacity: 0.85, duration: 0.32, ease: 'sine.out'{ir} }}, {T - 0.32:.3f});
+    tl.to('#fx-leak', {{ opacity: 0, duration: 0.42, ease: 'sine.inOut' }}, {T + 0.02:.3f});
+    tl.fromTo('#fx-white', {{ opacity: 0 }}, {{ opacity: 0.5, duration: 0.1, ease: 'power2.out'{ir} }}, {T - 0.08:.3f});
+    tl.to('#fx-white', {{ opacity: 0, duration: 0.22, ease: 'power2.out' }}, {T + 0.03:.3f});
+    tl.fromTo('.fx-amber', {{ xPercent: -24, rotation: -4 }}, {{ xPercent: 20, rotation: 3, duration: 1.0, ease: 'sine.inOut'{ir} }}, {T - 0.4:.3f});
+    tl.fromTo('.fx-gold', {{ xPercent: -30 }}, {{ xPercent: 26, duration: 1.0, ease: 'sine.inOut'{ir} }}, {T - 0.4:.3f});
+"""
+files["fx"] = scene("fx", TOTAL, """
+#root{pointer-events:none;}
+#fx-wipe{position:absolute;inset:0;overflow:hidden;}
+#fx-bars{position:absolute;left:-660px;top:-200px;height:2320px;display:flex;gap:30px;}
+#fx-bars i{display:block;height:100%;transform:skewX(-20deg);}
+#fx-bars .b1{width:120px;background:linear-gradient(180deg,#F6DDA0,#E3B868 50%,#B8863C);}
+#fx-bars .b2{width:2100px;background:radial-gradient(60% 40% at 50% 50%,#1d1d22 0%,#0c0c0e 100%);border-left:6px solid #E3B868;border-right:6px solid #E3B868;}
+#fx-bars .b3{width:60px;background:linear-gradient(180deg,#F6DDA0,#B8863C);}
+#fx-logo{position:absolute;left:340px;top:870px;width:400px;height:auto;opacity:0;}
+#fx-leak{position:absolute;inset:-16%;opacity:0;overflow:hidden;mix-blend-mode:screen;}
+#fx-leak .ly{position:absolute;inset:-20%;}
+.fx-amber{background:radial-gradient(ellipse 55% 110% at 12% 55%,rgba(255,240,200,.95),transparent 46%),radial-gradient(ellipse 75% 120% at 26% 52%,rgba(255,150,60,.8),transparent 66%);filter:blur(28px);}
+.fx-gold{background:linear-gradient(104deg,transparent 24%,rgba(255,170,70,.35) 40%,rgba(255,246,210,.8) 51%,rgba(255,150,60,.25) 62%,transparent 78%);filter:blur(20px);}
+#fx-white{position:absolute;inset:0;background:#FFF6E4;opacity:0;}
+""", """    <div id="fx-leak" data-layout-ignore><div class="ly fx-amber"></div><div class="ly fx-gold"></div></div>
+    <div id="fx-white" data-layout-ignore></div>
+    <div id="fx-wipe" data-layout-ignore><div id="fx-bars"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><img id="fx-logo" src="assets/img/mark_dark.png" alt=""></div>""", fx_js)
+
 # ---------------------------------------------------------------- write scenes
 for k, v in files.items():
     open(f"{P}/compositions/{k}.html", "w").write(v)
@@ -554,15 +612,16 @@ def host(cid, start, dur, track, kind="graphics", z=1):
 
 hosts = [host(k, *S[k], 0) for k in S]
 hosts.append(host("tracker", TRACK[0], TRACK[1], 1, z=5))
+hosts.append(host("fx", 0, TOTAL, 2, z=50))
 
+I, M, L1s, R, L2s, A, Hd, C, O = (S[k][0] for k in ("intro", "map", "leg1", "rnr", "leg2", "arrival", "hand", "cta", "outro"))
 voice = [
-    ("vo-intro", "talk_intro.wav", 3.6, 11.25, 1.0),
-    ("vo-rnr", "talk_rnr.wav", 34.5, 4.4, 1.0),
-    ("vo-h1", "h1.wav", 56.6, 3.5, 0.85),
-    ("vo-h2", "h2.wav", 60.1, 5.0, 1.0),
-    ("vo-h3", "h3.wav", 65.1, 2.3, 0.35),
+    ("vo-intro", "talk_intro.wav", I, 11.25, 1.0),
+    ("vo-rnr", "talk_rnr.wav", R, 4.4, 1.0),
+    ("vo-h1", "h1.wav", Hd, 3.5, 0.85),
+    ("vo-h2", "h2.wav", round(Hd + 3.5, 3), 5.0, 1.0),
+    ("vo-h3", "h3.wav", round(Hd + 8.5, 3), 2.68, 0.35),
 ]
-voice = [(i, f, round(st + HX, 3), d, v) for (i, f, st, d, v) in voice]
 vo_html = "\n".join(
     f'      <audio id="{i}" class="clip" src="assets/voice/{f}" data-start="{s}" data-duration="{d}" data-track-index="3" data-volume="{v}" data-fade-in="0.06" data-fade-out="0.12"></audio>'
     for (i, f, s, d, v) in voice
@@ -570,42 +629,49 @@ vo_html = "\n".join(
 
 # music bed envelope (absolute == clip-relative since it starts at 0)
 env = [
-    (0, 0.55), (3.45, 0.55), (3.9, 0.15), (14.6, 0.15), (15.4, 0.6), (16.5, 0.95),
-    (34.3, 0.95), (34.75, 0.15), (38.7, 0.15), (39.1, 0.95), (56.4, 0.95), (56.9, 0.22),
-    (65.0, 0.22), (65.6, 0.4), (67.4, 0.6), (72.6, 0.75), (76.6, 0.75), (TOTAL, 0.0),
+    (0, 0.55), (I - 0.15, 0.55), (I + 0.3, 0.15), (I + 11.2, 0.15), (I + 11.8, 0.7), (L1s, 0.95),
+    (R - 0.2, 0.95), (R + 0.25, 0.15), (L2s - 0.2, 0.15), (L2s + 0.2, 0.95), (Hd - 0.2, 0.95), (Hd + 0.3, 0.22),
+    (C - 0.6, 0.22), (C, 0.6), (O, 0.75), (TOTAL - 1.8, 0.75), (TOTAL, 0.0),
 ]
-env = [(round(t + HX, 3) if t >= 3.3 else t, v) for t, v in env]
-env[-1] = (TOTAL, 0.0)
+env = [(round(t, 3), v) for t, v in env]
 auto = json.dumps({"version": 1, "lanes": [{"target": "volume", "points": [{"t": t, "v": v} for t, v in env]}]})
 music = f'      <audio id="bgm" class="clip" src="assets/music/bed.wav" data-start="0" data-duration="{TOTAL}" data-track-index="4" data-volume="1" data-automation="{html.escape(auto, quote=True)}"></audio>'
 
-sfx = [
-    ("impact-bass-1", 1.74, 0.75),      # hook slam (shifted to the longer hook below)
-    ("whoosh-short", 3.42, 0.6),        # hook -> intro
-    ("pop", 6.6, 0.55),                 # spec card
-    ("whoosh", 9.98, 0.6),              # -> map
-    ("pop", 10.76, 0.5),                # KL pin
-    ("pop", 13.66, 0.6),                # Batu Pahat pin
-    ("whoosh", 16.44, 0.6),             # -> highway
-    ("whoosh-short", 34.34, 0.5),       # -> R&R
-    ("whoosh", 38.74, 0.55),            # -> leg 2
-    ("impact-bass-2", 51.62, 0.7),      # swell lands on the SAMPAI stamp
-    ("sparkle", 53.83, 0.45),           # tick
-    ("whoosh-short", 56.44, 0.5),       # -> handover
-    ("pop", 56.8, 0.45),                # handover chip
-    ("pop", 62.3, 0.5),                 # tip card
-    ("whoosh", 67.24, 0.55),            # -> CTA
-    ("click", 71.5, 0.7),               # button tap
-    ("whoosh-cinematic", 69.8, 0.5),    # iris swell, peaks as it fills
-    ("impact-bass-1", 72.74, 0.6),      # logo
-    ("sparkle", 74.33, 0.4),            # shine
+# sound effects keyed to the picture: (file, visual moment, volume); start = moment - measured peak + 1 frame
+PEAK = {"whoosh": 0.16, "whoosh-short": 0.16, "pop": 0.12, "impact-bass-1": 0.073, "impact-bass-2": 1.986,
+        "sparkle": 0.027, "click": 0.073, "whoosh-cinematic": 2.5}
+fxs = [
+    ("impact-bass-1", 2.5, 0.75),
+    ("pop", I + 3.1, 0.55), ("pop", M + 0.7, 0.5), ("pop", M + 3.6, 0.6),
+    ("impact-bass-2", A + 1.0, 0.7), ("sparkle", A + 1.25, 0.45),
+    ("pop", Hd + 0.3, 0.45), ("pop", Hd + 5.8, 0.5),
+    ("click", C + 4.15, 0.7), ("whoosh-cinematic", C + 4.8, 0.5),
+    ("impact-bass-1", O + 0.15, 0.6), ("sparkle", O + 1.75, 0.4),
 ]
-sfx = [(n, round(t + (HX if t >= 3.3 else 0.7), 3), v) for (n, t, v) in sfx if v > 0]
+for k, T in EVENTS:
+    if k == "wipe":
+        fxs += [("whoosh", T - 0.14, 0.6), ("whoosh-short", T + 0.22, 0.4)]
+    elif k == "whip":
+        fxs += [("whoosh-short", T, 0.55)]
+    elif k == "zoom":
+        fxs += [("whoosh", T, 0.5)]
+    elif k == "leak":
+        fxs += [("whoosh-short", T, 0.28), ("sparkle", T - 0.05, 0.18)]
+DUR = {"impact-bass-1": 2.12, "impact-bass-2": 2.59, "whoosh-short": 0.57, "whoosh": 0.57, "whoosh-cinematic": 3.2, "pop": 0.72, "click": 0.37, "sparkle": 1.8}
+sfx = sorted((n, round(max(0.0, t - PEAK[n] + 1 / 30), 3), v) for (n, t, v) in fxs)
 sfx.sort(key=lambda x: x[1])
-DUR = {"impact-bass-1": 2.12, "impact-bass-2": 2.59, "whoosh-short": 0.57, "whoosh": 0.57, "whoosh-cinematic": 3.2, "pop": 0.72, "click-soft": 0.37, "click": 0.37, "sparkle": 1.8}
+lanes_end = {}
+placed = []
+for n, t, v in sfx:
+    dd = min(DUR[n], TOTAL - t)
+    lane = 5
+    while lanes_end.get(lane, -1) > t:
+        lane += 1
+    lanes_end[lane] = t + dd
+    placed.append((n, t, v, dd, lane))
 sfx_html = "\n".join(
-    f'      <audio id="sfx{i}" class="clip" src="assets/sfx/{n}.mp3" data-start="{t}" data-duration="{min(DUR.get(n, 1.0), TOTAL - t):.2f}" data-track-index="{7 if n == 'whoosh-cinematic' else 5 + (i % 2)}" data-volume="{v}" data-fade-out="0.12"></audio>'
-    for i, (n, t, v) in enumerate(sfx)
+    f'      <audio id="sfx{i}" class="clip" src="assets/sfx/{n}.mp3" data-start="{t}" data-duration="{dd:.2f}" data-track-index="{lane}" data-volume="{v}" data-fade-out="0.12"></audio>'
+    for i, (n, t, v, dd, lane) in enumerate(placed)
 )
 
 index = f"""<!doctype html>

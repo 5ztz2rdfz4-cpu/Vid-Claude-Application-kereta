@@ -1,0 +1,75 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Montserrat',sans-serif;color:#fff;}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;}
+.wrap{position:absolute;inset:0;overflow:hidden;}
+.brand{position:absolute;left:56px;top:176px;display:flex;align-items:center;gap:14px;opacity:.95;}
+.brand img{height:44px;width:auto;}
+.brand .bt{display:flex;flex-direction:column;line-height:1;}
+.brand .bt b{font-weight:900;font-size:22px;letter-spacing:.22em;}
+.brand .bt span{font-weight:600;font-size:12px;letter-spacing:.42em;color:#cfcfcf;margin-top:4px;}
+.shade-b{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(8,8,10,0) 0%,rgba(8,8,10,.55) 55%,rgba(8,8,10,.8) 100%);}
+.shade-t{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(8,8,10,.62) 0%,rgba(8,8,10,0) 100%);}
+.caps{position:absolute;left:120px;right:250px;top:1000px;height:248px;}
+.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:60px;line-height:1.12;letter-spacing:-.01em;opacity:0;text-shadow:0 4px 22px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.5);}
+.cap .w{display:inline-block;color:rgba(255,255,255,.55);margin:0 .06em;}
+.gold{background:linear-gradient(180deg,#F6DDA0 0%,#E3B868 45%,#B8863C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:1.5px solid rgba(227,184,104,.7);border-radius:999px;font-weight:800;font-size:27px;letter-spacing:.18em;color:#E3B868;background:rgba(14,14,17,.55);}
+.card{background:rgba(16,16,19,.78);border:1.5px solid rgba(227,184,104,.38);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+
+#root{pointer-events:none;}
+#fx-wipe{position:absolute;inset:0;overflow:hidden;}
+#fx-bars{position:absolute;left:-660px;top:-200px;height:2320px;display:flex;gap:30px;}
+#fx-bars i{display:block;height:100%;transform:skewX(-20deg);}
+#fx-bars .b1{width:120px;background:linear-gradient(180deg,#F6DDA0,#E3B868 50%,#B8863C);}
+#fx-bars .b2{width:2100px;background:radial-gradient(60% 40% at 50% 50%,#1d1d22 0%,#0c0c0e 100%);border-left:6px solid #E3B868;border-right:6px solid #E3B868;}
+#fx-bars .b3{width:60px;background:linear-gradient(180deg,#F6DDA0,#B8863C);}
+#fx-logo{position:absolute;left:340px;top:870px;width:400px;height:auto;opacity:0;}
+#fx-leak{position:absolute;inset:-16%;opacity:0;overflow:hidden;mix-blend-mode:screen;}
+#fx-leak .ly{position:absolute;inset:-20%;}
+.fx-amber{background:radial-gradient(ellipse 55% 110% at 12% 55%,rgba(255,240,200,.95),transparent 46%),radial-gradient(ellipse 75% 120% at 26% 52%,rgba(255,150,60,.8),transparent 66%);filter:blur(28px);}
+.fx-gold{background:linear-gradient(104deg,transparent 24%,rgba(255,170,70,.35) 40%,rgba(255,246,210,.8) 51%,rgba(255,150,60,.25) 62%,transparent 78%);filter:blur(20px);}
+#fx-white{position:absolute;inset:0;background:#FFF6E4;opacity:0;}
+</style>
+  <div id="root" data-composition-id="fx" data-width="1080" data-height="1920" data-duration="75.94" >
+    <div id="fx-leak" data-layout-ignore><div class="ly fx-amber"></div><div class="ly fx-gold"></div></div>
+    <div id="fx-white" data-layout-ignore></div>
+    <div id="fx-wipe" data-layout-ignore><div id="fx-bars"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div><img id="fx-logo" src="assets/img/mark_dark.png" alt=""></div>
+  </div>
+  <script>
+    (function(){
+    const tl = gsap.timeline({ paused: true });
+    const Q = (s) => document.querySelector(s);
+    const QA = (s) => Array.from(document.querySelectorAll(s));
+    tl.set('#fx-bars', { x: -3000 }, 0);
+    tl.set('#fx-leak', { opacity: 0 }, 0);
+    tl.set('#fx-white', { opacity: 0 }, 0);
+    tl.fromTo('#fx-bars', { x: -3000 }, { x: 0, duration: 0.34, ease: 'power3.out' }, 10.600);
+    tl.fromTo('#fx-bars', { x: 0 }, { x: 2900, duration: 0.34, ease: 'power3.in', immediateRender: false }, 11.020);
+    tl.fromTo('#fx-logo', { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.14, ease: 'power2.out' }, 10.840);
+    tl.to('#fx-logo', { opacity: 0, scale: 1.08, duration: 0.1, ease: 'power2.in' }, 11.010);
+    tl.fromTo('#fx-bars', { x: -3000 }, { x: 0, duration: 0.34, ease: 'power3.out', immediateRender: false }, 31.600);
+    tl.fromTo('#fx-bars', { x: 0 }, { x: 2900, duration: 0.34, ease: 'power3.in', immediateRender: false }, 32.020);
+    tl.fromTo('#fx-logo', { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.14, ease: 'power2.out', immediateRender: false }, 31.840);
+    tl.to('#fx-logo', { opacity: 0, scale: 1.08, duration: 0.1, ease: 'power2.in' }, 32.010);
+    tl.fromTo('#fx-bars', { x: -3000 }, { x: 0, duration: 0.34, ease: 'power3.out', immediateRender: false }, 52.700);
+    tl.fromTo('#fx-bars', { x: 0 }, { x: 2900, duration: 0.34, ease: 'power3.in', immediateRender: false }, 53.120);
+    tl.fromTo('#fx-logo', { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.14, ease: 'power2.out', immediateRender: false }, 52.940);
+    tl.to('#fx-logo', { opacity: 0, scale: 1.08, duration: 0.1, ease: 'power2.in' }, 53.110);
+    tl.fromTo('#fx-leak', { opacity: 0 }, { opacity: 0.85, duration: 0.32, ease: 'sine.out' }, 25.740);
+    tl.to('#fx-leak', { opacity: 0, duration: 0.42, ease: 'sine.inOut' }, 26.080);
+    tl.fromTo('#fx-white', { opacity: 0 }, { opacity: 0.5, duration: 0.1, ease: 'power2.out' }, 25.980);
+    tl.to('#fx-white', { opacity: 0, duration: 0.22, ease: 'power2.out' }, 26.090);
+    tl.fromTo('.fx-amber', { xPercent: -24, rotation: -4 }, { xPercent: 20, rotation: 3, duration: 1.0, ease: 'sine.inOut' }, 25.660);
+    tl.fromTo('.fx-gold', { xPercent: -30 }, { xPercent: 26, duration: 1.0, ease: 'sine.inOut' }, 25.660);
+    tl.fromTo('#fx-leak', { opacity: 0 }, { opacity: 0.85, duration: 0.32, ease: 'sine.out', immediateRender: false }, 44.540);
+    tl.to('#fx-leak', { opacity: 0, duration: 0.42, ease: 'sine.inOut' }, 44.880);
+    tl.fromTo('#fx-white', { opacity: 0 }, { opacity: 0.5, duration: 0.1, ease: 'power2.out', immediateRender: false }, 44.780);
+    tl.to('#fx-white', { opacity: 0, duration: 0.22, ease: 'power2.out' }, 44.890);
+    tl.fromTo('.fx-amber', { xPercent: -24, rotation: -4 }, { xPercent: 20, rotation: 3, duration: 1.0, ease: 'sine.inOut', immediateRender: false }, 44.460);
+    tl.fromTo('.fx-gold', { xPercent: -30 }, { xPercent: 26, duration: 1.0, ease: 'sine.inOut', immediateRender: false }, 44.460);
+
+    window.__timelines["fx"] = tl;
+    })();
+  </script>
+</template>

@@ -17,11 +17,10 @@
 .chip{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border:1.5px solid rgba(227,184,104,.7);border-radius:999px;font-weight:800;font-size:27px;letter-spacing:.18em;color:#E3B868;background:rgba(14,14,17,.55);}
 .card{background:rgba(16,16,19,.78);border:1.5px solid rgba(227,184,104,.38);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);}
 </style>
-  <div id="root" data-composition-id="leg2" data-width="1080" data-height="1920" data-duration="13.7" >
-      <div class="wrap" id="leg2-w0"><video id="leg2-v0" class="clip full" data-start="0.000" data-duration="4.270" data-track-index="0" src="assets/video/l2a.mp4" muted playsinline></video></div>
-      <div class="wrap" id="leg2-w1"><video id="leg2-v1" class="clip full" data-start="4.270" data-duration="3.270" data-track-index="0" src="assets/video/l2b.mp4" muted playsinline></video></div>
-      <div class="wrap" id="leg2-w2"><video id="leg2-v2" class="clip full" data-start="7.540" data-duration="3.270" data-track-index="0" src="assets/video/l2c.mp4" muted playsinline></video></div>
-      <div class="wrap" id="leg2-w3"><video id="leg2-v3" class="clip full" data-start="10.810" data-duration="2.890" data-track-index="0" src="assets/video/l2d.mp4" muted playsinline></video></div>
+  <div id="root" data-composition-id="leg2" data-width="1080" data-height="1920" data-duration="12.1" >
+      <div class="wrap" id="leg2-w0"><video id="leg2-v0" class="clip full" data-start="0.000" data-duration="4.500" data-track-index="0" src="assets/video/l2a.mp4" muted playsinline></video></div>
+      <div class="wrap" id="leg2-w1"><video id="leg2-v1" class="clip full" data-start="4.500" data-duration="4.000" data-track-index="0" src="assets/video/l2b.mp4" muted playsinline></video></div>
+      <div class="wrap" id="leg2-w2"><video id="leg2-v2" class="clip full" data-start="8.500" data-duration="3.600" data-track-index="0" src="assets/video/l2c.mp4" muted playsinline></video></div>
     <div class="shade-t"></div>
     <div class="brand" data-layout-ignore><img src="assets/img/mark_dark.png" alt=""><div class="bt"><b>SALAM</b><span>AUTOMOBILE</span></div></div>
   </div>
@@ -30,11 +29,11 @@
     const tl = gsap.timeline({ paused: true });
     const Q = (s) => document.querySelector(s);
     const QA = (s) => Array.from(document.querySelectorAll(s));
-    tl.fromTo('#leg2-w0', { scale: 1.1, filter: 'blur(14px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }, 0);
-    tl.fromTo('#leg2-w1', { scale: 1.07 }, { scale: 1, duration: 0.45, ease: 'expo.out' }, 4.270);
-    tl.fromTo('#leg2-w2', { scale: 1.07 }, { scale: 1, duration: 0.45, ease: 'expo.out' }, 7.540);
-    tl.fromTo('#leg2-w3', { scale: 1.07 }, { scale: 1, duration: 0.45, ease: 'expo.out' }, 10.810);
-    tl.to('#leg2-w3', { filter: 'blur(12px)', scale: 1.05, duration: 0.18, ease: 'power3.in' }, 13.520);
+    tl.fromTo('#leg2-w0', { x: 170, scale: 1.3, filter: 'blur(22px)' }, { x: 0, scale: 1, filter: 'blur(0px)', duration: 0.34, ease: 'expo.out' }, 0.000);
+    tl.to('#leg2-w0', { scale: 1.7, filter: 'blur(20px)', duration: 0.22, ease: 'power3.in' }, 4.280);
+    tl.fromTo('#leg2-w1', { scale: 1.35, filter: 'blur(18px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.42, ease: 'expo.out' }, 4.500);
+    tl.fromTo('#leg2-w2', { scale: 1.06 }, { scale: 1, duration: 0.7, ease: 'expo.out' }, 8.500);
+    tl.to('#leg2-w2', { scale: 1.7, filter: 'blur(20px)', duration: 0.22, ease: 'power3.in' }, 11.880);
 
     window.__timelines["leg2"] = tl;
     })();

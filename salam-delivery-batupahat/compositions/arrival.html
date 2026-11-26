@@ -24,9 +24,9 @@
 .ar p{font-weight:800;font-size:46px;margin-top:14px;}
 .ar small{display:block;font-weight:600;font-size:28px;color:#dedede;margin-top:14px;letter-spacing:.04em;}
 </style>
-  <div id="root" data-composition-id="arrival" data-width="1080" data-height="1920" data-duration="4.0" >
+  <div id="root" data-composition-id="arrival" data-width="1080" data-height="1920" data-duration="4.6" >
     <div class="wrap" id="ar-cam">
-      <video id="ar-v" class="clip full" data-start="0" data-duration="4.0" data-track-index="0" src="assets/video/l2e.mp4" muted playsinline></video>
+      <video id="ar-v" class="clip full" data-start="0" data-duration="4.6" data-track-index="0" src="assets/video/l2e.mp4" muted playsinline></video>
     </div>
     <div id="ar-dim"></div>
     <div class="shade-t"></div>
@@ -44,15 +44,14 @@
     const Q = (s) => document.querySelector(s);
     const QA = (s) => Array.from(document.querySelectorAll(s));
 
-    tl.fromTo('#ar-cam', { scale: 1.08, filter: 'blur(14px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }, 0);
+    tl.fromTo('#ar-cam', { scale: 1.35, filter: 'blur(18px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.42, ease: 'expo.out' }, 0.000);
     tl.fromTo('#ar-dim', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.inOut' }, 0.75);
     tl.fromTo('#ar-ok', { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.55, ease: 'back.out(1.8)' }, 0.95);
     tl.fromTo('#ar-tick', { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.35, ease: 'power2.out' }, 1.25);
     tl.fromTo('#ar-h', { opacity: 0, scale: 1.4, filter: 'blur(12px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 1.05);
     tl.fromTo('#ar-p', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2 }, 1.35);
     tl.fromTo('#ar-s', { opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.2 }, 1.6);
-    tl.to('.ar', { y: -70, opacity: 0, filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }, 3.80);
-    tl.to('#ar-cam', { filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }, 3.80);
+    tl.to('.ar', { y: -70, opacity: 0, filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }, 4.40);
 
     window.__timelines["arrival"] = tl;
     })();

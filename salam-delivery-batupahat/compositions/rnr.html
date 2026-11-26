@@ -33,8 +33,8 @@
     const tl = gsap.timeline({ paused: true });
     const Q = (s) => document.querySelector(s);
     const QA = (s) => Array.from(document.querySelectorAll(s));
-    tl.fromTo('#rr-cam', { scale: 1.08, filter: 'blur(14px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.32, ease: 'expo.out' }, 0);
-    tl.to('#rr-cam', { scale: 1.06, filter: 'blur(12px)', duration: 0.18, ease: 'power3.in' }, 4.220);
+    tl.fromTo('#rr-cam', { scale: 1.06 }, { scale: 1, duration: 0.7, ease: 'expo.out' }, 0.000);
+    tl.to('#rr-cam', { x: -170, scale: 1.3, filter: 'blur(22px)', duration: 0.2, ease: 'power3.in' }, 4.200);
 
     QA('.cap-rr').forEach((g) => {
       const s = +g.dataset.s, e = +g.dataset.e;

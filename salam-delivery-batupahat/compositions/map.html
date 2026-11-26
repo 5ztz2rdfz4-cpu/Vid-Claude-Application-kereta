@@ -31,7 +31,7 @@
 .st b span{font-size:24px;color:#fff;margin-left:6px;letter-spacing:.04em;}
 .st em{display:block;font-style:normal;font-weight:600;font-size:24px;color:#a9a9b0;margin-top:10px;}
 </style>
-  <div id="root" data-composition-id="map" data-width="1080" data-height="1920" data-duration="6.44" >
+  <div id="root" data-composition-id="map" data-width="1080" data-height="1920" data-duration="7.0" >
     <div id="mp-bg"></div>
     <div class="brand" data-layout-ignore><img src="assets/img/mark_dark.png" alt=""><div class="bt"><b>SALAM</b><span>AUTOMOBILE</span></div></div>
     <div class="mp-head"><small id="mp-k">PERJALANAN HARI INI</small><h2 id="mp-t"><span class="mw">KL</span><span class="mw a">&#10140;</span><span class="mw gold">BATU PAHAT</span></h2></div>
@@ -113,8 +113,9 @@
     tl.fromTo('#mp-bp-ring', { attr: { r: 14 }, opacity: 1 }, { attr: { r: 60 }, opacity: 0, duration: 0.9, ease: 'power2.out' }, 3.7);
     tl.fromTo('#mp-car', { opacity: 1 }, { opacity: 0, duration: 0.2 }, 3.65);
     tl.fromTo(['#mp-s1','#mp-s2','#mp-s3'], { opacity: 0, y: 40, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.45, stagger: 0.15, ease: 'expo.out' }, 1.2);
-    // exit: everything whips up
-    tl.to(['.mp-head','#mp-svg','.stats'], { y: -80, opacity: 0, filter: 'blur(12px)', duration: 0.22, ease: 'power3.in' }, 6.22);
+    // exit: dive into the map
+    tl.to(['.mp-head','.stats','.brand'], { opacity: 0, filter: 'blur(10px)', duration: 0.25, ease: 'power2.in' }, 6.68);
+    tl.to('#mp-world', { scale: 6, filter: 'blur(10px)', opacity: 0.4, duration: 0.42, ease: 'power3.in' }, 6.58);
 
     window.__timelines["map"] = tl;
     })();

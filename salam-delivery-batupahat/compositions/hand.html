@@ -27,10 +27,10 @@
 .fin .w2{display:inline-block;opacity:0;margin:0 .1em;}
 .fin .gold{text-shadow:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55));}
 </style>
-  <div id="root" data-composition-id="hand" data-width="1080" data-height="1920" data-duration="10.8" >
+  <div id="root" data-composition-id="hand" data-width="1080" data-height="1920" data-duration="11.18" >
     <div class="wrap" id="ho-w0"><video id="ho-v0" class="clip full" data-start="0" data-duration="3.5" data-track-index="0" src="assets/video/h1.mp4" muted playsinline></video></div>
     <div class="wrap" id="ho-w1"><video id="ho-v1" class="clip full" data-start="3.5" data-duration="5.0" data-track-index="0" src="assets/video/h2.mp4" muted playsinline></video></div>
-    <div class="wrap" id="ho-w2"><video id="ho-v2" class="clip full" data-start="8.5" data-duration="2.3" data-track-index="0" src="assets/video/h3.mp4" muted playsinline></video></div>
+    <div class="wrap" id="ho-w2"><video id="ho-v2" class="clip full" data-start="8.5" data-duration="2.68" data-track-index="0" src="assets/video/h3.mp4" muted playsinline></video></div>
     <div class="shade-t"></div><div class="shade-b"></div>
     <div class="brand" data-layout-ignore><img src="assets/img/mark_dark.png" alt=""><div class="bt"><b>SALAM</b><span>AUTOMOBILE</span></div></div>
     <div class="ho-chip"><div class="chip" id="ho-chip"><svg width="30" height="30" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.2" fill="none" stroke="#E3B868" stroke-width="2.2"/><path d="M12 12h9M18 12v3M21 12v2" stroke="#E3B868" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>SERAH KERETA &amp; WALKTHROUGH</div></div>
@@ -49,16 +49,18 @@
     const Q = (s) => document.querySelector(s);
     const QA = (s) => Array.from(document.querySelectorAll(s));
 
-    tl.fromTo('#ho-w0', { scale: 1.08, filter: 'blur(14px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.35, ease: 'expo.out' }, 0);
-    tl.fromTo('#ho-w1', { scale: 1.07 }, { scale: 1, duration: 0.45, ease: 'expo.out' }, 3.5);
-    tl.fromTo('#ho-w2', { scale: 1.07 }, { scale: 1, duration: 0.45, ease: 'expo.out' }, 8.5);
+    tl.fromTo('#ho-w0', { scale: 1.06 }, { scale: 1, duration: 0.7, ease: 'expo.out' }, 0.000);
+    tl.to('#ho-w0', { x: -170, scale: 1.3, filter: 'blur(22px)', duration: 0.2, ease: 'power3.in' }, 3.300);
+    tl.fromTo('#ho-w1', { x: 170, scale: 1.3, filter: 'blur(22px)' }, { x: 0, scale: 1, filter: 'blur(0px)', duration: 0.34, ease: 'expo.out' }, 3.500);
+    tl.to('#ho-w1', { scale: 1.7, filter: 'blur(20px)', duration: 0.22, ease: 'power3.in' }, 8.280);
+    tl.fromTo('#ho-w2', { scale: 1.35, filter: 'blur(18px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.42, ease: 'expo.out' }, 8.500);
+    tl.to('#ho-w2', { x: -170, scale: 1.3, filter: 'blur(22px)', duration: 0.2, ease: 'power3.in' }, 10.980);
     tl.fromTo('#ho-chip', { opacity: 0, y: -30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.4, ease: 'expo.out' }, 0.3);
     tl.to('#ho-chip', { opacity: 0, filter: 'blur(8px)', duration: 0.2, ease: 'power2.in' }, 3.25);
     tl.fromTo('#ho-tip', { opacity: 0, x: 60, filter: 'blur(10px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.45, ease: 'expo.out' }, 5.8);
     tl.to('#ho-tip', { opacity: 0, x: -40, filter: 'blur(8px)', duration: 0.2, ease: 'power3.in' }, 8.3);
     tl.fromTo('#ho-fin .w2', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.14, stagger: 0.08 }, 8.6);
-    tl.to('#ho-fin', { y: -60, opacity: 0, filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }, 10.60);
-    tl.to('#ho-w2', { filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }, 10.60);
+    tl.to('#ho-fin', { x: -170, opacity: 0, filter: 'blur(12px)', duration: 0.2, ease: 'power3.in' }, 10.98);
 
     QA('.cap-ho').forEach((g) => {
       const s = +g.dataset.s, e = +g.dataset.e;
