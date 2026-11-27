@@ -1,0 +1,214 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    /* phase 1: the question */
+    #sp-q {
+      position: absolute;
+      left: 0;
+      top: 470px;
+      width: 1080px;
+      text-align: center;
+    }
+    #sp-q .l {
+      font-size: 80px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    #sp-neg {
+      position: relative;
+      display: inline-block;
+      color: #9a9aa3;
+    }
+    #sp-strike {
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 52%;
+      height: 10px;
+      border-radius: 5px;
+      background: #e0485a;
+      transform-origin: 0 50%;
+    }
+    #sp-stamp {
+      position: absolute;
+      left: 50%;
+      top: 820px;
+      width: 520px;
+      margin-left: -260px;
+      text-align: center;
+      padding: 16px 0;
+      border-radius: 20px;
+      border: 5px solid #f0cf8a;
+      background: rgba(20, 15, 6, 0.9);
+      font-size: 60px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      box-shadow: 0 0 46px rgba(212, 168, 86, 0.5);
+    }
+    /* phase 2: spec board */
+    #sp-board {
+      position: absolute;
+      left: 120px;
+      top: 320px;
+      width: 840px;
+    }
+    #sp-title {
+      margin-top: 10px;
+      font-size: 58px;
+      font-weight: 900;
+    }
+    .sp-card {
+      position: relative;
+      overflow: hidden;
+      margin-top: 22px;
+    }
+    .sp-no {
+      position: absolute;
+      right: 24px;
+      top: 18px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: rgba(212, 168, 86, 0.75);
+    }
+    #sp-c1 {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 26px 34px;
+      margin-top: 30px;
+    }
+    #sp-num {
+      font-size: 150px;
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      min-width: 250px;
+    }
+    #sp-unit {
+      font-size: 64px;
+      font-weight: 900;
+      color: var(--gold-hi);
+      margin-left: 6px;
+    }
+    .sp-lbl-s {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #9b9ba3;
+    }
+    .sp-lbl-b {
+      font-size: 44px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    #sp-row {
+      display: flex;
+      gap: 22px;
+    }
+    #sp-row .sp-card {
+      flex: 1;
+      padding: 28px 28px 30px;
+    }
+    #sp-row .sp-lbl-b {
+      font-size: 40px;
+      margin-top: 18px;
+    }
+    #sp-c4 {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 28px 34px;
+    }
+    #sp-lvl {
+      margin-left: auto;
+      padding: 12px 22px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f1d59a, #c3913f);
+      color: #1a1307;
+      font-size: 30px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .sp-shine {
+      position: absolute;
+      top: -20%;
+      left: -40%;
+      width: 30%;
+      height: 140%;
+      background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 236, 190, 0.22), rgba(255, 255, 255, 0));
+    }
+  </style>
+  <div id="root" data-composition-id="specs" data-width="1080" data-height="1920">
+    <div id="sp-q">
+      <div class="l">Siapa kata Saga</div>
+      <div class="l"><span id="sp-neg">tak sesuai<span id="sp-strike"></span></span></div>
+      <div class="l">jadi kereta <span class="g-text">Raya?</span></div>
+    </div>
+    <div id="sp-stamp"><span class="g-text">MEMANG SESUAI!</span></div>
+
+    <div id="sp-board">
+      <div class="kicker" id="sp-kicker">Kenapa sesuai?</div>
+      <div id="sp-title">Saga MC3 <span class="g-text">datang dengan</span></div>
+
+      <div class="card card-gold sp-card" id="sp-c1">
+        <div class="sp-no" data-layout-ignore>01</div>
+        <div id="sp-num"><span class="g-text" id="sp-val">0.0</span><span id="sp-unit">L</span></div>
+        <div><div class="sp-lbl-s">DATANG DENGAN</div><div class="sp-lbl-b">Enjin <span class="g-text">Baru</span></div></div>
+        <div class="sp-shine"></div>
+      </div>
+
+      <div id="sp-row">
+        <div class="card sp-card" id="sp-c2">
+          <div class="sp-no" data-layout-ignore>02</div>
+          <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /><path d="M9 7h6M9 10h6" /></svg></div>
+          <div class="sp-lbl-b">Apple<br /><span class="g-text">CarPlay</span></div>
+          <div class="sp-shine"></div>
+        </div>
+        <div class="card sp-card" id="sp-c3">
+          <div class="sp-no" data-layout-ignore>03</div>
+          <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2.5" /><path d="M8 21h8M12 17v4" /><path d="M8 11l2.5 2.5L16 8" /></svg></div>
+          <div class="sp-lbl-b">Android<br /><span class="g-text">Auto</span></div>
+          <div class="sp-shine"></div>
+        </div>
+      </div>
+
+      <div class="card sp-card" id="sp-c4">
+        <div class="sp-no" data-layout-ignore>04</div>
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.3-7.5 9.8-4.3-1.5-7.5-5.2-7.5-9.8V5.8z" /><path d="M8.5 12l2.4 2.4 4.6-4.8" /></svg></div>
+        <div><div class="sp-lbl-s">BANTUAN PEMANDU</div><div class="sp-lbl-b"><span class="g-text">ADAS</span></div></div>
+        <div id="sp-lvl">LEVEL 1</div>
+        <div class="sp-shine"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // phase 1 — rhetorical question
+      tl.fromTo("#sp-q .l", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.42, stagger: 0.32, ease: "power3.out" }, 0.1);
+      tl.fromTo("#sp-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.inOut" }, 2.72);
+      tl.fromTo("#sp-stamp", { opacity: 0, scale: 2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.3, ease: "back.out(1.6)" }, 2.82);
+      tl.to(["#sp-q", "#sp-stamp"], { opacity: 0, y: -60, duration: 0.3, ease: "power2.in" }, 3.55);
+      // phase 2 — spec board
+      tl.fromTo("#sp-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 3.7);
+      tl.fromTo("#sp-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.78);
+      tl.fromTo("#sp-c1", { opacity: 0, y: 50, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 4.12);
+      const val = document.querySelector('[data-composition-id="specs"] #sp-val');
+      const ctr = { v: 0 };
+      tl.fromTo(ctr, { v: 0 }, { v: 1.5, duration: 0.75, ease: "power2.out", onUpdate: () => { val.textContent = ctr.v.toFixed(1); } }, 4.2);
+      tl.fromTo("#sp-c2", { opacity: 0, y: 50, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 6.25);
+      tl.fromTo("#sp-c3", { opacity: 0, y: 50, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 6.95);
+      tl.fromTo("#sp-c4", { opacity: 0, y: 50, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)" }, 8.58);
+      tl.fromTo("#sp-lvl", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 9.28);
+      // "lagi tu geng" — shine across the board
+      tl.fromTo(".sp-shine", { x: 0 }, { x: 1500, duration: 0.8, stagger: 0.06, ease: "power2.inOut" }, 9.7);
+      tl.to("#sp-board", { y: -60, opacity: 0, duration: 0.26, ease: "power2.in" }, 10.02);
+      window.__timelines["specs"] = tl;
+    })();
+  </script>
+</template>

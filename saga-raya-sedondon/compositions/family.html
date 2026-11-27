@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #fm-stack {
+      position: absolute;
+      left: 0;
+      top: 400px;
+      width: 1080px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #fm-title {
+      margin-top: 22px;
+    }
+    #fm-fam-word {
+      display: inline-block;
+      position: relative;
+    }
+    #fm-underline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #f3dca4, #b8873c);
+      transform-origin: 0 50%;
+    }
+    #fm-row {
+      margin-top: 70px;
+      display: flex;
+      align-items: flex-end;
+      gap: 26px;
+      height: 360px;
+    }
+    .fm-fig {
+      width: 170px;
+      height: 320px;
+    }
+    .fm-fig.kid {
+      width: 124px;
+      height: 234px;
+    }
+    #fm-floor {
+      width: 760px;
+      height: 3px;
+      margin-top: 8px;
+      background: linear-gradient(90deg, rgba(212, 168, 86, 0), rgba(212, 168, 86, 0.6), rgba(212, 168, 86, 0));
+    }
+    #fm-tag {
+      margin-top: 34px;
+    }
+  </style>
+  <div id="root" data-composition-id="family" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <pattern id="fm-songket" width="22" height="22" patternUnits="userSpaceOnUse">
+          <rect width="22" height="22" fill="#2a2a30" />
+          <path d="M11 2 L20 11 L11 20 L2 11 Z" fill="none" stroke="#e3c27c" stroke-width="2" />
+          <circle cx="11" cy="11" r="2.4" fill="#e3c27c" />
+        </pattern>
+      </defs>
+    </svg>
+    <div id="fm-stack">
+      <div class="kicker" id="fm-kicker">Biasanya…</div>
+      <div class="h-lg" id="fm-title">Sedondon dengan<br /><span id="fm-fam-word"><span class="g-text">Family</span><span id="fm-underline"></span></span></div>
+      <div id="fm-row">
+        <!-- ayah -->
+        <svg class="fm-fig" id="fm-f0" viewBox="0 0 160 300">
+          <path class="fm-body" d="M28 300 L38 150 Q44 112 80 112 Q116 112 122 150 L132 300 Z" fill="#3b4a63" />
+          <rect class="fm-sampin" x="33" y="205" width="94" height="52" rx="6" fill="url(#fm-songket)" opacity="0" />
+          <circle cx="80" cy="72" r="34" fill="#e2b48a" />
+          <rect x="50" y="30" width="60" height="26" rx="5" fill="#111" />
+        </svg>
+        <!-- ibu -->
+        <svg class="fm-fig" id="fm-f1" viewBox="0 0 160 300">
+          <path class="fm-body" d="M24 300 L36 150 Q44 116 80 116 Q116 116 124 150 L136 300 Z" fill="#4a6b5a" />
+          <path class="fm-body" d="M38 84 Q38 26 80 26 Q122 26 122 84 L130 148 Q80 170 30 148 Z" fill="#4a6b5a" />
+          <circle cx="80" cy="76" r="27" fill="#e2b48a" />
+        </svg>
+        <!-- anak lelaki -->
+        <svg class="fm-fig kid" id="fm-f2" viewBox="0 0 160 300">
+          <path class="fm-body" d="M28 300 L38 150 Q44 112 80 112 Q116 112 122 150 L132 300 Z" fill="#6b4a7a" />
+          <rect class="fm-sampin" x="33" y="205" width="94" height="52" rx="6" fill="url(#fm-songket)" opacity="0" />
+          <circle cx="80" cy="72" r="34" fill="#e2b48a" />
+          <rect x="50" y="30" width="60" height="26" rx="5" fill="#111" />
+        </svg>
+        <!-- anak perempuan -->
+        <svg class="fm-fig kid" id="fm-f3" viewBox="0 0 160 300">
+          <path class="fm-body" d="M24 300 L36 150 Q44 116 80 116 Q116 116 124 150 L136 300 Z" fill="#7a6a3b" />
+          <path class="fm-body" d="M38 84 Q38 26 80 26 Q122 26 122 84 L130 148 Q80 170 30 148 Z" fill="#7a6a3b" />
+          <circle cx="80" cy="76" r="27" fill="#e2b48a" />
+        </svg>
+      </div>
+      <div id="fm-floor"></div>
+      <div class="chip" id="fm-tag">Sama warna · Sama tema</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#fm-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#fm-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2);
+      for (let i = 0; i < 4; i++) {
+        tl.fromTo(`#fm-f${i}`, { opacity: 0, y: 60, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 0.38 + i * 0.1);
+      }
+      tl.fromTo("#fm-floor", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.4);
+      // "sedondon": everyone turns the same maroon + songket sampin
+      tl.to("#fm-row .fm-body", { attr: { fill: "#8c1d2c" }, duration: 0.45, stagger: 0.06, ease: "power2.inOut" }, 1.8);
+      tl.to("#fm-row .fm-sampin", { opacity: 1, duration: 0.35, stagger: 0.1, ease: "power2.out" }, 2.0);
+      tl.fromTo("#fm-row", { y: 0 }, { y: -12, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 1.85);
+      tl.fromTo("#fm-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.2);
+      tl.fromTo("#fm-underline", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 2.95);
+      tl.to("#fm-stack", { y: -60, opacity: 0, duration: 0.26, ease: "power2.in" }, 3.22);
+      window.__timelines["family"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,201 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-stack {
+      position: absolute;
+      left: 0;
+      top: 420px;
+      width: 1080px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #hk-chip svg {
+      width: 30px;
+      height: 30px;
+    }
+    #hk-l1 {
+      margin-top: 44px;
+      font-size: 84px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    #hk-l2 {
+      margin-top: 18px;
+      font-size: 60px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+    #hk-l2 .num {
+      font-size: 72px;
+      font-weight: 900;
+    }
+    #hk-tiles {
+      margin-top: 64px;
+      display: flex;
+      gap: 10px;
+      perspective: 900px;
+      position: relative;
+    }
+    .hk-tile {
+      width: 84px;
+      height: 122px;
+      position: relative;
+    }
+    .hk-inner {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+    .hk-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      font-weight: 900;
+    }
+    .hk-front {
+      background: linear-gradient(180deg, #1e1e23, #141417);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      color: #8d8d97;
+      font-size: 54px;
+    }
+    .hk-back {
+      background: linear-gradient(180deg, #2b2416, #15120c);
+      border: 2px solid rgba(232, 196, 120, 0.85);
+      box-shadow: 0 0 26px rgba(212, 168, 86, 0.35);
+      transform: rotateY(180deg);
+      font-size: 70px;
+    }
+    #hk-burst {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1000px;
+      height: 520px;
+      margin-left: -500px;
+      margin-top: -260px;
+      background: radial-gradient(closest-side, rgba(240, 200, 120, 0.45), rgba(240, 200, 120, 0) 75%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #hk-sparks {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+    }
+    .hk-spark {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      margin: -9px 0 0 -9px;
+      background: linear-gradient(135deg, #f8e3ad, #c1903f);
+      opacity: 0;
+    }
+    #hk-sub {
+      margin-top: 46px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: #e7e7ec;
+    }
+    #hk-sub .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    #hk-moon {
+      position: absolute;
+      left: 96px;
+      top: 300px;
+      width: 150px;
+      height: 150px;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <svg id="hk-moon" viewBox="0 0 150 150" data-layout-ignore>
+      <defs>
+        <linearGradient id="hk-mg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f8e3ad" />
+          <stop offset="1" stop-color="#b8873c" />
+        </linearGradient>
+      </defs>
+      <path d="M92 18 A 58 58 0 1 0 128 112 A 46 46 0 1 1 92 18 Z" fill="url(#hk-mg)" />
+      <path d="M118 40 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1 z" fill="#f3dca4" />
+    </svg>
+
+    <div id="hk-stack">
+      <div id="hk-chip" class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2"><path d="M14.5 3.5a8.5 8.5 0 1 0 6 13.8A7 7 0 1 1 14.5 3.5z" /></svg>
+        Edisi Raya
+      </div>
+      <div id="hk-l1">Cakap pasal <span class="g-text">Raya</span>,</div>
+      <div id="hk-l2">mesti ada <span class="num g-text">1</span> perkataan ni…</div>
+
+      <div id="hk-tiles">
+        <div id="hk-burst"></div>
+        <div class="hk-tile" id="hk-t0"><div class="hk-inner"><div class="hk-face hk-front">?</div><div class="hk-face hk-back"><span class="g-text">S</span></div></div></div>
+        <div class="hk-tile" id="hk-t1"><div class="hk-inner"><div class="hk-face hk-front">?</div><div class="hk-face hk-back"><span class="g-text">E</span></div></div></div>
+        <div class="hk-tile" id="hk-t2"><div class="hk-inner"><div class="hk-face hk-front">?</div><div class="hk-face hk-back"><span class="g-text">D</span></div></div></div>
+        <div class="hk-tile" id="hk-t3"><div class="hk-inner"><div class="hk-face hk-front">?</div><div class="hk-face hk-back"><span class="g-text">O</span></div></div></div>
+        <div class="hk-tile" id="hk-t4"><div class="hk-inner"><div class="hk-face hk-front">?</div><div class="hk-face hk-back"><span class="g-text">N</span></div></div></div>
+        <div class="hk-tile" id="hk-t5"><div class="hk-inner"><div class="hk-face hk-front">?</div><div class="hk-face hk-back"><span class="g-text">D</span></div></div></div>
+        <div class="hk-tile" id="hk-t6"><div class="hk-inner"><div class="hk-face hk-front">?</div><div class="hk-face hk-back"><span class="g-text">O</span></div></div></div>
+        <div class="hk-tile" id="hk-t7"><div class="hk-inner"><div class="hk-face hk-front">?</div><div class="hk-face hk-back"><span class="g-text">N</span></div></div></div>
+        <div id="hk-sparks" data-layout-ignore>
+          <div class="hk-spark" id="hk-s0"></div><div class="hk-spark" id="hk-s1"></div><div class="hk-spark" id="hk-s2"></div><div class="hk-spark" id="hk-s3"></div>
+          <div class="hk-spark" id="hk-s4"></div><div class="hk-spark" id="hk-s5"></div><div class="hk-spark" id="hk-s6"></div><div class="hk-spark" id="hk-s7"></div>
+          <div class="hk-spark" id="hk-s8"></div><div class="hk-spark" id="hk-s9"></div>
+        </div>
+      </div>
+
+      <div id="hk-sub"><span>Sama warna</span><span class="dot"></span><span>Sama gaya</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const R = 4.94; // "Sedondon" spoken
+      // frame 0 already reads: headline + puzzle (settle in, never blank)
+      tl.fromTo("#hk-chip", { opacity: 1, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-l1", { opacity: 1, scale: 1.08 }, { scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-moon", { opacity: 1, rotation: -18, scale: 0.85 }, { opacity: 1, rotation: 0, scale: 1, duration: 0.9, ease: "back.out(1.6)" }, 0.1);
+      tl.fromTo("#hk-l2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.7);
+      for (let i = 0; i < 8; i++) {
+        tl.fromTo(`#hk-t${i}`, { opacity: 1, y: 14, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, i * 0.05);
+        // tease: slight jiggle while waiting for the word
+        tl.fromTo(`#hk-t${i} .hk-inner`, { rotationY: 0 }, { rotationY: 18, duration: 0.12, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.7 + i * 0.06);
+        // the flip reveal
+        tl.fromTo(`#hk-t${i} .hk-inner`, { rotationY: 0 }, { rotationY: 180, duration: 0.5, ease: "back.out(1.3)", immediateRender: false }, R - 0.06 + i * 0.045);
+      }
+      tl.fromTo("#hk-burst", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.1, duration: 0.25, ease: "power2.out" }, R + 0.05);
+      tl.to("#hk-burst", { opacity: 0.25, scale: 1.25, duration: 0.7, ease: "power2.out" }, R + 0.3);
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2 + 0.3;
+        const dist = 360 + (i % 3) * 70;
+        tl.fromTo(`#hk-s${i}`, { opacity: 1, x: 0, y: 0, rotation: 45, scale: 0.6 },
+          { opacity: 0, x: Math.cos(a) * dist, y: Math.sin(a) * dist * 0.55, rotation: 225, scale: 1.1, duration: 0.85, ease: "power3.out" }, R + 0.05);
+      }
+      tl.fromTo("#hk-tiles", { scale: 1 }, { scale: 1.06, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, R + 0.05);
+      tl.fromTo("#hk-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, R + 0.42);
+      // exit
+      tl.to("#hk-stack", { y: -70, opacity: 0, duration: 0.28, ease: "power2.in" }, 5.62);
+      tl.to("#hk-moon", { opacity: 0, duration: 0.25 }, 5.62);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

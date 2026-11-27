@@ -1,0 +1,265 @@
+<!doctype html>
+<html
+  lang="ms"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Brand","default":"Salam Automobile"},
+    {"id":"gold","type":"color","label":"Gold","default":"#d4a856"},
+    {"id":"ground","type":"color","label":"Background","default":"#0b0b0d"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b0b0d;
+        --card: #151518;
+        --card2: #1c1c21;
+        --line: rgba(255, 255, 255, 0.09);
+        --gold: #d4a856;
+        --gold-hi: #f3dca4;
+        --gold-lo: #9e7434;
+        --ink: #ffffff;
+        --mute: #8f8f98;
+        --maroon: #8c1d2c;
+        --navy: #1d2a55;
+        --cream: #f4ede1;
+        --font: "Montserrat", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      /* ---------- shared brand classes (used inside scene templates) ---------- */
+      .g-text {
+        background: linear-gradient(180deg, #f8e6b4 0%, #e0b766 48%, #a87b36 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .kicker {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .h-xl {
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+      }
+      .h-lg {
+        font-size: 72px;
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+      }
+      .h-md {
+        font-size: 50px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .body-t {
+        font-size: 30px;
+        font-weight: 600;
+        color: #c9c9cf;
+        line-height: 1.3;
+      }
+      .card {
+        background: linear-gradient(180deg, #1b1b20 0%, #131316 100%);
+        border: 1.5px solid var(--line);
+        border-radius: 28px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+      .card-gold {
+        border-color: rgba(212, 168, 86, 0.55);
+        box-shadow: 0 0 0 1px rgba(212, 168, 86, 0.15), 0 24px 60px rgba(212, 168, 86, 0.18);
+      }
+      .icon-box {
+        width: 84px;
+        height: 84px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%);
+        border: 1.5px solid rgba(212, 168, 86, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+      }
+      .icon-box svg {
+        width: 46px;
+        height: 46px;
+        stroke: var(--gold-hi);
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(212, 168, 86, 0.6);
+        background: rgba(212, 168, 86, 0.1);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold-hi);
+      }
+      .check {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #f1d59a, #c3913f);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 24px rgba(212, 168, 86, 0.55);
+      }
+      .check svg {
+        width: 32px;
+        height: 32px;
+        stroke: #1a1307;
+        stroke-width: 4;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="59.8"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- persistent dark background + Raya decor -->
+      <div id="bg" data-composition-id="bg" data-composition-src="compositions/bg.html"
+        data-start="0" data-duration="54.1" data-track-index="0" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:1"></div>
+
+      <!-- scenes, back to back -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="5.95" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="family" data-composition-id="family" data-composition-src="compositions/family.html"
+        data-start="5.95" data-duration="3.5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="kereta" data-composition-id="kereta" data-composition-src="compositions/kereta.html"
+        data-start="9.45" data-duration="7.0" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="songket" data-composition-id="songket" data-composition-src="compositions/songket.html"
+        data-start="16.45" data-duration="6.2" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="ngam" data-composition-id="ngam" data-composition-src="compositions/ngam.html"
+        data-start="22.65" data-duration="5.6" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="specs" data-composition-id="specs" data-composition-src="compositions/specs.html"
+        data-start="28.25" data-duration="10.3" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="kampung" data-composition-id="kampung" data-composition-src="compositions/kampung.html"
+        data-start="38.55" data-duration="4.3" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="team" data-composition-id="team" data-composition-src="compositions/team.html"
+        data-start="42.85" data-duration="5.55" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html"
+        data-start="48.4" data-duration="5.65" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="54.05" data-duration="5.75" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:6"></div>
+
+      <!-- brand header (from scene 2 to CTA) -->
+      <div id="header" data-composition-id="header" data-composition-src="compositions/header.html"
+        data-start="5.95" data-duration="48.1" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:4"></div>
+
+      <!-- karaoke captions -->
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="54.05" data-track-index="3" data-track-kind="captions"
+        data-width="1080" data-height="1920" style="z-index:5"></div>
+
+      <!-- voice (cleaned) -->
+      <audio id="voice" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="56.92"
+        data-track-index="10" data-volume="1"></audio>
+      <!-- music bed -->
+      <audio id="bgm" class="clip" src="assets/audio/bgm.wav" data-start="0" data-duration="59.8"
+        data-track-index="11" data-volume="1" data-timeline-role="music"></audio>
+      <!-- sound effects (one lane; second lane only where they overlap) -->
+      <audio id="sfx-hook-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="0" data-duration="0.57" data-track-index="12" data-volume="0.55"></audio>
+      <audio id="sfx-tile-1" class="clip" src="assets/sfx/click-soft.mp3" data-start="0.55" data-duration="0.37" data-track-index="14" data-volume="0.9"></audio>
+      <audio id="sfx-riser" class="clip" src="assets/sfx/riser.mp3" data-start="1.5" data-duration="3.5" data-track-index="13" data-volume="0.35" data-fade-out="0.3"></audio>
+      <audio id="sfx-reveal" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="4.87" data-duration="2.1" data-track-index="12" data-volume="0.42"></audio>
+      <audio id="sfx-reveal-spark" class="clip" src="assets/sfx/sparkle.mp3" data-start="5.0" data-duration="1.8" data-track-index="14" data-volume="0.22"></audio>
+      <audio id="sfx-cut-2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="5.82" data-duration="0.57" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="sfx-fam-pop" class="clip" src="assets/sfx/pop.mp3" data-start="6.33" data-duration="0.72" data-track-index="14" data-volume="0.5"></audio>
+      <audio id="sfx-fam-match" class="clip" src="assets/sfx/sparkle.mp3" data-start="7.76" data-duration="1.8" data-track-index="13" data-volume="0.2"></audio>
+      <audio id="sfx-cut-3" class="clip" src="assets/sfx/whoosh.mp3" data-start="9.32" data-duration="0.57" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-k-check1" class="clip" src="assets/sfx/pop.mp3" data-start="13.62" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-k-car" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="14.3" data-duration="0.57" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="sfx-k-check2" class="clip" src="assets/sfx/ping.mp3" data-start="15.7" data-duration="1.3" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="sfx-cut-4" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="16.38" data-duration="0.57" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-sampin" class="clip" src="assets/sfx/pop.mp3" data-start="19.0" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-grill-swipe" class="clip" src="assets/sfx/whoosh.mp3" data-start="20.62" data-duration="0.57" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-grill" class="clip" src="assets/sfx/pop.mp3" data-start="21.3" data-duration="0.72" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="sfx-cut-5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="22.55" data-duration="0.57" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-ngam" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="23.12" data-duration="2.1" data-track-index="13" data-volume="0.28"></audio>
+      <audio id="sfx-my-1" class="clip" src="assets/sfx/pop.mp3" data-start="25.25" data-duration="0.72" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-my-2" class="clip" src="assets/sfx/pop.mp3" data-start="27.15" data-duration="0.72" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-cut-6" class="clip" src="assets/sfx/whoosh.mp3" data-start="28.12" data-duration="0.57" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-strike" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="30.95" data-duration="0.57" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-spec-1" class="clip" src="assets/sfx/pop.mp3" data-start="32.38" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-spec-2" class="clip" src="assets/sfx/pop.mp3" data-start="34.5" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-spec-3" class="clip" src="assets/sfx/pop.mp3" data-start="35.2" data-duration="0.72" data-track-index="14" data-volume="0.5"></audio>
+      <audio id="sfx-spec-4" class="clip" src="assets/sfx/pop.mp3" data-start="36.83" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-spec-shine" class="clip" src="assets/sfx/sparkle.mp3" data-start="37.95" data-duration="1.8" data-track-index="13" data-volume="0.2"></audio>
+      <audio id="sfx-cut-7" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="38.45" data-duration="0.57" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-drive" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="38.9" data-duration="2.6" data-track-index="14" data-volume="0.18" data-fade-out="0.4"></audio>
+      <audio id="sfx-selesa" class="clip" src="assets/sfx/pop.mp3" data-start="41.04" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-selamat" class="clip" src="assets/sfx/pop.mp3" data-start="42.24" data-duration="0.72" data-track-index="12" data-volume="0.5"></audio>
+      <audio id="sfx-cut-8" class="clip" src="assets/sfx/whoosh.mp3" data-start="42.75" data-duration="0.57" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="sfx-vs" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="44.32" data-duration="2.1" data-track-index="14" data-volume="0.25"></audio>
+      <audio id="sfx-merah" class="clip" src="assets/sfx/click-soft.mp3" data-start="45.88" data-duration="0.37" data-track-index="12" data-volume="0.9"></audio>
+      <audio id="sfx-biru" class="clip" src="assets/sfx/click-soft.mp3" data-start="47.41" data-duration="0.37" data-track-index="12" data-volume="0.9"></audio>
+      <audio id="sfx-cut-9" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="48.28" data-duration="0.57" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-btn" class="clip" src="assets/sfx/pop.mp3" data-start="52.12" data-duration="0.72" data-track-index="12" data-volume="0.55"></audio>
+      <audio id="sfx-tap" class="clip" src="assets/sfx/click-soft.mp3" data-start="52.85" data-duration="0.37" data-track-index="13" data-volume="1"></audio>
+      <audio id="sfx-outro-whoosh" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="51.6" data-duration="3.0" data-track-index="14" data-volume="0.3" data-fade-out="0.4"></audio>
+      <audio id="sfx-logo" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="55.0" data-duration="2.1" data-track-index="12" data-volume="0.4"></audio>
+      <audio id="sfx-logo-spark" class="clip" src="assets/sfx/sparkle.mp3" data-start="56.4" data-duration="1.8" data-track-index="13" data-volume="0.25"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

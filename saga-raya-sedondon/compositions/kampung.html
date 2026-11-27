@@ -1,0 +1,173 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #kp-head {
+      position: absolute;
+      left: 120px;
+      top: 318px;
+      width: 840px;
+    }
+    #kp-title {
+      margin-top: 10px;
+      font-size: 62px;
+      font-weight: 900;
+    }
+    #kp-map {
+      position: absolute;
+      left: 120px;
+      top: 480px;
+      width: 840px;
+      height: 500px;
+      overflow: hidden;
+    }
+    #kp-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 840px;
+      height: 500px;
+    }
+    .kp-pin-lbl {
+      position: absolute;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: #c9c9cf;
+    }
+    #kp-carpin {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 76px;
+      height: 76px;
+      margin: -38px 0 0 -38px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f1d59a, #c3913f);
+      box-shadow: 0 0 0 8px rgba(212, 168, 86, 0.2), 0 10px 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #kp-carpin svg {
+      width: 46px;
+      height: 46px;
+    }
+    #kp-chips {
+      position: absolute;
+      left: 120px;
+      top: 1010px;
+      width: 840px;
+      display: flex;
+      gap: 22px;
+    }
+    .kp-chip {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 24px;
+    }
+    .kp-s {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #9b9ba3;
+    }
+    .kp-b {
+      font-size: 42px;
+      font-weight: 900;
+    }
+  </style>
+  <div id="root" data-composition-id="kampung" data-width="1080" data-height="1920">
+    <div id="kp-head">
+      <div class="kicker" id="kp-kicker">Musim Raya</div>
+      <div id="kp-title">Nak <span class="g-text">balik kampung?</span></div>
+    </div>
+
+    <div class="card" id="kp-map" data-layout-allow-overlap>
+      <svg id="kp-svg" viewBox="0 0 840 500">
+        <defs>
+          <pattern id="kp-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0 H0 V40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" />
+          </pattern>
+        </defs>
+        <rect width="840" height="500" fill="url(#kp-grid)" />
+        <!-- paddy fields hint -->
+        <g opacity="0.5" stroke="rgba(120,170,90,0.45)" stroke-width="3" stroke-linecap="round">
+          <path d="M520 400 l10 -22 M540 400 l8 -26 M560 400 l10 -20 M580 400 l9 -24 M600 400 l10 -22 M620 400 l8 -26" />
+          <path d="M440 440 l10 -22 M460 440 l8 -26 M480 440 l10 -20 M500 440 l9 -24" />
+        </g>
+        <path id="kp-road-bg" d="M120 390 C 260 400, 260 250, 400 260 S 560 330, 620 200 S 690 110, 720 120" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="30" stroke-linecap="round" />
+        <path id="kp-road" d="M120 390 C 260 400, 260 250, 400 260 S 560 330, 620 200 S 690 110, 720 120" fill="none" stroke="#d4a856" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 0" />
+        <!-- city -->
+        <g id="kp-city" transform="translate(60,300)">
+          <rect x="0" y="40" width="34" height="80" rx="4" fill="#2a2a31" stroke="#5a5a64" stroke-width="2" />
+          <rect x="40" y="0" width="40" height="120" rx="4" fill="#2a2a31" stroke="#5a5a64" stroke-width="2" />
+          <rect x="86" y="58" width="30" height="62" rx="4" fill="#2a2a31" stroke="#5a5a64" stroke-width="2" />
+          <g fill="#d4a856" opacity="0.7"><rect x="50" y="14" width="8" height="8" /><rect x="64" y="14" width="8" height="8" /><rect x="50" y="34" width="8" height="8" /><rect x="64" y="34" width="8" height="8" /><rect x="50" y="54" width="8" height="8" /><rect x="10" y="54" width="8" height="8" /><rect x="94" y="72" width="8" height="8" /></g>
+        </g>
+        <!-- rumah kampung -->
+        <g id="kp-house" transform="translate(680,20)">
+          <path d="M0 62 L50 16 L100 62 Z" fill="#8c1d2c" stroke="#e6c47e" stroke-width="3" stroke-linejoin="round" />
+          <rect x="12" y="62" width="76" height="40" fill="#6b4a2b" stroke="#e6c47e" stroke-width="3" />
+          <rect x="42" y="72" width="16" height="30" fill="#2a1a0e" />
+          <rect x="20" y="70" width="14" height="12" fill="#f6d68f" />
+          <rect x="66" y="70" width="14" height="12" fill="#f6d68f" />
+          <path d="M18 102 V122 M50 102 V122 M82 102 V122" stroke="#e6c47e" stroke-width="4" />
+        </g>
+      </svg>
+      <div class="kp-pin-lbl" id="kp-l-city" style="left:30px;top:432px">BANDAR</div>
+      <div class="kp-pin-lbl" id="kp-l-home" style="left:610px;top:156px">KAMPUNG</div>
+      <div id="kp-carpin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1307" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16H3.5v-3.2l1.8-4.1A2 2 0 0 1 7.1 7.5h9.8a2 2 0 0 1 1.8 1.2l1.8 4.1V16H19" /><circle cx="7.5" cy="16.5" r="1.8" /><circle cx="16.5" cy="16.5" r="1.8" /><path d="M9.5 16.5h5M5 12.5h14" /></svg>
+      </div>
+    </div>
+
+    <div id="kp-chips">
+      <div class="card kp-chip" id="kp-c1">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 4h6a2 2 0 0 1 2 2v7H7a1 1 0 0 1-1-1z" /><path d="M5 13h12a2 2 0 0 1 2 2v2H5z" /><path d="M7 17v3M17 17v3" /></svg></div>
+        <div><div class="kp-s">LAGI</div><div class="kp-b g-text">Selesa</div></div>
+      </div>
+      <div class="card card-gold kp-chip" id="kp-c2">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.3-7.5 9.8-4.3-1.5-7.5-5.2-7.5-9.8V5.8z" /><path d="M8.5 12l2.4 2.4 4.6-4.8" /></svg></div>
+        <div><div class="kp-s">LAGI</div><div class="kp-b g-text">Selamat</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const scope = '[data-composition-id="kampung"] ';
+      const road = document.querySelector(scope + "#kp-road");
+      const pin = document.querySelector(scope + "#kp-carpin");
+      const L = road.getTotalLength();
+      road.setAttribute("stroke-dasharray", "14 14");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#kp-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#kp-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.12);
+      tl.fromTo("#kp-map", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.15);
+      tl.fromTo("#kp-road-bg", { attr: { "stroke-dasharray": `0 ${L}` } }, { attr: { "stroke-dasharray": `${L} 0` }, duration: 0.9, ease: "power2.inOut" }, 0.35);
+      tl.fromTo("#kp-road", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7);
+      tl.fromTo("#kp-city", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+      tl.fromTo("#kp-house", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 0.9);
+      tl.fromTo(["#kp-l-city", "#kp-l-home"], { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.5 }, 0.4);
+      // car travels the road (seek-safe: position is a pure function of progress)
+      const p = { t: 0 };
+      const place = () => {
+        const pt = road.getPointAtLength(p.t * L);
+        gsap.set(pin, { x: pt.x, y: pt.y });
+        road.style.strokeDashoffset = (-p.t * 60).toFixed(1);
+      };
+      tl.fromTo(p, { t: 0 }, { t: 1, duration: 1.9, ease: "power1.inOut", onUpdate: place, onStart: place }, 0.8);
+      tl.fromTo("#kp-carpin", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.75);
+      tl.fromTo("#kp-carpin", { scale: 1 }, { scale: 1.2, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 2.7);
+      tl.fromTo("#kp-c1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.42, ease: "back.out(1.6)" }, 2.5);
+      tl.fromTo("#kp-c2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.42, ease: "back.out(1.6)" }, 3.7);
+      tl.to(["#kp-head", "#kp-map", "#kp-chips"], { y: -60, opacity: 0, duration: 0.24, ease: "power2.in" }, 4.05);
+      place();
+      window.__timelines["kampung"] = tl;
+    })();
+  </script>
+</template>

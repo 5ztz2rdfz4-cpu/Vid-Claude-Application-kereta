@@ -1,0 +1,148 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #tm-head {
+      position: absolute;
+      left: 0;
+      top: 318px;
+      width: 1080px;
+      text-align: center;
+    }
+    #tm-title {
+      margin-top: 10px;
+      font-size: 66px;
+      font-weight: 900;
+    }
+    .tm-card {
+      position: absolute;
+      top: 480px;
+      width: 400px;
+      height: 580px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+      background: #111;
+    }
+    #tm-red {
+      left: 120px;
+    }
+    #tm-blue {
+      left: 560px;
+    }
+    .tm-card img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 400px;
+      height: 580px;
+      object-fit: cover;
+    }
+    .tm-shade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 220px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.85));
+    }
+    .tm-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 26px;
+      width: 300px;
+      margin-left: -150px;
+      text-align: center;
+      padding: 14px 0;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #fff;
+    }
+    #tm-red .tm-pill {
+      background: linear-gradient(180deg, #c8283d, #8c1d2c);
+    }
+    #tm-blue .tm-pill {
+      background: linear-gradient(180deg, #2f4a9a, #1d2a55);
+    }
+    #tm-vs {
+      position: absolute;
+      left: 540px;
+      top: 770px;
+      width: 124px;
+      height: 124px;
+      margin: -62px 0 0 -62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fbe7b5, #c3913f 70%);
+      border: 6px solid #0b0b0d;
+      box-shadow: 0 0 40px rgba(212, 168, 86, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      font-weight: 900;
+      color: #1a1307;
+      z-index: 2;
+    }
+    #tm-comment {
+      position: absolute;
+      left: 0;
+      top: 1100px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    #tm-comment .chip svg {
+      width: 30px;
+      height: 30px;
+    }
+  </style>
+  <div id="root" data-composition-id="team" data-width="1080" data-height="1920">
+    <div id="tm-head">
+      <div class="kicker" id="tm-kicker">Cuba korang pilih</div>
+      <div id="tm-title">Korang <span class="g-text">team mana?</span></div>
+    </div>
+    <div class="tm-card" id="tm-red">
+      <img src="assets/img/saga_merah.jpg" alt="" id="tm-red-img" />
+      <div class="tm-shade"></div>
+      <div class="tm-pill">TEAM MERAH</div>
+    </div>
+    <div class="tm-card" id="tm-blue">
+      <img src="assets/img/saga_biru.jpg" alt="" id="tm-blue-img" />
+      <div class="tm-shade"></div>
+      <div class="tm-pill">TEAM BIRU</div>
+    </div>
+    <div id="tm-vs" data-layout-allow-overlap>VS</div>
+    <div id="tm-comment">
+      <div class="chip" id="tm-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+        Komen team korang
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#tm-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#tm-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.9);
+      tl.fromTo("#tm-red", { opacity: 0, x: -120, rotation: -4 }, { opacity: 1, x: 0, rotation: -2, duration: 0.55, ease: "power3.out" }, 0.15);
+      tl.fromTo("#tm-blue", { opacity: 0, x: 120, rotation: 4 }, { opacity: 1, x: 0, rotation: 2, duration: 0.55, ease: "power3.out" }, 0.25);
+      tl.fromTo("#tm-red-img", { scale: 1.12 }, { scale: 1.0, duration: 5.2, ease: "none" }, 0.15);
+      tl.fromTo("#tm-blue-img", { scale: 1.12 }, { scale: 1.0, duration: 5.2, ease: "none" }, 0.25);
+      tl.fromTo("#tm-vs", { opacity: 0, scale: 3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(1.7)" }, 1.5);
+      // "merah"
+      tl.to("#tm-red", { scale: 1.06, rotation: 0, borderColor: "rgba(230,70,90,0.95)", boxShadow: "0 0 60px rgba(220,50,70,0.55)", duration: 0.3, ease: "power3.out" }, 3.1);
+      tl.to("#tm-blue", { opacity: 0.55, scale: 0.96, duration: 0.3, ease: "power3.out" }, 3.1);
+      // "biru"
+      tl.to("#tm-red", { scale: 0.96, rotation: -2, opacity: 0.55, borderColor: "rgba(255,255,255,0.12)", boxShadow: "0 30px 70px rgba(0,0,0,0.6)", duration: 0.3, ease: "power3.out" }, 4.63);
+      tl.to("#tm-blue", { opacity: 1, scale: 1.06, rotation: 0, borderColor: "rgba(90,130,240,0.95)", boxShadow: "0 0 60px rgba(70,110,230,0.55)", duration: 0.3, ease: "power3.out" }, 4.63);
+      tl.fromTo("#tm-chip", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, 2.5);
+      tl.to(["#tm-head", "#tm-red", "#tm-blue", "#tm-vs", "#tm-comment"], { y: -60, opacity: 0, duration: 0.22, ease: "power2.in" }, 5.3);
+      window.__timelines["team"] = tl;
+    })();
+  </script>
+</template>

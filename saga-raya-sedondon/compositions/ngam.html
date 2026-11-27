@@ -1,0 +1,141 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #ng-card {
+      position: absolute;
+      left: 120px;
+      top: 340px;
+      width: 840px;
+      height: 472px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    }
+    #ng-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 840px;
+      height: 472px;
+      object-fit: cover;
+    }
+    #ng-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55));
+    }
+    #ng-name {
+      position: absolute;
+      left: 30px;
+      bottom: 24px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: #fff;
+    }
+    #ng-stamp {
+      position: absolute;
+      right: 96px;
+      top: 300px;
+      padding: 14px 30px;
+      border-radius: 18px;
+      border: 5px solid #f0cf8a;
+      background: rgba(20, 15, 6, 0.85);
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      box-shadow: 0 0 40px rgba(212, 168, 86, 0.5);
+      white-space: nowrap;
+    }
+    #ng-rows {
+      position: absolute;
+      left: 120px;
+      top: 870px;
+      width: 840px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .ng-row {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 24px 30px;
+    }
+    .ng-small {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #9b9ba3;
+    }
+    .ng-big {
+      font-size: 46px;
+      font-weight: 800;
+    }
+    .ng-flag {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      overflow: hidden;
+      flex: 0 0 auto;
+      border: 1.5px solid rgba(212, 168, 86, 0.35);
+      background: #1a160f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #ng-arrow {
+      align-self: center;
+      height: 64px;
+      width: 40px;
+      margin: 6px 0;
+    }
+  </style>
+  <div id="root" data-composition-id="ngam" data-width="1080" data-height="1920">
+    <div id="ng-card">
+      <img id="ng-img" src="assets/img/saga_official.jpg" alt="" />
+      <div id="ng-shade"></div>
+      <div id="ng-name">PROTON SAGA MC3</div>
+    </div>
+    <div id="ng-stamp" data-layout-allow-overlap><span class="g-text">NGAM GILA!</span></div>
+
+    <div id="ng-rows">
+      <div class="card ng-row" id="ng-r1">
+        <div class="ng-flag">
+          <svg viewBox="0 0 70 44" width="62" height="40">
+            <rect width="70" height="44" fill="#fff" />
+            <g fill="#cc0001"><rect y="0" width="70" height="4.4" /><rect y="8.8" width="70" height="4.4" /><rect y="17.6" width="70" height="4.4" /><rect y="26.4" width="70" height="4.4" /><rect y="35.2" width="70" height="4.4" /></g>
+            <rect width="34" height="24" fill="#010066" />
+            <circle cx="13" cy="12" r="7.5" fill="#fc0" /><circle cx="15.4" cy="12" r="6.2" fill="#010066" />
+            <path d="M25 6.5 l1.6 3.6 3.9-.6-2.8 2.7 2.3 3.2-3.8-.9-1.2 3.8-1.2-3.8-3.8.9 2.3-3.2-2.8-2.7 3.9.6z" fill="#fc0" />
+          </svg>
+        </div>
+        <div><div class="ng-small">REKAAN</div><div class="ng-big">Anak <span class="g-text">Malaysia</span></div></div>
+      </div>
+      <svg id="ng-arrow" viewBox="0 0 40 64"><path d="M20 4 V56 M6 42 L20 58 L34 42" stroke="#d4a856" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <div class="card card-gold ng-row" id="ng-r2">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg></div>
+        <div><div class="ng-small">UNTUK</div><div class="ng-big">Anak <span class="g-text">Malaysia</span></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ng-card", { opacity: 0, y: 70, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.05);
+      tl.fromTo("#ng-img", { scale: 1.12, x: 30 }, { scale: 1.02, x: 0, duration: 5.4, ease: "power1.out" }, 0.05);
+      tl.fromTo("#ng-stamp", { opacity: 0, scale: 2.2, rotation: -16 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.32, ease: "back.out(1.6)" }, 0.47);
+      tl.fromTo("#ng-card", { x: 0 }, { x: 10, duration: 0.05, ease: "none", yoyo: true, repeat: 3, immediateRender: false }, 0.79);
+      tl.fromTo("#ng-name", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 1.5);
+      tl.fromTo("#ng-r1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.6);
+      tl.fromTo("#ng-arrow", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 4.3);
+      tl.fromTo("#ng-r2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 4.5);
+      tl.to(["#ng-card", "#ng-stamp", "#ng-rows"], { y: -60, opacity: 0, duration: 0.26, ease: "power2.in" }, 5.32);
+      window.__timelines["ngam"] = tl;
+    })();
+  </script>
+</template>

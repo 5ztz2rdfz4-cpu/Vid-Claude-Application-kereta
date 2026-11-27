@@ -1,0 +1,150 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0b0d;
+    }
+    #bg-glow {
+      position: absolute;
+      inset: -200px;
+      background:
+        radial-gradient(900px 700px at 22% 14%, rgba(150, 108, 45, 0.30), rgba(0, 0, 0, 0) 70%),
+        radial-gradient(800px 900px at 90% 88%, rgba(120, 28, 40, 0.20), rgba(0, 0, 0, 0) 70%),
+        linear-gradient(180deg, #121214 0%, #0b0b0d 55%, #08080a 100%);
+    }
+    #bg-pattern {
+      position: absolute;
+      left: -120px;
+      top: -120px;
+      width: 1320px;
+      height: 2160px;
+      opacity: 0.07;
+    }
+    #bg-arcs {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 560px;
+    }
+    .bg-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 222, 160, 0.95) 0%, rgba(212, 168, 86, 0) 70%);
+    }
+    #bg-ketupat {
+      position: absolute;
+      right: 70px;
+      top: 0;
+      width: 260px;
+      height: 420px;
+    }
+    .ket {
+      position: absolute;
+      top: 0;
+      transform-origin: 50% 0%;
+    }
+    #bg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(1200px 1700px at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920">
+    <div id="bg-glow"></div>
+
+    <!-- faint songket diamond lattice -->
+    <svg id="bg-pattern" viewBox="0 0 1320 2160" data-layout-ignore>
+      <defs>
+        <pattern id="bg-songket" width="120" height="120" patternUnits="userSpaceOnUse">
+          <path d="M60 4 L116 60 L60 116 L4 60 Z" fill="none" stroke="#e3bd70" stroke-width="2" />
+          <path d="M60 30 L90 60 L60 90 L30 60 Z" fill="none" stroke="#e3bd70" stroke-width="1.5" />
+          <circle cx="60" cy="60" r="5" fill="#e3bd70" />
+          <circle cx="0" cy="0" r="3" fill="#e3bd70" />
+          <circle cx="120" cy="0" r="3" fill="#e3bd70" />
+          <circle cx="0" cy="120" r="3" fill="#e3bd70" />
+          <circle cx="120" cy="120" r="3" fill="#e3bd70" />
+        </pattern>
+        <linearGradient id="bg-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.9" />
+          <stop offset="0.45" stop-color="#fff" stop-opacity="0.15" />
+          <stop offset="0.8" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <mask id="bg-mask"><rect width="1320" height="2160" fill="url(#bg-fade)" /></mask>
+      </defs>
+      <rect width="1320" height="2160" fill="url(#bg-songket)" mask="url(#bg-mask)" />
+    </svg>
+
+    <!-- elegant bottom arcs like the brand reference -->
+    <svg id="bg-arcs" viewBox="0 0 1080 560" data-layout-ignore>
+      <path id="bg-arc1" d="M-40 470 C 260 330, 700 560, 1120 360" fill="none" stroke="rgba(212,168,86,0.22)" stroke-width="2" />
+      <path id="bg-arc2" d="M-40 520 C 300 400, 760 600, 1120 430" fill="none" stroke="rgba(212,168,86,0.12)" stroke-width="2" />
+    </svg>
+
+    <!-- floating gold dust (deterministic positions) -->
+    <div id="bg-dots" data-layout-ignore></div>
+
+    <!-- hanging ketupat (Raya touch) -->
+    <svg id="bg-ketupat" viewBox="0 0 260 420" data-layout-ignore>
+      <defs>
+        <linearGradient id="bg-kgold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f6dea0" />
+          <stop offset="1" stop-color="#b8873c" />
+        </linearGradient>
+        <g id="bg-ketupat-shape">
+          <path d="M0 0 L46 46 L0 92 L-46 46 Z" fill="rgba(212,168,86,0.10)" stroke="url(#bg-kgold)" stroke-width="3" />
+          <path d="M-23 23 L23 69 M0 0 L0 0 M23 23 L-23 69 M-11.5 11.5 L34.5 57.5 M11.5 11.5 L-34.5 57.5 M-34.5 34.5 L11.5 80.5 M34.5 34.5 L-11.5 80.5" stroke="url(#bg-kgold)" stroke-width="1.6" opacity="0.75" />
+          <path d="M-6 90 C -14 116, -6 130, -16 150" fill="none" stroke="url(#bg-kgold)" stroke-width="5" stroke-linecap="round" />
+          <path d="M6 90 C 14 112, 8 128, 18 142" fill="none" stroke="url(#bg-kgold)" stroke-width="5" stroke-linecap="round" />
+        </g>
+      </defs>
+      <g class="ket" id="bg-ket1" transform="translate(80,0)">
+        <line x1="0" y1="0" x2="0" y2="150" stroke="rgba(212,168,86,0.6)" stroke-width="2" />
+        <use href="#bg-ketupat-shape" transform="translate(0,150)" />
+      </g>
+      <g class="ket" id="bg-ket2" transform="translate(190,0)">
+        <line x1="0" y1="0" x2="0" y2="230" stroke="rgba(212,168,86,0.6)" stroke-width="2" />
+        <use href="#bg-ketupat-shape" transform="translate(0,230) scale(0.82)" />
+      </g>
+    </svg>
+
+    <div id="bg-vignette"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 54.1;
+      // seeded PRNG so every render is identical
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const wrap = document.querySelector('[data-composition-id="bg"] #bg-dots');
+      const dots = [];
+      for (let i = 0; i < 22; i++) {
+        const d = document.createElement("div");
+        d.className = "bg-dot";
+        const s = 6 + rnd() * 12;
+        d.style.width = s + "px";
+        d.style.height = s + "px";
+        d.style.left = rnd() * 1060 + "px";
+        d.style.top = 300 + rnd() * 1500 + "px";
+        d.style.opacity = (0.25 + rnd() * 0.5).toFixed(2);
+        wrap.appendChild(d);
+        dots.push({ el: d, rise: 120 + rnd() * 260, sway: 20 + rnd() * 40 });
+      }
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bg-pattern", { y: 0 }, { y: -240, duration: D, ease: "none" }, 0);
+      tl.fromTo("#bg-glow", { x: 0, scale: 1 }, { x: 60, scale: 1.08, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#bg-arc1", { x: 0 }, { x: -60, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#bg-arc2", { x: 0 }, { x: 50, duration: D, ease: "sine.inOut" }, 0);
+      dots.forEach((p, i) => {
+        tl.fromTo(p.el, { y: 0, x: 0 }, { y: -p.rise * 4, x: (i % 2 ? 1 : -1) * p.sway, duration: D, ease: "none" }, 0);
+      });
+      // ketupat gentle swing (finite yoyo cycles)
+      tl.fromTo("#bg-ket1", { rotation: -4, svgOrigin: "80 0" }, { rotation: 4, svgOrigin: "80 0", duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 23 }, 0);
+      tl.fromTo("#bg-ket2", { rotation: 3, svgOrigin: "190 0" }, { rotation: -4, svgOrigin: "190 0", duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 19 }, 0);
+      tl.fromTo("#bg-ketupat", { y: -180, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "back.out(1.4)" }, 0.15);
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>

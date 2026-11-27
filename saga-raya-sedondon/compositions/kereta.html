@@ -1,0 +1,203 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #kr-stack {
+      position: absolute;
+      left: 120px;
+      top: 330px;
+      width: 840px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    #kr-head {
+      text-align: left;
+    }
+    #kr-title {
+      margin-top: 14px;
+    }
+    #kr-title .strike {
+      color: #8f8f98;
+    }
+    #kr-cardA {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 28px 30px;
+    }
+    .kr-txt {
+      flex: 1;
+    }
+    .kr-small {
+      font-size: 28px;
+      font-weight: 600;
+      color: #9b9ba3;
+      letter-spacing: 0.06em;
+    }
+    .kr-big {
+      font-size: 44px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+    #kr-plus {
+      align-self: center;
+      margin: 18px 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid rgba(212, 168, 86, 0.7);
+      color: var(--gold-hi);
+      font-size: 46px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    #kr-cardB {
+      position: relative;
+      padding: 26px 30px 30px;
+      overflow: hidden;
+    }
+    #kr-carwrap {
+      position: relative;
+      height: 250px;
+    }
+    #kr-car {
+      position: absolute;
+      left: 110px;
+      top: 6px;
+      width: 600px;
+      height: 230px;
+    }
+    #kr-speed {
+      position: absolute;
+      left: 0;
+      top: 60px;
+      width: 200px;
+      height: 140px;
+    }
+    #kr-rowB {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-top: 6px;
+    }
+  </style>
+  <div id="root" data-composition-id="kereta" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <pattern id="kr-songket" width="26" height="26" patternUnits="userSpaceOnUse">
+          <rect width="26" height="26" fill="#1d1d22" />
+          <path d="M13 2 L24 13 L13 24 L2 13 Z" fill="none" stroke="#e6c47e" stroke-width="2.2" />
+          <circle cx="13" cy="13" r="3" fill="#e6c47e" />
+        </pattern>
+        <linearGradient id="kr-body" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b3283b" />
+          <stop offset="0.6" stop-color="#8c1d2c" />
+          <stop offset="1" stop-color="#5e111c" />
+        </linearGradient>
+        <linearGradient id="kr-glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3a4558" />
+          <stop offset="1" stop-color="#151a24" />
+        </linearGradient>
+        <clipPath id="kr-bodyclip">
+          <path d="M30 150 Q30 118 60 112 L150 102 Q190 60 250 52 L380 50 Q430 52 470 96 L540 108 Q580 116 584 140 L584 160 Q584 172 570 172 L40 172 Q30 172 30 160 Z" />
+        </clipPath>
+      </defs>
+    </svg>
+
+    <div id="kr-stack">
+      <div id="kr-head">
+        <div class="kicker" id="kr-kicker">Raya kali ni</div>
+        <div class="h-lg" id="kr-title">Bukan setakat<br /><span class="g-text">family</span> je…</div>
+      </div>
+
+      <div class="card" id="kr-cardA">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6" /><circle cx="17" cy="9" r="2.6" /><path d="M16 14.2c2.8.2 5 2.4 5 5.8" /></svg>
+        </div>
+        <div class="kr-txt">
+          <div class="kr-small">SEDONDON DENGAN</div>
+          <div class="kr-big">Family</div>
+        </div>
+        <div class="check" id="kr-checkA"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+      </div>
+
+      <div id="kr-plus">+</div>
+
+      <div class="card card-gold" id="kr-cardB">
+        <div id="kr-carwrap">
+          <svg id="kr-speed" viewBox="0 0 200 140" data-layout-ignore>
+            <line x1="10" y1="30" x2="190" y2="30" stroke="rgba(243,220,164,0.7)" stroke-width="4" stroke-linecap="round" />
+            <line x1="50" y1="70" x2="190" y2="70" stroke="rgba(243,220,164,0.5)" stroke-width="4" stroke-linecap="round" />
+            <line x1="20" y1="110" x2="190" y2="110" stroke="rgba(243,220,164,0.35)" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <svg id="kr-car" viewBox="0 0 600 230">
+            <ellipse cx="305" cy="210" rx="270" ry="12" fill="rgba(0,0,0,0.55)" />
+            <path d="M30 150 Q30 118 60 112 L150 102 Q190 60 250 52 L380 50 Q430 52 470 96 L540 108 Q580 116 584 140 L584 160 Q584 172 570 172 L40 172 Q30 172 30 160 Z" fill="url(#kr-body)" />
+            <g clip-path="url(#kr-bodyclip)">
+              <rect id="kr-band" x="30" y="128" width="556" height="26" fill="url(#kr-songket)" />
+              <rect x="30" y="126" width="556" height="2.5" fill="#e6c47e" />
+              <rect x="30" y="154" width="556" height="2.5" fill="#e6c47e" />
+            </g>
+            <path d="M178 100 Q208 66 254 62 L300 62 L300 100 Z" fill="url(#kr-glass)" />
+            <path d="M312 62 L376 62 Q410 64 440 100 L312 100 Z" fill="url(#kr-glass)" />
+            <path d="M200 92 Q220 72 248 68" stroke="rgba(255,255,255,0.35)" stroke-width="4" fill="none" stroke-linecap="round" />
+            <line x1="306" y1="62" x2="306" y2="168" stroke="rgba(0,0,0,0.35)" stroke-width="3" />
+            <rect x="330" y="112" width="26" height="6" rx="3" fill="rgba(255,255,255,0.5)" />
+            <rect x="220" y="112" width="26" height="6" rx="3" fill="rgba(255,255,255,0.5)" />
+            <path d="M546 116 L580 124 L578 136 L546 130 Z" fill="#fff4c9" />
+            <rect x="32" y="118" width="16" height="13" rx="3" fill="#ff5d6c" />
+            <g id="kr-w1">
+              <circle cx="150" cy="172" r="37" fill="#121214" />
+              <circle cx="150" cy="172" r="23" fill="#a9afb8" />
+              <path d="M150 151 L150 193 M129 172 L171 172 M135 157 L165 187 M165 157 L135 187" stroke="#5e636b" stroke-width="4" />
+              <circle cx="150" cy="172" r="7" fill="#33363b" />
+            </g>
+            <g id="kr-w2">
+              <circle cx="470" cy="172" r="37" fill="#121214" />
+              <circle cx="470" cy="172" r="23" fill="#a9afb8" />
+              <path d="M470 151 L470 193 M449 172 L491 172 M455 157 L485 187 M485 157 L455 187" stroke="#5e636b" stroke-width="4" />
+              <circle cx="470" cy="172" r="7" fill="#33363b" />
+            </g>
+          </svg>
+        </div>
+        <div id="kr-rowB">
+          <div class="kr-txt">
+            <div class="kr-small">KITA JUGA SEDONDON DENGAN</div>
+            <div class="kr-big"><span class="g-text">Kereta</span></div>
+          </div>
+          <div class="check" id="kr-checkB"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#kr-kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#kr-title", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.25);
+      tl.fromTo("#kr-cardA", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.6);
+      tl.fromTo("#kr-checkA", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, 4.2);
+      tl.fromTo("#kr-plus", { opacity: 0, scale: 0.4, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 4.55);
+      tl.fromTo("#kr-cardB", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.65);
+      // car drives in
+      tl.fromTo("#kr-car", { x: -760 }, { x: 0, duration: 1.0, ease: "power3.out" }, 4.85);
+      tl.fromTo("#kr-w1", { rotation: 0, svgOrigin: "150 172" }, { rotation: 900, svgOrigin: "150 172", duration: 1.0, ease: "power3.out" }, 4.85);
+      tl.fromTo("#kr-w2", { rotation: 0, svgOrigin: "470 172" }, { rotation: 900, svgOrigin: "470 172", duration: 1.0, ease: "power3.out" }, 4.85);
+      tl.fromTo("#kr-speed", { opacity: 0, x: -200 }, { opacity: 1, x: 40, duration: 0.6, ease: "power2.out" }, 5.05);
+      tl.to("#kr-speed", { opacity: 0, duration: 0.35 }, 5.65);
+      tl.fromTo("#kr-car", { y: 0 }, { y: -6, duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1 }, 5.85);
+      tl.fromTo("#kr-checkB", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.4)" }, 6.5);
+      tl.fromTo("#kr-cardB", { boxShadow: "0 0 0 1px rgba(212,168,86,0.15), 0 24px 60px rgba(212,168,86,0.18)" },
+        { boxShadow: "0 0 0 2px rgba(240,205,130,0.7), 0 24px 90px rgba(212,168,86,0.45)", duration: 0.3, ease: "power2.out" }, 6.5);
+      tl.to("#kr-stack", { y: -60, opacity: 0, duration: 0.26, ease: "power2.in" }, 6.72);
+      window.__timelines["kereta"] = tl;
+    })();
+  </script>
+</template>
