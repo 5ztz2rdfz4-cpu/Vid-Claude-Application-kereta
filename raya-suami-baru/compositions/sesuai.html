@@ -1,0 +1,160 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #ss-head {
+      position: absolute;
+      left: 120px;
+      top: 318px;
+      width: 840px;
+    }
+    #ss-title {
+      margin-top: 10px;
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.08;
+    }
+    #ss-c1 {
+      position: absolute;
+      left: 120px;
+      top: 490px;
+      width: 840px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 24px 30px;
+    }
+    .ss-n {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+    .ss-t {
+      font-size: 42px;
+      font-weight: 800;
+    }
+    .ss-c .check {
+      margin-left: auto;
+    }
+    #ss-gauge {
+      position: absolute;
+      left: 120px;
+      top: 650px;
+      width: 840px;
+      height: 440px;
+    }
+    #ss-gtop {
+      position: absolute;
+      left: 30px;
+      top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    #ss-gsvg {
+      position: absolute;
+      left: 170px;
+      top: 120px;
+      width: 500px;
+      height: 280px;
+      overflow: visible;
+    }
+    .ss-zl {
+      position: absolute;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    #ss-ok {
+      position: absolute;
+      left: 0;
+      top: 1120px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    #ss-okpill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 40px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      color: #1b1407;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      box-shadow: 0 14px 40px rgba(212, 168, 86, 0.4);
+    }
+    #ss-okpill svg {
+      width: 40px;
+      height: 40px;
+    }
+  </style>
+  <div id="root" data-composition-id="sesuai" data-width="1080" data-height="1920">
+    <div id="ss-head">
+      <div class="kicker" id="ss-kick">Fikir masak-masak</div>
+      <div id="ss-title">Cari kereta yang <span class="g-text">sesuai</span></div>
+    </div>
+
+    <div class="card ss-c" id="ss-c1">
+      <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 16H3.5v-3.2l1.8-4.1A2 2 0 0 1 7.1 7.5h9.8a2 2 0 0 1 1.8 1.2l1.8 4.1V16H19" /><circle cx="7.5" cy="16.5" r="1.8" /><circle cx="16.5" cy="16.5" r="1.8" /></svg></div>
+      <div>
+        <div class="ss-n">01</div>
+        <div class="ss-t">Sesuai keperluan</div>
+      </div>
+      <div class="check" id="ss-k1"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+    </div>
+
+    <div class="card card-gold" id="ss-gauge" data-layout-allow-overlap>
+      <div id="ss-gtop">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" /><path d="M3 10h18M16 14.5h2" /></svg></div>
+        <div>
+          <div class="ss-n">02</div>
+          <div class="ss-t">Tak <span class="g-text">makan diri</span></div>
+        </div>
+      </div>
+      <svg id="ss-gsvg" viewBox="0 0 500 280" data-layout-ignore>
+        <path d="M40 250 A 210 210 0 0 1 110 93" fill="none" stroke="#c9a14f" stroke-width="34" />
+        <path d="M118 86 A 210 210 0 0 1 382 86" fill="none" stroke="#7d6a43" stroke-width="34" />
+        <path d="M390 93 A 210 210 0 0 1 460 250" fill="none" stroke="#9c2434" stroke-width="34" />
+        <g id="ss-needle">
+          <path d="M250 250 L244 250 L250 70 L256 250 Z" fill="#f8efd9" />
+        </g>
+        <circle cx="250" cy="250" r="22" fill="#f3dca4" stroke="#1a1307" stroke-width="4" />
+      </svg>
+      <div class="ss-zl" style="left:96px;top:404px;color:#e0b766">SELESA</div>
+      <div class="ss-zl" style="left:610px;top:404px;color:#e26a7b">SESAK</div>
+    </div>
+
+    <div id="ss-ok">
+      <div id="ss-okpill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1b1407" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.3-7.5 9.8-4.3-1.5-7.5-5.2-7.5-9.8V5.8z" /><path d="M8.5 12l2.4 2.4 4.6-4.8" /></svg>
+        JANGAN RISAU
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local cues: "fikir" .86, "kereta" 2.18, "sesuai" 2.72, "tak makan diri" 3.86, "jangan risau" 5.06
+      tl.fromTo("#ss-kick", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.1);
+      tl.fromTo("#ss-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.05);
+      tl.fromTo("#ss-c1", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.35);
+      tl.fromTo("#ss-k1", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 2.7);
+      tl.fromTo("#ss-gauge", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.6);
+      // needle: wavers into the red then settles in SELESA on "tak makan diri"
+      tl.fromTo("#ss-needle", { rotation: 0, svgOrigin: "250 250" }, { rotation: 62, svgOrigin: "250 250", duration: 0.9, ease: "power2.inOut" }, 1.1);
+      tl.to("#ss-needle", { rotation: 52, svgOrigin: "250 250", duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.0);
+      tl.to("#ss-needle", { rotation: -55, svgOrigin: "250 250", duration: 0.7, ease: "back.out(1.6)" }, 3.85);
+      tl.fromTo("#ss-gauge", { boxShadow: "0 0 0 1px rgba(212,168,86,0.15), 0 24px 60px rgba(212,168,86,0.18)" },
+        { boxShadow: "0 0 0 3px rgba(243,220,164,0.6), 0 24px 70px rgba(212,168,86,0.4)", duration: 0.3, yoyo: true, repeat: 1, immediateRender: false }, 4.3);
+      tl.fromTo("#ss-okpill", { opacity: 0, scale: 0.5, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 5.0);
+      tl.to(["#ss-head", "#ss-c1", "#ss-gauge", "#ss-ok"], { opacity: 0, y: -50, duration: 0.25, ease: "power2.in" }, 5.55);
+      window.__timelines["sesuai"] = tl;
+    })();
+  </script>
+</template>

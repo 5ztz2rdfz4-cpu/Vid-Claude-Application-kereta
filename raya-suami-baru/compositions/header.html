@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #hd-wrap {
+      position: absolute;
+      left: 110px;
+      top: 228px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    #hd-mark {
+      height: 46px;
+      width: auto;
+    }
+    #hd-words {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #hd-salam {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.3em;
+      color: #fff;
+    }
+    #hd-auto {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      color: var(--gold);
+    }
+  </style>
+  <div id="root" data-composition-id="header" data-width="1080" data-height="1920">
+    <div id="hd-wrap" data-layout-ignore>
+      <img id="hd-mark" src="assets/logo/mark_ondark.png" alt="" />
+      <div id="hd-words">
+        <div id="hd-salam">SALAM</div>
+        <div id="hd-auto">AUTOMOBILE</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hd-wrap", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+      tl.to("#hd-wrap", { opacity: 0, duration: 0.3, ease: "power2.in" }, 36.85);
+      window.__timelines["header"] = tl;
+    })();
+  </script>
+</template>

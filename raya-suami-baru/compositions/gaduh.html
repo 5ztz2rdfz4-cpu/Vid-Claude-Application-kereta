@@ -1,0 +1,162 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #gd-head {
+      position: absolute;
+      left: 0;
+      top: 318px;
+      width: 1080px;
+      text-align: center;
+    }
+    #gd-title {
+      margin-top: 12px;
+      font-size: 66px;
+      font-weight: 900;
+      line-height: 1.08;
+    }
+    #gd-row {
+      position: absolute;
+      left: 90px;
+      top: 560px;
+      width: 900px;
+      height: 520px;
+    }
+    .gd-house {
+      position: absolute;
+      top: 0;
+      width: 380px;
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #gd-h1 {
+      left: 0;
+    }
+    #gd-h2 {
+      left: 520px;
+    }
+    .gd-house svg {
+      width: 220px;
+      height: 200px;
+    }
+    .gd-s {
+      margin-top: 24px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: #9b9ba3;
+    }
+    .gd-b {
+      margin-top: 6px;
+      font-size: 58px;
+      font-weight: 900;
+    }
+    .gd-q {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(212, 168, 86, 0.14);
+      border: 2px solid rgba(212, 168, 86, 0.6);
+      color: #f3dca4;
+      font-size: 38px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #gd-vs {
+      position: absolute;
+      left: 380px;
+      top: 180px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #c43a4c, #7a1222);
+      border: 4px solid #f0cf8a;
+      box-shadow: 0 0 40px rgba(196, 58, 76, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 58px;
+      font-weight: 900;
+      font-style: italic;
+      color: #fff;
+      z-index: 3;
+    }
+    #gd-bolt {
+      position: absolute;
+      left: 410px;
+      top: 40px;
+      width: 80px;
+      height: 120px;
+    }
+  </style>
+  <div id="root" data-composition-id="gaduh" data-width="1080" data-height="1920">
+    <div id="gd-head">
+      <div class="kicker" id="gd-kick">Tapi…</div>
+      <div id="gd-title">Balik kampung <span class="g-text">siapa dulu?</span></div>
+    </div>
+
+    <div id="gd-row" data-layout-allow-overlap>
+      <div class="card gd-house" id="gd-h1">
+        <div class="gd-q" id="gd-q1">?</div>
+        <svg viewBox="0 0 110 100">
+          <path d="M5 50 L55 10 L105 50 Z" fill="#1d2a55" stroke="#e6c47e" stroke-width="3" stroke-linejoin="round" />
+          <rect x="16" y="50" width="78" height="38" fill="#3b2a1a" stroke="#e6c47e" stroke-width="3" />
+          <rect x="47" y="60" width="16" height="28" fill="#1a100a" />
+          <rect x="24" y="58" width="14" height="12" fill="#f6d68f" />
+          <rect x="72" y="58" width="14" height="12" fill="#f6d68f" />
+          <path d="M22 88 V98 M55 88 V98 M88 88 V98" stroke="#e6c47e" stroke-width="4" />
+        </svg>
+        <div class="gd-s">KAMPUNG</div>
+        <div class="gd-b g-text">SUAMI</div>
+      </div>
+      <div class="card gd-house" id="gd-h2">
+        <div class="gd-q" id="gd-q2">?</div>
+        <svg viewBox="0 0 110 100">
+          <path d="M5 50 L55 10 L105 50 Z" fill="#8c1d2c" stroke="#e6c47e" stroke-width="3" stroke-linejoin="round" />
+          <rect x="16" y="50" width="78" height="38" fill="#3b2a1a" stroke="#e6c47e" stroke-width="3" />
+          <rect x="47" y="60" width="16" height="28" fill="#1a100a" />
+          <rect x="24" y="58" width="14" height="12" fill="#f6d68f" />
+          <rect x="72" y="58" width="14" height="12" fill="#f6d68f" />
+          <path d="M22 88 V98 M55 88 V98 M88 88 V98" stroke="#e6c47e" stroke-width="4" />
+        </svg>
+        <div class="gd-s">KAMPUNG</div>
+        <div class="gd-b g-text">ISTERI</div>
+      </div>
+      <svg id="gd-bolt" viewBox="0 0 80 120" data-layout-ignore><path d="M46 4 L14 66 H38 L28 116 L68 46 H44 Z" fill="#f0cf8a" stroke="#fff3cf" stroke-width="2" stroke-linejoin="round" /></svg>
+      <div id="gd-vs">VS</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local cues: "Tapi" .11, "gaduh" 1.61, "pasal" 2.37, "kampung" 3.01, "siapa" 3.33
+      tl.fromTo("#gd-kick", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 0.08);
+      tl.fromTo("#gd-h1", { opacity: 0, x: -200, rotation: -4 }, { opacity: 1, x: 0, rotation: -2, duration: 0.5, ease: "power3.out" }, 0.35);
+      tl.fromTo("#gd-h2", { opacity: 0, x: 200, rotation: 4 }, { opacity: 1, x: 0, rotation: 2, duration: 0.5, ease: "power3.out" }, 0.5);
+      // VS slam on "gaduh"
+      tl.fromTo("#gd-vs", { opacity: 0, scale: 2.6, rotation: -20 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.3, ease: "back.out(1.8)" }, 1.55);
+      tl.fromTo("#gd-bolt", { opacity: 0, y: -30, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 1.65);
+      tl.fromTo("#gd-row", { x: 0 }, { x: 12, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, 1.62);
+      tl.fromTo("#gd-h1", { x: 0 }, { x: -18, duration: 0.25, ease: "power2.out", immediateRender: false }, 1.62);
+      tl.fromTo("#gd-h2", { x: 0 }, { x: 18, duration: 0.25, ease: "power2.out", immediateRender: false }, 1.62);
+      tl.fromTo("#gd-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.35);
+      // "siapa dulu?" - question badges bounce alternately
+      tl.fromTo("#gd-q1", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 3.3);
+      tl.fromTo("#gd-q2", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 3.45);
+      tl.fromTo("#gd-h1", { y: 0 }, { y: -14, duration: 0.16, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, 3.35);
+      tl.fromTo("#gd-h2", { y: 0 }, { y: -14, duration: 0.16, yoyo: true, repeat: 1, ease: "sine.out", immediateRender: false }, 3.7);
+      tl.to(["#gd-head", "#gd-row"], { opacity: 0, y: -50, duration: 0.25, ease: "power2.in" }, 3.95);
+      window.__timelines["gaduh"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .cp-group {
+      position: absolute;
+      left: 110px;
+      width: 860px;
+      top: 1262px;
+      text-align: center;
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.005em;
+      opacity: 0;
+      visibility: hidden;
+      overflow: visible;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+    }
+    .cw {
+      display: inline-block;
+      margin: 0 0.15em;
+      color: rgba(255, 255, 255, 0.38);
+    }
+    .cw.on {
+      color: #ffffff;
+    }
+    .cw.kg.on {
+      color: #f0cf8a;
+    }
+    .cw.kr.on {
+      color: #ff6b7c;
+    }
+    .cw.kb.on {
+      color: #7f9dff;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+%%GROUPS%%
+  </div>
+  <script>
+    (function () {
+      const G = %%DATA%%;
+      const tl = gsap.timeline({ paused: true });
+      G.forEach(({ g, s, e, w }) => {
+        const id = `#cp-g${g}`;
+        tl.set(id, { visibility: "visible" }, s);
+        tl.fromTo(id, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, s);
+        w.forEach((t, i) => {
+          const wid = `#cp-g${g}w${i}`;
+          const el = document.querySelector('[data-composition-id="captions"] #cp-g' + g + "w" + i);
+          const on = el.classList.contains("kg") ? "#f0cf8a" : el.classList.contains("kr") ? "#ff6b7c" : el.classList.contains("kb") ? "#7f9dff" : "#ffffff";
+          tl.fromTo(wid, { color: "rgba(255,255,255,0.38)" }, { color: on, duration: 0.12, ease: "power2.out" }, t);
+          tl.fromTo(wid, { scale: 1 }, { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, t);
+        });
+        tl.to(id, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.1);
+        tl.set(id, { opacity: 0, visibility: "hidden" }, e);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

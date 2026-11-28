@@ -1,0 +1,191 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #sl-head {
+      position: absolute;
+      left: 120px;
+      top: 318px;
+      width: 840px;
+    }
+    #sl-title {
+      margin-top: 10px;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1.08;
+    }
+    #sl-map {
+      position: absolute;
+      left: 120px;
+      top: 545px;
+      width: 840px;
+      height: 500px;
+      overflow: hidden;
+    }
+    #sl-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 840px;
+      height: 500px;
+    }
+    .sl-lbl {
+      position: absolute;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #c9c9cf;
+    }
+    #sl-carpin {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 76px;
+      height: 76px;
+      margin: -38px 0 0 -38px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f1d59a, #c3913f);
+      box-shadow: 0 0 0 8px rgba(212, 168, 86, 0.2), 0 10px 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #sl-carpin svg {
+      width: 46px;
+      height: 46px;
+    }
+    #sl-fam {
+      position: absolute;
+      left: 486px;
+      top: 66px;
+      display: flex;
+      gap: 6px;
+    }
+    .sl-p {
+      width: 50px;
+      height: 64px;
+    }
+    #sl-chip {
+      position: absolute;
+      left: 120px;
+      top: 1068px;
+      width: 840px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 20px 32px;
+    }
+    #sl-chip .sl-s {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #9b9ba3;
+    }
+    #sl-chip .sl-b {
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    #sl-chip .check {
+      margin-left: auto;
+      width: 72px;
+      height: 72px;
+    }
+    #sl-chip .check svg {
+      width: 40px;
+      height: 40px;
+    }
+  </style>
+  <div id="root" data-composition-id="selesa" data-width="1080" data-height="1920">
+    <div id="sl-head">
+      <div class="kicker" id="sl-kick">Kali pertama</div>
+      <div id="sl-title">Bawa isteri jumpa <span class="g-text">keluarga besar</span></div>
+    </div>
+
+    <div class="card" id="sl-map" data-layout-allow-overlap>
+      <svg id="sl-svg" viewBox="0 0 840 500">
+        <defs>
+          <pattern id="sl-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0 H0 V40" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1.5" />
+          </pattern>
+        </defs>
+        <rect width="840" height="500" fill="url(#sl-grid)" />
+        <g opacity="0.5" stroke="rgba(120,170,90,0.45)" stroke-width="3" stroke-linecap="round">
+          <path d="M520 420 l10 -22 M540 420 l8 -26 M560 420 l10 -20 M580 420 l9 -24 M600 420 l10 -22 M620 420 l8 -26" />
+          <path d="M440 460 l10 -22 M460 460 l8 -26 M480 460 l10 -20 M500 460 l9 -24" />
+        </g>
+        <path d="M120 390 C 260 400, 260 250, 400 260 S 560 330, 620 200 S 690 110, 720 120" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="30" stroke-linecap="round" />
+        <path id="sl-road" d="M120 390 C 260 400, 260 250, 400 260 S 560 330, 620 200 S 690 110, 720 120" fill="none" stroke="#d4a856" stroke-width="6" stroke-linecap="round" />
+        <g transform="translate(60,300)">
+          <rect x="0" y="40" width="34" height="80" rx="4" fill="#2a2a31" stroke="#5a5a64" stroke-width="2" />
+          <rect x="40" y="0" width="40" height="120" rx="4" fill="#2a2a31" stroke="#5a5a64" stroke-width="2" />
+          <rect x="86" y="58" width="30" height="62" rx="4" fill="#2a2a31" stroke="#5a5a64" stroke-width="2" />
+          <g fill="#d4a856" opacity="0.7"><rect x="50" y="14" width="8" height="8" /><rect x="64" y="14" width="8" height="8" /><rect x="50" y="34" width="8" height="8" /><rect x="64" y="34" width="8" height="8" /><rect x="50" y="54" width="8" height="8" /><rect x="10" y="54" width="8" height="8" /><rect x="94" y="72" width="8" height="8" /></g>
+        </g>
+        <g transform="translate(680,20)">
+          <path d="M0 62 L50 16 L100 62 Z" fill="#8c1d2c" stroke="#e6c47e" stroke-width="3" stroke-linejoin="round" />
+          <rect x="12" y="62" width="76" height="40" fill="#6b4a2b" stroke="#e6c47e" stroke-width="3" />
+          <rect x="42" y="72" width="16" height="30" fill="#2a1a0e" />
+          <rect x="20" y="70" width="14" height="12" fill="#f6d68f" />
+          <rect x="66" y="70" width="14" height="12" fill="#f6d68f" />
+          <path d="M18 102 V122 M50 102 V122 M82 102 V122" stroke="#e6c47e" stroke-width="4" />
+        </g>
+      </svg>
+      <div class="sl-lbl" style="left:30px;top:432px">BANDAR</div>
+      <div class="sl-lbl" style="left:480px;top:24px">KAMPUNG</div>
+      <!-- keluarga besar waiting at the house -->
+      <div id="sl-fam" data-layout-ignore>
+        <svg class="sl-p" id="sl-p0" viewBox="0 0 50 64"><circle cx="25" cy="16" r="10" fill="#f3dca4" /><path d="M6 60c1-14 8-22 19-22s18 8 19 22z" fill="#d4a856" /></svg>
+        <svg class="sl-p" id="sl-p1" viewBox="0 0 50 64"><circle cx="25" cy="16" r="10" fill="#f3dca4" /><path d="M6 60c1-14 8-22 19-22s18 8 19 22z" fill="#b8873c" /></svg>
+        <svg class="sl-p" id="sl-p2" viewBox="0 0 50 64"><circle cx="25" cy="24" r="8" fill="#f3dca4" /><path d="M10 60c1-10 6-16 15-16s14 6 15 16z" fill="#e0b766" /></svg>
+      </div>
+      <div id="sl-carpin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a1307" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16H3.5v-3.2l1.8-4.1A2 2 0 0 1 7.1 7.5h9.8a2 2 0 0 1 1.8 1.2l1.8 4.1V16H19" /><circle cx="7.5" cy="16.5" r="1.8" /><circle cx="16.5" cy="16.5" r="1.8" /><path d="M9.5 16.5h5M5 12.5h14" /></svg>
+      </div>
+    </div>
+
+    <div class="card card-gold" id="sl-chip">
+      <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 4h6a2 2 0 0 1 2 2v7H7a1 1 0 0 1-1-1z" /><path d="M5 13h12a2 2 0 0 1 2 2v2H5z" /><path d="M7 17v3M17 17v3" /></svg></div>
+      <div>
+        <div class="sl-s">SAMPAI DENGAN</div>
+        <div class="sl-b g-text">SELESA</div>
+      </div>
+      <div class="check" id="sl-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const scope = '[data-composition-id="selesa"] ';
+      const road = document.querySelector(scope + "#sl-road");
+      const L = road.getTotalLength();
+      road.setAttribute("stroke-dasharray", L + " " + L);
+      const tl = gsap.timeline({ paused: true });
+      // local cues: "Kali" .16, "isteri" 1.24, "keluarga" 2.10, "sampai" 4.12, "selesa" 4.88
+      tl.fromTo("#sl-kick", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#sl-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.1);
+      tl.fromTo("#sl-map", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.12);
+      // the drive: road draws and the car follows it until "sampai"
+      const st = { p: 0 };
+      const place = () => {
+        const pt = road.getPointAtLength(L * st.p);
+        gsap.set(scope + "#sl-carpin", { x: pt.x, y: pt.y });
+      };
+      place();
+      tl.fromTo(road, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 3.6, ease: "sine.inOut" }, 0.55);
+      tl.fromTo(st, { p: 0 }, { p: 1, duration: 3.6, ease: "sine.inOut", onUpdate: place }, 0.55);
+      tl.fromTo("#sl-carpin", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.45);
+      // family pops at the house on "keluarga"
+      ["#sl-p0", "#sl-p1", "#sl-p2"].forEach((p, i) => {
+        tl.fromTo(p, { opacity: 0, y: 20, scale: 0.4 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 2.05 + i * 0.12);
+      });
+      tl.fromTo("#sl-carpin", { scale: 1 }, { scale: 1.2, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 4.15);
+      // "sampai dengan selesa"
+      tl.fromTo("#sl-chip", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 4.1);
+      tl.fromTo("#sl-check", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 4.85);
+      tl.to(["#sl-head", "#sl-map", "#sl-chip"], { opacity: 0, y: -50, duration: 0.25, ease: "power2.in" }, 5.35);
+      window.__timelines["selesa"] = tl;
+    })();
+  </script>
+</template>

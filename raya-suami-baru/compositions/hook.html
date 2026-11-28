@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-stack {
+      position: absolute;
+      left: 0;
+      top: 360px;
+      width: 1080px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #hk-chip svg {
+      width: 30px;
+      height: 30px;
+    }
+    #hk-rings {
+      margin-top: 40px;
+      width: 300px;
+      height: 190px;
+      position: relative;
+    }
+    #hk-rsvg {
+      position: absolute;
+      inset: 0;
+      width: 300px;
+      height: 190px;
+      overflow: visible;
+    }
+    #hk-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 520px;
+      height: 360px;
+      margin: -180px 0 0 -260px;
+      background: radial-gradient(closest-side, rgba(240, 200, 120, 0.45), rgba(240, 200, 120, 0) 75%);
+      opacity: 0;
+    }
+    #hk-l1 {
+      margin-top: 26px;
+      font-size: 78px;
+      font-weight: 800;
+      line-height: 1;
+      color: #e9e9ee;
+    }
+    #hk-l2 {
+      margin-top: 6px;
+      font-size: 150px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    #hk-tag {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 38px;
+      border-radius: 26px;
+    }
+    #hk-tag .icon-box {
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+    }
+    #hk-tag .icon-box svg {
+      width: 38px;
+      height: 38px;
+    }
+    #hk-tag-t {
+      font-size: 40px;
+      font-weight: 800;
+      text-align: left;
+    }
+    #hk-sparks {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+    }
+    .hk-spark {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      margin: -8px 0 0 -8px;
+      background: linear-gradient(135deg, #f8e3ad, #c1903f);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stack">
+      <div id="hk-chip" class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2"><path d="M14.5 3.5a8.5 8.5 0 1 0 6 13.8A7 7 0 1 1 14.5 3.5z" /></svg>
+        Edisi Raya Pertama
+      </div>
+
+      <div id="hk-rings" data-layout-allow-overlap>
+        <div id="hk-glow"></div>
+        <svg id="hk-rsvg" viewBox="0 0 300 190" data-layout-ignore>
+          <defs>
+            <linearGradient id="hk-rg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fbe8b8" />
+              <stop offset="0.5" stop-color="#e0b766" />
+              <stop offset="1" stop-color="#9e7434" />
+            </linearGradient>
+          </defs>
+          <g id="hk-ringL"><circle id="hk-cL" cx="112" cy="110" r="62" fill="none" stroke="url(#hk-rg)" stroke-width="14" /></g>
+          <g id="hk-ringR"><circle id="hk-cR" cx="188" cy="110" r="62" fill="none" stroke="url(#hk-rg)" stroke-width="14" /></g>
+          <g id="hk-gem">
+            <path d="M188 32 l-16 -18 h32 z" fill="#f8f1dc" stroke="#e0b766" stroke-width="3" stroke-linejoin="round" />
+            <path d="M172 14 l16 -12 l16 12" fill="none" stroke="#e0b766" stroke-width="3" stroke-linejoin="round" />
+          </g>
+        </svg>
+        <div id="hk-sparks" data-layout-ignore>
+          <div class="hk-spark" id="hk-s0"></div><div class="hk-spark" id="hk-s1"></div><div class="hk-spark" id="hk-s2"></div>
+          <div class="hk-spark" id="hk-s3"></div><div class="hk-spark" id="hk-s4"></div><div class="hk-spark" id="hk-s5"></div>
+          <div class="hk-spark" id="hk-s6"></div><div class="hk-spark" id="hk-s7"></div>
+        </div>
+      </div>
+
+      <div id="hk-l1">Baru jadi</div>
+      <div id="hk-l2" class="g-text">SUAMI?</div>
+
+      <div id="hk-tag" class="card card-gold">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24"><path d="M15 10l4.5-2.5v9L15 14" /><rect x="3" y="6.5" width="12" height="11" rx="2.5" /></svg>
+        </div>
+        <div id="hk-tag-t">Video ni <span class="g-text">khas untuk kau</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const S = 2.19; // "suami"
+      const V = 3.11; // "video ni khas untuk kau"
+      // frame 0 already reads: chip + headline (settle-in only, never blank)
+      tl.fromTo("#hk-chip", { opacity: 1, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-l1", { opacity: 1, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-l2", { opacity: 1, scale: 1.12 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+      // rings: drawn on, start apart then interlock on "suami"
+      tl.fromTo(["#hk-cL", "#hk-cR"], { strokeDasharray: 390, strokeDashoffset: 120 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.out", stagger: 0.1 }, 0);
+      tl.fromTo("#hk-ringL", { x: -46 }, { x: 0, duration: 0.45, ease: "back.out(2)" }, S - 0.3);
+      tl.fromTo("#hk-ringR", { x: 46 }, { x: 0, duration: 0.45, ease: "back.out(2)" }, S - 0.3);
+      tl.fromTo("#hk-gem", { opacity: 0, y: -24, scale: 0.4, svgOrigin: "188 20" }, { opacity: 1, y: 0, scale: 1, svgOrigin: "188 20", duration: 0.4, ease: "back.out(2.4)" }, S);
+      tl.fromTo("#hk-glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.1, duration: 0.25, ease: "power2.out" }, S);
+      tl.to("#hk-glow", { opacity: 0.3, scale: 1.25, duration: 0.8, ease: "power2.out" }, S + 0.25);
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2 + 0.4;
+        const d = 200 + (i % 3) * 50;
+        tl.fromTo(`#hk-s${i}`, { opacity: 1, x: 0, y: 0, rotation: 45, scale: 0.6 },
+          { opacity: 0, x: Math.cos(a) * d, y: Math.sin(a) * d * 0.6, rotation: 225, scale: 1.1, duration: 0.8, ease: "power3.out" }, S + 0.05);
+      }
+      tl.fromTo("#hk-l2", { scale: 1 }, { scale: 1.08, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, S);
+      // the "khas untuk kau" tag
+      tl.fromTo("#hk-tag", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.8)" }, V - 0.05);
+      tl.fromTo("#hk-tag", { boxShadow: "0 0 0 1px rgba(212,168,86,0.15), 0 24px 60px rgba(212,168,86,0.18)" },
+        { boxShadow: "0 0 0 3px rgba(243,220,164,0.7), 0 24px 70px rgba(212,168,86,0.45)", duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 4.4);
+      // slow push so the frame never freezes
+      tl.fromTo("#hk-stack", { scale: 1 }, { scale: 1.03, duration: 4.7, ease: "none" }, 0);
+      // exit
+      tl.to("#hk-stack", { y: -70, opacity: 0, duration: 0.28, ease: "power2.in" }, 4.75);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,211 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #ou-cream {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(900px 900px at 50% 42%, #fdfaf3 0%, #f4ede1 55%, #e9dfcc 100%);
+      clip-path: circle(0% at 50% 50%);
+    }
+    #ou-pattern {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0.08;
+    }
+    #ou-logo {
+      position: absolute;
+      left: 160px;
+      top: 520px;
+      width: 760px;
+      height: 512px;
+    }
+    .ou-l {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 760px;
+      height: 512px;
+    }
+    #ou-shine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 760px;
+      height: 512px;
+      -webkit-mask-image: url(assets/logo/full_onlight.png);
+      mask-image: url(assets/logo/full_onlight.png);
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 250, 230, 0.95) 50%, rgba(255, 255, 255, 0) 60%);
+      background-size: 300% 100%;
+      background-position: 100% 0;
+    }
+    #ou-line {
+      position: absolute;
+      left: 0;
+      top: 1110px;
+      width: 1080px;
+      text-align: center;
+      font-size: 34px;
+      font-weight: 600;
+      color: #3a3328;
+    }
+    #ou-az {
+      position: absolute;
+      left: 0;
+      top: 1162px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      gap: 22px;
+      font-weight: 900;
+      color: #1d1b18;
+    }
+    .ou-letter {
+      font-size: 76px;
+      color: #9a6b22;
+    }
+    #ou-sampai {
+      font-size: 50px;
+    }
+    #ou-raya {
+      position: absolute;
+      left: 0;
+      top: 1330px;
+      width: 1080px;
+      text-align: center;
+    }
+    #ou-raya .t1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      color: #a77a35;
+    }
+    #ou-raya .t2 {
+      margin-top: 10px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #6d6455;
+    }
+    #ou-orn {
+      display: block;
+      margin: 18px auto 0;
+      width: 360px;
+      height: 24px;
+    }
+    #ou-ket {
+      position: absolute;
+      right: 70px;
+      top: 0;
+      width: 260px;
+      height: 420px;
+    }
+    #ou-arcs {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 560px;
+    }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
+    <div id="ou-cream">
+      <svg id="ou-pattern" viewBox="0 0 1080 1920" data-layout-ignore>
+        <defs>
+          <pattern id="ou-songket" width="120" height="120" patternUnits="userSpaceOnUse">
+            <path d="M60 4 L116 60 L60 116 L4 60 Z" fill="none" stroke="#b8873c" stroke-width="2" />
+            <path d="M60 30 L90 60 L60 90 L30 60 Z" fill="none" stroke="#b8873c" stroke-width="1.5" />
+            <circle cx="60" cy="60" r="5" fill="#b8873c" />
+          </pattern>
+          <radialGradient id="ou-fade" cx="0.5" cy="0.45" r="0.6">
+            <stop offset="0.35" stop-color="#000" />
+            <stop offset="1" stop-color="#fff" />
+          </radialGradient>
+          <mask id="ou-mask"><rect width="1080" height="1920" fill="url(#ou-fade)" /></mask>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#ou-songket)" mask="url(#ou-mask)" />
+      </svg>
+      <svg id="ou-arcs" viewBox="0 0 1080 560" data-layout-ignore>
+        <path d="M-40 470 C 260 330, 700 560, 1120 360" fill="none" stroke="rgba(184,135,60,0.35)" stroke-width="2" />
+        <path d="M-40 520 C 300 400, 760 600, 1120 430" fill="none" stroke="rgba(184,135,60,0.2)" stroke-width="2" />
+      </svg>
+      <svg id="ou-ket" viewBox="0 0 260 420" data-layout-ignore>
+        <defs>
+          <linearGradient id="ou-kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ae5f" /><stop offset="1" stop-color="#9e7434" /></linearGradient>
+          <g id="ou-kshape">
+            <path d="M0 0 L46 46 L0 92 L-46 46 Z" fill="rgba(212,168,86,0.14)" stroke="url(#ou-kg)" stroke-width="3" />
+            <path d="M-23 23 L23 69 M23 23 L-23 69 M-11.5 11.5 L34.5 57.5 M11.5 11.5 L-34.5 57.5 M-34.5 34.5 L11.5 80.5 M34.5 34.5 L-11.5 80.5" stroke="url(#ou-kg)" stroke-width="1.6" opacity="0.8" />
+            <path d="M-6 90 C -14 116, -6 130, -16 150" fill="none" stroke="url(#ou-kg)" stroke-width="5" stroke-linecap="round" />
+            <path d="M6 90 C 14 112, 8 128, 18 142" fill="none" stroke="url(#ou-kg)" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </defs>
+        <g id="ou-k1" transform="translate(80,0)"><line x1="0" y1="0" x2="0" y2="150" stroke="rgba(184,135,60,0.6)" stroke-width="2" /><use href="#ou-kshape" transform="translate(0,150)" /></g>
+        <g id="ou-k2" transform="translate(190,0)"><line x1="0" y1="0" x2="0" y2="230" stroke="rgba(184,135,60,0.6)" stroke-width="2" /><use href="#ou-kshape" transform="translate(0,230) scale(0.82)" /></g>
+      </svg>
+    </div>
+
+    <div id="ou-logo">
+      <img class="ou-l" id="ou-gold" src="assets/logo/mark_gold_onlight.png" alt="" />
+      <img class="ou-l" id="ou-a" src="assets/logo/mark_letter_onlight.png" alt="" />
+      <img class="ou-l" id="ou-salam" src="assets/logo/salam_onlight.png" alt="" />
+      <img class="ou-l" id="ou-rules" src="assets/logo/automobile_rules_onlight.png" alt="" />
+      <img class="ou-l" id="ou-auto" src="assets/logo/automobile_word_onlight.png" alt="" />
+      <img class="ou-l" id="ou-tag" src="assets/logo/tagline_onlight.png" alt="" />
+      <div id="ou-shine"></div>
+    </div>
+
+    <div id="ou-line">Kita guide korang dari</div>
+    <div id="ou-az">
+      <span class="ou-letter" id="ou-A">A</span>
+      <span id="ou-sampai">sampai</span>
+      <span class="ou-letter" id="ou-Z">Z</span>
+    </div>
+
+    <div id="ou-raya">
+      <div class="t1" id="ou-r1">RAYA PERTAMA, BIAR SELESA</div>
+      <svg id="ou-orn" viewBox="0 0 360 24"><path d="M0 12 H150 M210 12 H360" stroke="#c0913f" stroke-width="2" /><path d="M180 2 L190 12 L180 22 L170 12 Z" fill="#c0913f" /><circle cx="158" cy="12" r="3" fill="#c0913f" /><circle cx="202" cy="12" r="3" fill="#c0913f" /></svg>
+      <div class="t2" id="ou-r2">#KeretaIkutKeperluan</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cream iris opens over the dark film
+      tl.fromTo("#ou-cream", { clipPath: "circle(0% at 50% 52%)" }, { clipPath: "circle(120% at 50% 52%)", duration: 0.6, ease: "power3.inOut" }, 0);
+      tl.fromTo("#ou-pattern", { y: 0 }, { y: -60, duration: 5.8, ease: "none" }, 0);
+      tl.fromTo("#ou-ket", { y: -200, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: "back.out(1.4)" }, 0.5);
+      tl.fromTo("#ou-k1", { rotation: -4, svgOrigin: "80 0" }, { rotation: 4, svgOrigin: "80 0", duration: 2.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.5);
+      tl.fromTo("#ou-k2", { rotation: 3, svgOrigin: "190 0" }, { rotation: -4, svgOrigin: "190 0", duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.5);
+      // logo assembly: gold S sweeps in, A rises, wordmark writes on
+      tl.fromTo("#ou-gold", { clipPath: "inset(0% 100% 0% 0%)", x: -30 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.7, ease: "power3.out" }, 0.3);
+      tl.fromTo("#ou-a", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)", transformOrigin: "60% 40%" }, 0.55);
+      tl.fromTo("#ou-salam", { clipPath: "inset(0% 50% 0% 50%)", opacity: 0 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.55, ease: "power3.out" }, 0.9);
+      tl.fromTo("#ou-logo", { scale: 1 }, { scale: 1.025, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, 0.95);
+      tl.fromTo("#ou-rules", { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power3.out" }, 1.2);
+      tl.fromTo("#ou-auto", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.25);
+      tl.fromTo("#ou-tag", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 1.5);
+      tl.fromTo("#ou-shine", { backgroundPosition: "100% 0" }, { backgroundPosition: "-50% 0", duration: 1.1, ease: "power2.inOut" }, 3.0);
+      // "kita guide korang dari A sampai Z"
+      tl.fromTo("#ou-line", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.7);
+      tl.fromTo("#ou-A", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 1.84);
+      tl.fromTo("#ou-sampai", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 2.38);
+      tl.fromTo("#ou-Z", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 2.72);
+      // closing line
+      tl.fromTo("#ou-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.2);
+      tl.fromTo("#ou-orn", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out" }, 3.35);
+      tl.fromTo("#ou-r2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.5);
+      // gentle settle while holding
+      tl.fromTo("#ou-logo", { y: 0 }, { y: -8, duration: 3.0, ease: "sine.inOut", immediateRender: false }, 2.7);
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>
