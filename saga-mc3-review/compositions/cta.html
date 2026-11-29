@@ -1,0 +1,291 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #ct-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 820px;
+      background: linear-gradient(180deg, rgba(8, 8, 10, 0.9) 0%, rgba(8, 8, 10, 0.6) 50%, rgba(8, 8, 10, 0) 100%);
+    }
+    #ct-bot {
+      position: absolute;
+      left: 0;
+      top: 1000px;
+      width: 1080px;
+      height: 920px;
+      background: linear-gradient(0deg, rgba(8, 8, 10, 0.96) 0%, rgba(8, 8, 10, 0.86) 45%, rgba(8, 8, 10, 0) 100%);
+    }
+    #ct-head {
+      position: absolute;
+      left: 0;
+      top: 250px;
+      width: 1080px;
+      text-align: center;
+    }
+    #ct-h1 {
+      font-size: 44px;
+      font-weight: 800;
+      color: #fff;
+    }
+    #ct-h2 {
+      margin-top: 4px;
+      font-size: 120px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    #ct-h3 {
+      margin-top: 14px;
+      display: inline-block;
+      padding: 10px 28px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #d8323f 0%, #9c1424 100%);
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #fff;
+    }
+    /* A to Z journey */
+    #ct-az {
+      position: absolute;
+      left: 70px;
+      top: 250px;
+      width: 940px;
+      height: 330px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(30, 30, 35, 0.95) 0%, rgba(18, 18, 21, 0.95) 100%);
+      border: 1.5px solid rgba(212, 168, 86, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    #ct-az-k {
+      position: absolute;
+      left: 0;
+      top: 30px;
+      width: 940px;
+      text-align: center;
+      font-size: 34px;
+      font-weight: 800;
+      color: #fff;
+    }
+    #ct-az-k b {
+      font-weight: 900;
+    }
+    .ct-l {
+      position: absolute;
+      top: 96px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      color: #1a1307;
+      font-size: 56px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(212, 168, 86, 0.55);
+    }
+    #ct-A {
+      left: 40px;
+    }
+    #ct-Z {
+      left: 804px;
+    }
+    #ct-track {
+      position: absolute;
+      left: 136px;
+      top: 140px;
+      width: 668px;
+      height: 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    #ct-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 668px;
+      height: 8px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #b9883d, #f0cf8a);
+      transform-origin: 0% 50%;
+    }
+    .ct-step {
+      position: absolute;
+      top: 120px;
+      width: 160px;
+      margin-left: -80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .ct-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #18181c;
+      border: 3px solid #e0b766;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ct-dot svg {
+      width: 26px;
+      height: 26px;
+      stroke: #f3dca4;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ct-step span {
+      font-size: 28px;
+      font-weight: 700;
+      color: #e9e9ee;
+      text-align: center;
+      line-height: 1.15;
+    }
+    /* button */
+    #ct-btnwrap {
+      position: absolute;
+      left: 0;
+      top: 1080px;
+      width: 1080px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #ct-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 760px;
+      height: 116px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      box-shadow: 0 0 0 2px rgba(255, 240, 200, 0.6) inset, 0 18px 50px rgba(212, 168, 86, 0.45);
+      color: #1b1407;
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+    #ct-btn svg {
+      width: 46px;
+      height: 46px;
+    }
+    #ct-glow {
+      position: absolute;
+      inset: -18px;
+      border-radius: 999px;
+      border: 3px solid rgba(243, 220, 164, 0.85);
+      opacity: 0;
+    }
+    #ct-ripple {
+      position: absolute;
+      left: 600px;
+      top: 60px;
+      width: 160px;
+      height: 160px;
+      margin: -80px 0 0 -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 70%);
+      opacity: 0;
+    }
+    #ct-finger {
+      position: absolute;
+      left: 600px;
+      top: 60px;
+      width: 76px;
+      height: 76px;
+      margin: -10px 0 0 -24px;
+    }
+    #ct-arrows {
+      margin-top: 16px;
+      width: 60px;
+      height: 70px;
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ct-top"></div>
+    <div id="ct-bot"></div>
+
+    <div id="ct-head">
+      <div id="ct-h1">Plan nak ambil</div>
+      <div id="ct-h2" class="g-text">SAGA</div>
+      <div id="ct-h3">UNTUK RAYA?</div>
+    </div>
+
+    <div id="ct-az" data-layout-allow-overlap>
+      <div id="ct-az-k">Kami <b class="g-text">guide</b> korang dari</div>
+      <div id="ct-track"><div id="ct-fill"></div></div>
+      <div class="ct-l" id="ct-A">A</div>
+      <div class="ct-l" id="ct-Z">Z</div>
+      <div class="ct-step" id="ct-s1" style="left: 253px">
+        <div class="ct-dot"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg></div>
+        <span>Isi<br />form</span>
+      </div>
+      <div class="ct-step" id="ct-s2" style="left: 420px">
+        <div class="ct-dot"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></div>
+        <span>Semak<br />kelayakan</span>
+      </div>
+      <div class="ct-step" id="ct-s3" style="left: 587px">
+        <div class="ct-dot"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+        <span>Loan<br />lulus</span>
+      </div>
+    </div>
+
+    <div id="ct-btnwrap">
+      <div id="ct-btn" data-layout-allow-overlap>
+        <div id="ct-glow"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1b1407" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg>
+        ISI FORM DI BAWAH
+        <div id="ct-ripple"></div>
+        <svg id="ct-finger" viewBox="0 0 48 48" data-layout-ignore><path d="M18 30V10a3 3 0 0 1 6 0v12l9.5 2.2a4 4 0 0 1 3 4.6L35 38a6 6 0 0 1-6 5h-7.5a6 6 0 0 1-4.6-2.2L10.5 33a2.6 2.6 0 0 1 3.6-3.7z" fill="#fff" stroke="#1b1407" stroke-width="2.2" stroke-linejoin="round" /></svg>
+      </div>
+      <svg id="ct-arrows" viewBox="0 0 60 70" data-layout-ignore>
+        <path id="ct-ar1" d="M10 8 L30 28 L50 8" fill="none" stroke="#f0cf8a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+        <path id="ct-ar2" d="M10 38 L30 58 L50 38" fill="none" stroke="#f0cf8a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local cues (cta starts on "Jadi"): planning 1.60, Saga 2.72, Raya 3.34, isi 4.24, bawah 5.01, Kita 5.57, A 7.03, sampai 7.19, Z 7.61
+      tl.fromTo(["#ct-top", "#ct-bot"], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#ct-h1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.3);
+      tl.fromTo("#ct-h2", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power4.out" }, 2.68);
+      tl.fromTo("#ct-h3", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2)" }, 3.3);
+      tl.to("#ct-head", { opacity: 0, y: -50, duration: 0.25, ease: "power2.in" }, 5.3);
+      // button on "isi form kat bawah"
+      tl.fromTo("#ct-btn", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(2)" }, 4.22);
+      tl.fromTo("#ct-finger", { opacity: 0, x: 90, y: 90 }, { opacity: 1, x: 0, y: 0, duration: 0.35, ease: "power3.out" }, 4.6);
+      tl.fromTo("#ct-btn", { scale: 1 }, { scale: 0.95, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.inOut", immediateRender: false }, 5.02);
+      tl.fromTo("#ct-ripple", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1.6, duration: 0.45, ease: "power2.out" }, 5.04);
+      tl.to("#ct-ripple", { opacity: 0, duration: 0.25 }, 5.5);
+      tl.fromTo("#ct-glow", { opacity: 0.9, scale: 0.95 }, { opacity: 0, scale: 1.18, duration: 0.8, ease: "power2.out" }, 5.1);
+      tl.fromTo("#ct-glow", { opacity: 0.9, scale: 0.95 }, { opacity: 0, scale: 1.18, duration: 0.8, ease: "power2.out", immediateRender: false }, 6.4);
+      tl.fromTo("#ct-arrows", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.9);
+      tl.fromTo("#ct-ar1", { y: -6, opacity: 0.4 }, { y: 4, opacity: 1, duration: 0.45, yoyo: true, repeat: 5, ease: "sine.inOut" }, 4.9);
+      tl.fromTo("#ct-ar2", { y: -6, opacity: 1 }, { y: 4, opacity: 0.4, duration: 0.45, yoyo: true, repeat: 5, ease: "sine.inOut" }, 4.9);
+      // A to Z journey on "kita akan guide korang daripada A sampai Z"
+      tl.fromTo("#ct-az", { opacity: 0, y: -40, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 5.55);
+      tl.fromTo("#ct-az-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 5.7);
+      tl.fromTo("#ct-A", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 6.0);
+      tl.fromTo("#ct-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.5, ease: "power1.inOut" }, 6.15);
+      tl.fromTo(["#ct-s1", "#ct-s2", "#ct-s3"], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.33, ease: "back.out(2)" }, 6.35);
+      tl.fromTo("#ct-Z", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 7.58);
+      tl.to(["#ct-az", "#ct-btnwrap", "#ct-top", "#ct-bot"], { opacity: 0, duration: 0.18, ease: "power2.in" }, 8.16);
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

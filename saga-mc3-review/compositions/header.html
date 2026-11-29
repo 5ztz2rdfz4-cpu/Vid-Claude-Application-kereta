@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #hd-wrap {
+      position: absolute;
+      left: 74px;
+      top: 226px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    #hd-mark {
+      height: 50px;
+      width: auto;
+    }
+    #hd-words {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #hd-salam {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 0.3em;
+      color: #fff;
+    }
+    #hd-auto {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      color: var(--gold);
+    }
+    #hd-chip {
+      position: absolute;
+      right: 70px;
+      top: 232px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(212, 168, 86, 0.6);
+      background: rgba(212, 168, 86, 0.1);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: #f3dca4;
+    }
+    #hd-stars {
+      display: flex;
+      gap: 3px;
+    }
+    #hd-stars svg {
+      width: 22px;
+      height: 22px;
+      fill: #f0cf8a;
+    }
+  </style>
+  <div id="root" data-composition-id="header" data-width="1080" data-height="1920">
+    <div id="hd-wrap" data-layout-ignore>
+      <img id="hd-mark" src="assets/logo/mark_ondark.png" alt="" />
+      <div id="hd-words">
+        <div id="hd-salam">SALAM</div>
+        <div id="hd-auto">AUTOMOBILE</div>
+      </div>
+    </div>
+    <div id="hd-chip">
+      <div id="hd-stars">
+        <svg class="hd-s" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
+        <svg class="hd-s" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
+        <svg class="hd-s" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
+        <svg class="hd-s" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
+        <svg class="hd-s" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" /></svg>
+      </div>
+      REVIEW CUSTOMER
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const D = 45.63;
+      tl.fromTo("#hd-wrap", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+      tl.fromTo("#hd-chip", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.25);
+      tl.fromTo('[data-composition-id="header"] .hd-s', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.3, stagger: 0.07, ease: "back.out(2.4)" }, 0.6);
+      tl.to(["#hd-wrap", "#hd-chip"], { opacity: 0, duration: 0.25, ease: "power2.in" }, D - 0.3);
+      window.__timelines["header"] = tl;
+    })();
+  </script>
+</template>

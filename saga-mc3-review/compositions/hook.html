@@ -1,0 +1,226 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #hk-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 900px;
+      background: linear-gradient(180deg, rgba(8, 8, 10, 0.88) 0%, rgba(8, 8, 10, 0.62) 45%, rgba(8, 8, 10, 0) 100%);
+    }
+    #hk-bot {
+      position: absolute;
+      left: 0;
+      top: 1240px;
+      width: 1080px;
+      height: 680px;
+      background: linear-gradient(0deg, rgba(8, 8, 10, 0.9) 0%, rgba(8, 8, 10, 0.55) 55%, rgba(8, 8, 10, 0) 100%);
+    }
+    #hk-skip {
+      position: absolute;
+      left: 0;
+      top: 250px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    #hk-skip-in {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 40px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #d8323f 0%, #9c1424 100%);
+      box-shadow: 0 0 0 3px rgba(255, 210, 210, 0.35) inset, 0 18px 50px rgba(180, 20, 40, 0.55);
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fff;
+      transform: rotate(-3deg);
+    }
+    #hk-skip-in svg {
+      width: 58px;
+      height: 58px;
+    }
+    /* block A: plan kereta baru raya */
+    #hk-a {
+      position: absolute;
+      left: 0;
+      top: 400px;
+      width: 1080px;
+      text-align: center;
+    }
+    #hk-a1 {
+      font-size: 40px;
+      font-weight: 700;
+      color: #e8e8ee;
+      letter-spacing: 0.02em;
+    }
+    #hk-a2 {
+      margin-top: 8px;
+      font-size: 104px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    #hk-a3 {
+      font-size: 128px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    /* block B: sebab kenapa ... saga mc3 */
+    #hk-b {
+      position: absolute;
+      left: 0;
+      top: 250px;
+      width: 1080px;
+      text-align: center;
+    }
+    #hk-b1 {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    #hk-b1 .num {
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #f1d59a, #c3913f);
+      color: #1a1307;
+      font-size: 44px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #hk-b2 {
+      margin-top: 26px;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.36em;
+      color: #fff;
+    }
+    #hk-b3 {
+      font-size: 150px;
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+    #hk-ul {
+      display: block;
+      margin: 6px auto 0;
+      width: 560px;
+      height: 8px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(212, 168, 86, 0), #f0cf8a 30%, #f0cf8a 70%, rgba(212, 168, 86, 0));
+      transform-origin: 50% 50%;
+    }
+    #hk-b4 {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 30px 12px 16px;
+      border-radius: 999px;
+      background: rgba(14, 14, 16, 0.75);
+      border: 1.5px solid rgba(212, 168, 86, 0.7);
+      font-size: 32px;
+      font-weight: 700;
+      color: #f3f3f6;
+    }
+    #hk-b4 img {
+      height: 46px;
+      width: auto;
+    }
+    /* bracket over both cars */
+    #hk-brk {
+      position: absolute;
+      left: 40px;
+      top: 1352px;
+      width: 1000px;
+      height: 60px;
+    }
+    #hk-brk-lbl {
+      position: absolute;
+      left: 0;
+      top: 1384px;
+      width: 1080px;
+      text-align: center;
+    }
+    #hk-brk-lbl span {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #f1d59a, #c3913f);
+      color: #1a1307;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+    }
+    .hk-flash {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-top"></div>
+    <div id="hk-bot"></div>
+
+    <div id="hk-skip">
+      <div id="hk-skip-in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18h.01" /></svg>
+        JANGAN SKIP!
+      </div>
+    </div>
+
+    <div id="hk-a">
+      <div id="hk-a1">Korang ada plan nak miliki</div>
+      <div id="hk-a2">KERETA BARU</div>
+      <div id="hk-a3" class="g-text">RAYA?</div>
+    </div>
+
+    <div id="hk-b">
+      <div id="hk-b1"><span class="kicker">Ini sebab kenapa kena miliki</span></div>
+      <div id="hk-b2">ALL NEW</div>
+      <div id="hk-b3" class="g-text">SAGA MC3</div>
+      <span id="hk-ul"></span>
+      <div id="hk-b4"><img src="assets/logo/mark_ondark.png" alt="" />dengan <b>&nbsp;Salam Automobile</b></div>
+    </div>
+
+    <div class="hk-flash" id="hk-flash"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // words: Jangan .00 skip .34 video .56 ... korang 1.36 plan 1.82 miliki 2.38 kereta 2.98 baru 3.32 Raya 3.50
+      //        Ini 4.10 sebab 4.40 kenapa 4.86 miliki 5.50 all 5.90 new 6.16 Saga 6.38 MC3 6.60 dengan 7.12 Salam 7.74
+      tl.fromTo("#hk-flash", { opacity: 0.55 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+      tl.fromTo(["#hk-top", "#hk-bot"], { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+      tl.fromTo("#hk-skip-in", { opacity: 0, scale: 2.4, rotation: -14 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.32, ease: "back.out(1.8)" }, 0.06);
+      tl.fromTo("#hk-skip-in", { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, 0.4);
+      tl.fromTo("#hk-skip-in", { scale: 1 }, { scale: 1.05, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 0.8);
+      tl.to("#hk-skip", { opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }, 3.85);
+      tl.fromTo("#hk-a1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.3);
+      tl.fromTo("#hk-a2", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 2.9);
+      tl.fromTo("#hk-a3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(2.2)" }, 3.45);
+      tl.to("#hk-a", { opacity: 0, y: -60, duration: 0.25, ease: "power2.in" }, 3.88);
+      // block B
+      tl.fromTo("#hk-b1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 4.12);
+      tl.fromTo("#hk-b2", { opacity: 0, scaleX: 1.6 }, { opacity: 1, scaleX: 1, duration: 0.45, ease: "power3.out" }, 5.88);
+      tl.fromTo("#hk-b3", { opacity: 0, scale: 1.5, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "power4.out" }, 6.35);
+      tl.fromTo("#hk-flash", { opacity: 0.35 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 6.38);
+      tl.fromTo("#hk-ul", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 6.6);
+      tl.fromTo("#hk-b4", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.7)" }, 7.6);
+      tl.to("#hk-b", { opacity: 0, duration: 0.2, ease: "power2.in" }, 8.55);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>
