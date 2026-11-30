@@ -1,0 +1,190 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #bk-head {
+      position: absolute;
+      left: 120px;
+      top: 318px;
+      width: 840px;
+    }
+    #bk-title {
+      margin-top: 10px;
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    #bk-bankwrap {
+      position: absolute;
+      left: 390px;
+      top: 500px;
+      width: 300px;
+      height: 250px;
+    }
+    #bk-glow {
+      position: absolute;
+      left: -110px;
+      top: -90px;
+      width: 520px;
+      height: 430px;
+      background: radial-gradient(closest-side, rgba(240, 200, 120, 0.32), rgba(240, 200, 120, 0) 75%);
+    }
+    #bk-bank {
+      position: absolute;
+      inset: 0;
+      width: 300px;
+      height: 250px;
+      overflow: visible;
+    }
+    #bk-row {
+      position: absolute;
+      left: 120px;
+      top: 800px;
+      width: 840px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bk-tile {
+      position: relative;
+      width: 176px;
+      height: 196px;
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .bk-tile .k {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #9b9ba3;
+    }
+    #bk-gaji {
+      background: linear-gradient(180deg, #1f1f24, #151518);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+    }
+    #bk-gaji .v {
+      font-size: 40px;
+      font-weight: 900;
+    }
+    #bk-plus {
+      font-size: 70px;
+      font-weight: 900;
+      color: #e0b766;
+      width: 60px;
+      text-align: center;
+    }
+    .bk-q {
+      background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%);
+      border: 1.5px solid rgba(212, 168, 86, 0.55);
+      box-shadow: 0 18px 40px rgba(212, 168, 86, 0.15);
+    }
+    .bk-q .v {
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    #bk-check {
+      position: absolute;
+      right: -14px;
+      top: -14px;
+      width: 50px;
+      height: 50px;
+    }
+    #bk-check svg {
+      width: 28px;
+      height: 28px;
+    }
+    #bk-big {
+      position: absolute;
+      left: 0;
+      top: 1048px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    #bk-pill {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 44px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      color: #1b1407;
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      box-shadow: 0 14px 40px rgba(212, 168, 86, 0.4);
+    }
+    #bk-pill span {
+      font-size: 64px;
+      line-height: 1;
+    }
+  </style>
+  <div id="root" data-composition-id="bank" data-width="1080" data-height="1920">
+    <div id="bk-head">
+      <div class="kicker" id="bk-kick">Padahal&hellip;</div>
+      <div id="bk-title">Bank bukan tengok<br /><span class="g-text">gaji je</span></div>
+    </div>
+
+    <div id="bk-bankwrap" data-layout-allow-overlap>
+      <div id="bk-glow"></div>
+      <svg id="bk-bank" viewBox="0 0 300 250" data-layout-ignore>
+        <defs><linearGradient id="bk-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="250"><stop offset="0" stop-color="#fbe8b8" /><stop offset="0.5" stop-color="#e0b766" /><stop offset="1" stop-color="#9e7434" /></linearGradient></defs>
+        <path id="bk-roof" d="M20 86 L150 18 L280 86 Z" fill="rgba(212,168,86,0.12)" stroke="url(#bk-g)" stroke-width="8" stroke-linejoin="round" />
+        <circle cx="150" cy="62" r="11" fill="url(#bk-g)" />
+        <g id="bk-cols" stroke="url(#bk-g)" stroke-width="12" stroke-linecap="round">
+          <line x1="58" y1="110" x2="58" y2="190" /><line x1="116" y1="110" x2="116" y2="190" /><line x1="184" y1="110" x2="184" y2="190" /><line x1="242" y1="110" x2="242" y2="190" />
+        </g>
+        <path id="bk-base" d="M24 214 H276 M10 236 H290" stroke="url(#bk-g)" stroke-width="10" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div id="bk-row" data-layout-allow-overlap>
+      <div class="bk-tile" id="bk-gaji">
+        <div class="k">GAJI</div>
+        <div class="v">RM</div>
+        <div class="check" id="bk-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+      </div>
+      <div id="bk-plus">+</div>
+      <div class="bk-tile bk-q" id="bk-q0"><div class="v g-text">?</div><div class="k">01</div></div>
+      <div class="bk-tile bk-q" id="bk-q1"><div class="v g-text">?</div><div class="k">02</div></div>
+      <div class="bk-tile bk-q" id="bk-q2"><div class="v g-text">?</div><div class="k">03</div></div>
+    </div>
+
+    <div id="bk-big">
+      <div id="bk-pill"><span>3</span> BENDA LAIN</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local cues: "Padahal" .15, "bank" 1.05, "bukan" 1.27, "gaji" 1.81, "je" 2.17, "bank" 2.69, "tiga" 3.63, "benda" 4.01, "lain" 4.31
+      tl.fromTo("#bk-kick", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+      tl.fromTo("#bk-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.9);
+      // bank builds itself: roof drops, columns rise, base draws
+      tl.fromTo("#bk-base", { strokeDasharray: 300, strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 0.2);
+      tl.fromTo("#bk-cols line", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.35, ease: "back.out(1.8)", stagger: 0.08 }, 0.35);
+      tl.fromTo("#bk-roof", { y: -80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "bounce.out" }, 0.7);
+      tl.fromTo("#bk-glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 0.9);
+      // "gaji je" — the salary tile with a tick
+      tl.fromTo("#bk-gaji", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, 1.7);
+      tl.fromTo("#bk-check", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 2.05);
+      tl.fromTo("#bk-plus", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 2.7);
+      // "tiga benda lain" — three mystery tiles
+      [0, 1, 2].forEach((i) => {
+        tl.fromTo(`#bk-q${i}`, { opacity: 0, y: 60, rotationY: 90 }, { opacity: 1, y: 0, rotationY: 0, duration: 0.38, ease: "back.out(1.6)" }, 3.0 + i * 0.16);
+      });
+      tl.fromTo(".bk-q .v", { scale: 1 }, { scale: 1.18, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.08, immediateRender: false }, 3.6);
+      tl.fromTo("#bk-pill", { opacity: 0, scale: 0.5, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(2)" }, 3.45);
+      tl.fromTo("#bk-bankwrap", { y: 0 }, { y: -10, duration: 4.0, ease: "sine.inOut" }, 0.8);
+      tl.to(["#bk-head", "#bk-bankwrap", "#bk-row", "#bk-big"], { opacity: 0, y: -50, duration: 0.22, ease: "power2.in" }, 4.7);
+      window.__timelines["bank"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,179 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #mt-head {
+      position: absolute;
+      left: 120px;
+      top: 318px;
+      width: 840px;
+    }
+    #mt-title {
+      margin-top: 10px;
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    #mt-row {
+      position: absolute;
+      left: 120px;
+      top: 500px;
+      width: 840px;
+      height: 470px;
+    }
+    .mt-c {
+      position: absolute;
+      top: 0;
+      width: 400px;
+      height: 470px;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #mt-l {
+      left: 0;
+      border-color: rgba(255, 107, 124, 0.45);
+    }
+    #mt-r {
+      left: 440px;
+    }
+    .mt-k {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+    .mt-ic {
+      margin-top: 30px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mt-ic svg {
+      width: 80px;
+      height: 80px;
+      fill: none;
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #mt-l .mt-ic {
+      background: rgba(199, 54, 74, 0.14);
+      border: 3px solid rgba(255, 107, 124, 0.6);
+    }
+    #mt-r .mt-ic {
+      background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%);
+      border: 3px solid rgba(212, 168, 86, 0.65);
+    }
+    .mt-t {
+      margin-top: 32px;
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .mt-s {
+      margin-top: 12px;
+      font-size: 28px;
+      font-weight: 600;
+      color: #a9a9b2;
+    }
+    #mt-vs {
+      position: absolute;
+      left: 380px;
+      top: 200px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #0b0b0d;
+      border: 2px solid rgba(212, 168, 86, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #f3dca4;
+      z-index: 3;
+    }
+    #mt-ok {
+      position: absolute;
+      left: 0;
+      top: 1030px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    #mt-pill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 42px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      color: #1b1407;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      box-shadow: 0 14px 40px rgba(212, 168, 86, 0.4);
+    }
+    #mt-pill svg {
+      width: 42px;
+      height: 42px;
+    }
+  </style>
+  <div id="root" data-composition-id="mitos" data-width="1080" data-height="1920">
+    <div id="mt-head">
+      <div class="kicker" id="mt-kick">Ramai yang macam ni</div>
+      <div id="mt-title">Ingat tak layak, <span class="g-text">tapi&hellip;</span></div>
+    </div>
+
+    <div id="mt-row" data-layout-allow-overlap>
+      <div class="card mt-c" id="mt-l">
+        <div class="mt-k" style="color:#ff8d9a">YANG DIA INGAT</div>
+        <div class="mt-ic"><svg viewBox="0 0 24 24" stroke="#ff6b7c"><path d="M6 6l12 12M18 6L6 18" /></svg></div>
+        <div class="mt-t">&ldquo;Aku tak <span style="color:#ff6b7c">layak</span>&rdquo;</div>
+        <div class="mt-s">Andaian sendiri</div>
+      </div>
+      <div id="mt-vs">VS</div>
+      <div class="card card-gold mt-c" id="mt-r">
+        <div class="mt-k" style="color:#f0cf8a">SEBENARNYA</div>
+        <div class="mt-ic"><svg viewBox="0 0 24 24" stroke="#f3dca4"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg></div>
+        <div class="mt-t">Tak pernah <span class="g-text">semak</span></div>
+        <div class="mt-s">Belum tahu lagi</div>
+      </div>
+    </div>
+
+    <div id="mt-ok">
+      <div id="mt-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1b1407" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.3-7.5 9.8-4.3-1.5-7.5-5.2-7.5-9.8V5.8z" /><path d="M8.5 12l2.4 2.4 4.6-4.8" /></svg>
+        SEMAK DULU, BARU TAHU
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local cues: "Ramai" .15, "sebenarnya" .69, "ingat" 1.67, "tak" 2.24, "layak" 2.40, "tapi" 2.96, "sebenarnya" 3.31, "tak pernah" 4.18, "semak" 5.02
+      tl.fromTo("#mt-kick", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+      tl.fromTo("#mt-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.25);
+      // left: what they think
+      tl.fromTo("#mt-l", { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.85);
+      tl.fromTo("#mt-l .mt-ic", { scale: 0.3, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)" }, 2.25);
+      tl.fromTo("#mt-l", { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 2.45);
+      tl.fromTo("#mt-vs", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, 2.9);
+      // right: the reality
+      tl.fromTo("#mt-r", { opacity: 0, x: 90 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 3.2);
+      tl.fromTo("#mt-r .mt-ic svg", { x: -14, y: 6 }, { x: 14, y: -6, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.5);
+      tl.fromTo("#mt-l", { opacity: 1 }, { opacity: 0.45, duration: 0.4, ease: "power2.out", immediateRender: false }, 4.2);
+      tl.fromTo("#mt-r", { scale: 1 }, { scale: 1.04, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 4.95);
+      tl.fromTo("#mt-pill", { opacity: 0, scale: 0.5, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, 4.1);
+      tl.to(["#mt-head", "#mt-row", "#mt-ok"], { opacity: 0, y: -50, duration: 0.22, ease: "power2.in" }, 5.2);
+      window.__timelines["mitos"] = tl;
+    })();
+  </script>
+</template>

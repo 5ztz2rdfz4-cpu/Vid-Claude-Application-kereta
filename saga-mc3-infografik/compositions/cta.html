@@ -1,0 +1,251 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #ct-head {
+      position: absolute;
+      left: 0;
+      top: 318px;
+      width: 1080px;
+      text-align: center;
+    }
+    #ct-h {
+      margin-top: 10px;
+      font-size: 60px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    #ct-car {
+      position: absolute;
+      left: 160px;
+      top: 490px;
+      width: 760px;
+      height: 300px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 2px solid rgba(212, 168, 86, 0.55);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+    }
+    #ct-car img {
+      position: absolute;
+      left: -40px;
+      top: -10px;
+      width: 840px;
+      height: 473px;
+      object-fit: cover;
+      object-position: 42% 62%;
+    }
+    #ct-box {
+      position: absolute;
+      left: 120px;
+      top: 830px;
+      width: 840px;
+      height: 112px;
+      padding: 0 18px 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-radius: 999px;
+    }
+    #ct-me {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f6dea0, #b8873c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      color: #1b1407;
+      flex: 0 0 auto;
+    }
+    #ct-field {
+      position: relative;
+      flex: 1;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+    #ct-ph {
+      position: absolute;
+      left: 0;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0;
+      color: #6f6f78;
+    }
+    #ct-typed {
+      color: #fff;
+    }
+    #ct-caret {
+      display: inline-block;
+      width: 4px;
+      height: 46px;
+      margin-left: 6px;
+      background: #f0cf8a;
+    }
+    #ct-send {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    #ct-send svg {
+      width: 40px;
+      height: 40px;
+    }
+    #ct-ripple {
+      position: absolute;
+      left: 40px;
+      top: 40px;
+      width: 160px;
+      height: 160px;
+      margin: -80px 0 0 -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%);
+      opacity: 0;
+    }
+    #ct-finger {
+      position: absolute;
+      left: 850px;
+      top: 880px;
+      width: 90px;
+      height: 90px;
+      z-index: 8;
+    }
+    #ct-arrow {
+      position: absolute;
+      left: 500px;
+      top: 960px;
+      width: 80px;
+      height: 70px;
+    }
+    #ct-badge {
+      position: absolute;
+      left: 0;
+      top: 1036px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    #ct-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 44px;
+      height: 120px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      box-shadow: 0 0 0 2px rgba(255, 240, 200, 0.6) inset, 0 18px 50px rgba(212, 168, 86, 0.45);
+      color: #1b1407;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    #ct-btn svg {
+      width: 48px;
+      height: 48px;
+    }
+    #ct-glow {
+      position: absolute;
+      inset: -18px;
+      border-radius: 999px;
+      border: 3px solid rgba(243, 220, 164, 0.8);
+      opacity: 0;
+    }
+    #ct-free {
+      position: absolute;
+      right: 24px;
+      top: -50px;
+      padding: 10px 22px;
+      border-radius: 14px;
+      border: 4px solid #f0cf8a;
+      background: rgba(20, 15, 6, 0.95);
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 30px rgba(212, 168, 86, 0.55);
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ct-head">
+      <div class="kicker" id="ct-kick">Jom semak sekarang</div>
+      <div id="ct-h">Komen <span class="g-text">&ldquo;SAGA&rdquo;</span> kat bawah</div>
+    </div>
+
+    <div id="ct-car"><img src="assets/img/saga.jpg" alt="" /></div>
+
+    <div class="card card-gold" id="ct-box" data-layout-allow-overlap>
+      <div id="ct-me">A</div>
+      <div id="ct-field">
+        <span id="ct-ph">Tambah komen&hellip;</span>
+        <span id="ct-typed"></span><span id="ct-caret"></span>
+      </div>
+      <div id="ct-send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1b1407" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" /></svg>
+        <div id="ct-ripple"></div>
+      </div>
+    </div>
+    <svg id="ct-finger" viewBox="0 0 48 48" data-layout-ignore><path d="M18 30V10a3 3 0 0 1 6 0v12l9.5 2.2a4 4 0 0 1 3 4.6L35 38a6 6 0 0 1-6 5h-7.5a6 6 0 0 1-4.6-2.2L10.5 33a2.6 2.6 0 0 1 3.6-3.7z" fill="#fff" stroke="#1b1407" stroke-width="2.2" stroke-linejoin="round" /></svg>
+    <svg id="ct-arrow" viewBox="0 0 80 70" data-layout-ignore><path d="M10 10l30 26 30-26M10 34l30 26 30-26" fill="none" stroke="#f0cf8a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+
+    <div id="ct-badge">
+      <div id="ct-btn" data-layout-allow-overlap>
+        <div id="ct-glow"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1b1407" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 3v5.6c0 4.6-3.2 8.3-7.5 9.8-4.3-1.5-7.5-5.2-7.5-9.8V5.8z" /><path d="M8.5 12l2.4 2.4 4.6-4.8" /></svg>
+        SEMAK KELAYAKAN
+        <div id="ct-free"><span class="g-text">PERCUMA</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="cta"]');
+      const typed = root.querySelector("#ct-typed");
+      const W = "SAGA";
+      const k = { n: 0 };
+      const tl = gsap.timeline({ paused: true });
+      // local cues: "Korang" .06, "komen" .32, "SAGA" .70, "bawah" 1.18, "sekarang" 1.42, "aku tolong" 2.16, "semak" 3.64, "kelayakan" 4.06, "percuma" 4.84
+      tl.fromTo("#ct-kick", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.0);
+      tl.fromTo("#ct-h", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.1);
+      tl.fromTo("#ct-car", { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 0.12);
+      tl.fromTo("#ct-car img", { scale: 1.1 }, { scale: 1.0, duration: 5.4, ease: "none" }, 0);
+      tl.fromTo("#ct-box", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 0.3);
+      // type "SAGA" on the word
+      tl.fromTo("#ct-ph", { opacity: 1 }, { opacity: 0, duration: 0.08 }, 0.62);
+      tl.fromTo(k, { n: 0 }, { n: 4, duration: 0.42, ease: "none", onUpdate: () => (typed.textContent = W.slice(0, Math.floor(k.n + 0.001))) }, 0.64);
+      tl.fromTo("#ct-caret", { opacity: 1 }, { opacity: 0, duration: 0.2, yoyo: true, repeat: 9, ease: "steps(1)" }, 0.4);
+      // finger taps send
+      tl.fromTo("#ct-finger", { opacity: 0, x: 90, y: 90 }, { opacity: 1, x: 0, y: 0, duration: 0.35, ease: "power3.out" }, 0.95);
+      tl.fromTo("#ct-send", { scale: 1 }, { scale: 0.86, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.inOut", immediateRender: false }, 1.32);
+      tl.fromTo("#ct-ripple", { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1.6, duration: 0.4, ease: "power2.out" }, 1.34);
+      tl.to("#ct-ripple", { opacity: 0, duration: 0.25 }, 1.74);
+      tl.to("#ct-finger", { opacity: 0, y: 40, duration: 0.25, ease: "power2.in" }, 1.8);
+      // "kat bawah" arrows bounce down
+      tl.fromTo("#ct-arrow", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 1.15);
+      tl.fromTo("#ct-arrow", { y: 0 }, { y: 16, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut", immediateRender: false }, 1.4);
+      tl.to("#ct-arrow", { opacity: 0, duration: 0.2 }, 3.0);
+      // the offer
+      tl.fromTo("#ct-btn", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(2)" }, 3.2);
+      tl.fromTo("#ct-glow", { opacity: 0.9, scale: 0.95 }, { opacity: 0, scale: 1.18, duration: 0.8, ease: "power2.out" }, 3.7);
+      tl.fromTo("#ct-free", { opacity: 0, scale: 2.2, rotation: 14 }, { opacity: 1, scale: 1, rotation: 6, duration: 0.3, ease: "back.out(1.7)" }, 4.82);
+      tl.fromTo("#ct-glow", { opacity: 0.9, scale: 0.95 }, { opacity: 0, scale: 1.18, duration: 0.8, ease: "power2.out", immediateRender: false }, 4.9);
+      tl.fromTo("#ct-btn", { scale: 1 }, { scale: 1.05, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 4.9);
+      tl.to(["#ct-head", "#ct-car", "#ct-box", "#ct-badge"], { opacity: 0, y: -50, duration: 0.25, ease: "power2.in" }, 5.4);
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

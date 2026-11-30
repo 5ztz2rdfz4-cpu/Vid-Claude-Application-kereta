@@ -1,0 +1,160 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #an-head {
+      position: absolute;
+      left: 120px;
+      top: 318px;
+      width: 840px;
+    }
+    #an-title {
+      margin-top: 10px;
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    #an-bubble {
+      position: absolute;
+      left: 120px;
+      top: 520px;
+      width: 840px;
+      padding: 44px 50px 46px;
+    }
+    #an-q {
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 0.6;
+      color: #e0b766;
+      height: 46px;
+    }
+    #an-quote {
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #f1f1f4;
+    }
+    #an-tail {
+      position: absolute;
+      left: 90px;
+      bottom: -46px;
+      width: 90px;
+      height: 50px;
+    }
+    #an-dots {
+      position: absolute;
+      left: 120px;
+      top: 838px;
+      width: 120px;
+      height: 60px;
+    }
+    #an-meter {
+      position: absolute;
+      left: 120px;
+      top: 900px;
+      width: 840px;
+      padding: 30px 34px 34px;
+    }
+    .an-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #9b9ba3;
+    }
+    .an-row b {
+      font-size: 34px;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+    #an-track {
+      position: relative;
+      margin-top: 18px;
+      height: 40px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1.5px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    #an-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #9c2434, #e26a7b);
+      transform-origin: 0% 50%;
+    }
+    #an-goal {
+      position: absolute;
+      right: 0;
+      top: -6px;
+      width: 4px;
+      height: 52px;
+      background: #f3dca4;
+    }
+    #an-stamp {
+      position: absolute;
+      left: 600px;
+      top: 850px;
+      padding: 14px 28px;
+      border-radius: 16px;
+      border: 4px solid #ff6b7c;
+      background: rgba(28, 8, 12, 0.94);
+      color: #ff8d9a;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      box-shadow: 0 0 36px rgba(199, 54, 74, 0.45);
+    }
+  </style>
+  <div id="root" data-composition-id="andaian" data-width="1080" data-height="1920">
+    <div id="an-head">
+      <div class="kicker" id="an-kick">Andaian sendiri</div>
+      <div id="an-title">Dia dah <span class="g-text">putuskan sendiri</span></div>
+    </div>
+
+    <div class="card" id="an-bubble" data-layout-allow-overlap>
+      <div id="an-q">&ldquo;</div>
+      <div id="an-quote">Gaji aku ni<br />tak cukup&hellip;</div>
+      <svg id="an-tail" viewBox="0 0 90 50" data-layout-ignore><path d="M0 0 L60 0 L18 48 Z" fill="#141417" /></svg>
+    </div>
+
+    <div class="card" id="an-meter">
+      <div class="an-row"><span>GAJI AINA</span><b>RM2,500</b></div>
+      <div id="an-track">
+        <div id="an-fill"></div>
+        <div id="an-goal"></div>
+      </div>
+      <div class="an-row" style="margin-top:16px"><span>ANDAIAN DIA</span><span style="color:#ff8d9a">TAK CUKUP UNTUK KERETA</span></div>
+    </div>
+
+    <div id="an-stamp">✗ TAK CUKUP?</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local cues: "Dia" .20, "putuskan" .60, "sendiri" 1.06, "gaji aku ni" 1.69, "tak" 2.85, "cukup" 3.01
+      tl.fromTo("#an-kick", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+      tl.fromTo("#an-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.18);
+      tl.fromTo("#an-title .g-text", { opacity: 0.25 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 0.62);
+      // thought bubble pops on "gaji aku ni"
+      tl.fromTo("#an-bubble", { opacity: 0, scale: 0.7, y: 40, transformOrigin: "12% 100%" }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 0.95);
+      tl.fromTo("#an-quote", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 1.1);
+      // meter fills then stalls short of the goal
+      tl.fromTo("#an-meter", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.9);
+      tl.fromTo("#an-fill", { scaleX: 0 }, { scaleX: 0.42, duration: 0.8, ease: "power2.out" }, 2.05);
+      tl.fromTo("#an-goal", { opacity: 0.4 }, { opacity: 1, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.4);
+      tl.fromTo("#an-stamp", { opacity: 0, scale: 2.2, rotation: -16 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.28, ease: "back.out(1.7)" }, 2.85);
+      tl.fromTo("#an-meter", { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 3.0);
+      tl.to(["#an-head", "#an-bubble", "#an-meter", "#an-stamp"], { opacity: 0, y: -50, duration: 0.22, ease: "power2.in" }, 3.2);
+      window.__timelines["andaian"] = tl;
+    })();
+  </script>
+</template>

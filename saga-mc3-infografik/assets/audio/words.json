@@ -1,0 +1,412 @@
+[
+{
+"text": "Gaji",
+"start": 0.06,
+"end": 0.36
+},
+{
+"text": "RM2,500",
+"start": 0.36,
+"end": 1.261
+},
+{
+"text": "ni",
+"start": 1.281,
+"end": 1.381
+},
+{
+"text": "lepas",
+"start": 1.921,
+"end": 2.321
+},
+{
+"text": "ke",
+"start": 2.401,
+"end": 2.501
+},
+{
+"text": "nak",
+"start": 2.602,
+"end": 2.742
+},
+{
+"text": "apply",
+"start": 2.782,
+"end": 3.062
+},
+{
+"text": "Saga",
+"start": 3.102,
+"end": 3.322
+},
+{
+"text": "MC3?",
+"start": 3.402,
+"end": 3.802
+},
+{
+"text": "Aina",
+"start": 4.343,
+"end": 4.583
+},
+{
+"text": "selalu",
+"start": 4.663,
+"end": 5.003
+},
+{
+"text": "skip",
+"start": 5.063,
+"end": 5.263
+},
+{
+"text": "video",
+"start": 5.303,
+"end": 5.543
+},
+{
+"text": "pasal",
+"start": 5.623,
+"end": 5.864
+},
+{
+"text": "kereta.",
+"start": 5.904,
+"end": 6.204
+},
+{
+"text": "Dia",
+"start": 6.624,
+"end": 6.764
+},
+{
+"text": "dah",
+"start": 6.844,
+"end": 6.964
+},
+{
+"text": "putuskan",
+"start": 7.024,
+"end": 7.444
+},
+{
+"text": "sendiri,",
+"start": 7.484,
+"end": 7.805
+},
+{
+"text": "gaji",
+"start": 8.105,
+"end": 8.325
+},
+{
+"text": "aku",
+"start": 8.405,
+"end": 8.645
+},
+{
+"text": "ni",
+"start": 8.725,
+"end": 8.825
+},
+{
+"text": "tak",
+"start": 9.266,
+"end": 9.366
+},
+{
+"text": "cukup.",
+"start": 9.426,
+"end": 9.726
+},
+{
+"text": "Setahun",
+"start": 9.986,
+"end": 10.486
+},
+{
+"text": "dia",
+"start": 10.546,
+"end": 10.626
+},
+{
+"text": "tunggu",
+"start": 10.706,
+"end": 10.927
+},
+{
+"text": "ulang-alik",
+"start": 11.047,
+"end": 11.487
+},
+{
+"text": "naik",
+"start": 11.507,
+"end": 11.647
+},
+{
+"text": "bas,",
+"start": 11.687,
+"end": 11.887
+},
+{
+"text": "tak",
+"start": 12.087,
+"end": 12.207
+},
+{
+"text": "pernah",
+"start": 12.267,
+"end": 12.487
+},
+{
+"text": "sekali",
+"start": 12.487,
+"end": 12.888
+},
+{
+"text": "pun",
+"start": 12.948,
+"end": 13.068
+},
+{
+"text": "dia",
+"start": 13.108,
+"end": 13.188
+},
+{
+"text": "tanya.",
+"start": 13.248,
+"end": 13.488
+},
+{
+"text": "Padahal",
+"start": 13.828,
+"end": 14.389
+},
+{
+"text": "bank",
+"start": 14.729,
+"end": 14.909
+},
+{
+"text": "bukan",
+"start": 14.949,
+"end": 15.189
+},
+{
+"text": "tengok",
+"start": 15.249,
+"end": 15.469
+},
+{
+"text": "gaji",
+"start": 15.489,
+"end": 15.749
+},
+{
+"text": "je,",
+"start": 15.849,
+"end": 15.97
+},
+{
+"text": "bank",
+"start": 16.37,
+"end": 16.53
+},
+{
+"text": "tengok",
+"start": 16.59,
+"end": 16.93
+},
+{
+"text": "juga",
+"start": 16.97,
+"end": 17.17
+},
+{
+"text": "tiga",
+"start": 17.31,
+"end": 17.591
+},
+{
+"text": "benda",
+"start": 17.691,
+"end": 17.931
+},
+{
+"text": "lain.",
+"start": 17.991,
+"end": 18.291
+},
+{
+"text": "Gaji",
+"start": 18.851,
+"end": 19.111
+},
+{
+"text": "bersih,",
+"start": 19.191,
+"end": 19.632
+},
+{
+"text": "komitmen",
+"start": 19.872,
+"end": 20.292
+},
+{
+"text": "bulanan,",
+"start": 20.372,
+"end": 20.852
+},
+{
+"text": "rekod",
+"start": 21.113,
+"end": 21.493
+},
+{
+"text": "bayaran",
+"start": 21.553,
+"end": 21.933
+},
+{
+"text": "kau.",
+"start": 22.013,
+"end": 22.173
+},
+{
+"text": "Ramai",
+"start": 22.554,
+"end": 22.854
+},
+{
+"text": "yang",
+"start": 22.914,
+"end": 23.054
+},
+{
+"text": "sebenarnya",
+"start": 23.094,
+"end": 23.594
+},
+{
+"text": "ingat",
+"start": 24.074,
+"end": 24.355
+},
+{
+"text": "dia",
+"start": 24.455,
+"end": 24.575
+},
+{
+"text": "tak",
+"start": 24.635,
+"end": 24.755
+},
+{
+"text": "layak,",
+"start": 24.795,
+"end": 25.095
+},
+{
+"text": "tapi",
+"start": 25.355,
+"end": 25.615
+},
+{
+"text": "sebenarnya",
+"start": 25.715,
+"end": 26.216
+},
+{
+"text": "tak",
+"start": 26.576,
+"end": 26.696
+},
+{
+"text": "pernah",
+"start": 26.816,
+"end": 27.176
+},
+{
+"text": "nak",
+"start": 27.236,
+"end": 27.356
+},
+{
+"text": "semak.",
+"start": 27.416,
+"end": 27.737
+},
+{
+"text": "Korang",
+"start": 27.897,
+"end": 28.117
+},
+{
+"text": "komen",
+"start": 28.157,
+"end": 28.477
+},
+{
+"text": "SAGA",
+"start": 28.537,
+"end": 28.797
+},
+{
+"text": "kat",
+"start": 28.877,
+"end": 28.997
+},
+{
+"text": "bawah",
+"start": 29.017,
+"end": 29.238
+},
+{
+"text": "sekarang,",
+"start": 29.258,
+"end": 29.678
+},
+{
+"text": "aku",
+"start": 29.998,
+"end": 30.178
+},
+{
+"text": "tolong",
+"start": 30.278,
+"end": 30.618
+},
+{
+"text": "korang",
+"start": 30.658,
+"end": 30.919
+},
+{
+"text": "kita",
+"start": 30.999,
+"end": 31.219
+},
+{
+"text": "buat",
+"start": 31.259,
+"end": 31.419
+},
+{
+"text": "semak",
+"start": 31.479,
+"end": 31.799
+},
+{
+"text": "kelayakan",
+"start": 31.899,
+"end": 32.459
+},
+{
+"text": "percuma.",
+"start": 32.68,
+"end": 33.12
+}
+]
