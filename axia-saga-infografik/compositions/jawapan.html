@@ -1,0 +1,272 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #jw-head {
+      position: absolute;
+      left: 120px;
+      top: 318px;
+      width: 840px;
+    }
+    #jw-title {
+      margin-top: 10px;
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1.02;
+    }
+    #jw-pair {
+      position: absolute;
+      left: 120px;
+      top: 478px;
+      width: 840px;
+      height: 250px;
+    }
+    .jw-car {
+      position: absolute;
+      top: 0;
+      width: 405px;
+      height: 250px;
+    }
+    #jw-c0 {
+      left: 0;
+    }
+    #jw-c1 {
+      left: 435px;
+    }
+    .jw-car .studio {
+      position: absolute;
+      inset: 0;
+    }
+    .jw-car .studio img.cut {
+      left: 10%;
+      width: 80%;
+      bottom: 13%;
+    }
+    .jw-tag {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      z-index: 2;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(11, 11, 13, 0.86);
+      border: 1.5px solid rgba(212, 168, 86, 0.6);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #fff;
+    }
+    .jw-ok {
+      position: absolute;
+      right: -12px;
+      top: -14px;
+      z-index: 3;
+      width: 64px;
+      height: 64px;
+    }
+    .jw-ok svg {
+      width: 36px;
+      height: 36px;
+    }
+    #jw-member {
+      position: absolute;
+      left: 120px;
+      top: 478px;
+      width: 840px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 0 34px;
+      border-color: rgba(255, 107, 124, 0.4);
+    }
+    #jw-mava {
+      width: 120px;
+      height: 120px;
+      flex: 0 0 auto;
+    }
+    #jw-mname {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: #8f8f98;
+    }
+    #jw-bubble {
+      position: relative;
+      margin-top: 12px;
+      padding: 20px 28px;
+      border-radius: 26px 26px 26px 6px;
+      background: #26262c;
+      font-size: 36px;
+      font-weight: 800;
+      color: #e9e9ee;
+      white-space: nowrap;
+    }
+    #jw-x {
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      width: 104px;
+      height: 104px;
+      margin-top: -52px;
+      border-radius: 50%;
+      background: rgba(199, 54, 74, 0.18);
+      border: 4px solid #ff6b7c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #jw-x svg {
+      width: 64px;
+      height: 64px;
+    }
+    #jw-stamp {
+      position: absolute;
+      left: 50%;
+      bottom: -30px;
+      transform: translateX(-50%);
+      padding: 12px 30px;
+      border-radius: 14px;
+      border: 4px solid #ff6b7c;
+      background: rgba(20, 8, 10, 0.96);
+      color: #ff8d9a;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    #jw-form {
+      position: absolute;
+      left: 120px;
+      top: 776px;
+      width: 840px;
+      height: 390px;
+      padding: 34px 40px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #jw-fk {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      color: #c9c9cf;
+    }
+    #jw-fk b {
+      color: var(--gold);
+      font-weight: 900;
+    }
+    #jw-puzzle {
+      margin-top: 30px;
+      width: 700px;
+      height: 156px;
+      overflow: visible;
+    }
+    #jw-ngam {
+      margin-top: 30px;
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    #jw-glow {
+      position: absolute;
+      left: 50%;
+      top: 190px;
+      width: 760px;
+      height: 220px;
+      margin-left: -380px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(243, 220, 164, 0.45), rgba(243, 220, 164, 0));
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="jawapan" data-width="1080" data-height="1920">
+    <div id="jw-head">
+      <div class="kicker" id="jw-kick">Jawapannya</div>
+      <div id="jw-title">Dua-dua <span class="g-text">betul.</span></div>
+    </div>
+
+    <div id="jw-pair" data-layout-allow-overlap>
+      <div class="jw-car" id="jw-c0">
+        <div class="studio"><img class="cut" src="assets/img/axia_cut.png" alt="" /></div>
+        <div class="jw-tag">AXIA</div>
+        <div class="check jw-ok"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg></div>
+      </div>
+      <div class="jw-car" id="jw-c1">
+        <div class="studio"><img class="photo" src="assets/img/saga_src.png" alt="" /></div>
+        <div class="jw-tag">SAGA</div>
+        <div class="check jw-ok"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg></div>
+      </div>
+    </div>
+
+    <div class="card" id="jw-member" data-layout-allow-overlap>
+      <svg id="jw-mava" viewBox="0 0 150 150">
+        <circle cx="75" cy="75" r="72" fill="#1c1c21" stroke="#5c5c66" stroke-width="4" />
+        <path d="M28 130c6-28 25-42 47-42s41 14 47 42" fill="#26262c" stroke="#5c5c66" stroke-width="3" />
+        <circle cx="75" cy="64" r="25" fill="#9a9aa3" />
+      </svg>
+      <div>
+        <div id="jw-mname">MEMBER</div>
+        <div id="jw-bubble">&ldquo;Ambik macam aku la!&rdquo;</div>
+      </div>
+      <div id="jw-x"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b7c" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg></div>
+      <div id="jw-stamp">BUKAN IKUT MEMBER</div>
+    </div>
+
+    <div class="card card-gold" id="jw-form" data-layout-allow-overlap>
+      <div id="jw-glow"></div>
+      <div id="jw-fk">KERETA <b>TERBAIK</b> =</div>
+      <svg id="jw-puzzle" viewBox="0 0 700 156">
+        <defs>
+          <linearGradient id="jw-gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e2ad" /><stop offset="0.55" stop-color="#dcb064" /><stop offset="1" stop-color="#b9883d" /></linearGradient>
+        </defs>
+        <g id="jw-pl">
+          <path d="M14 3 H330 V48 A30 30 0 0 1 330 108 V153 H14 Q3 153 3 142 V14 Q3 3 14 3 Z" fill="url(#jw-gg)" />
+          <text x="166" y="92" text-anchor="middle" font-family="Montserrat" font-size="40" font-weight="900" fill="#1b1407" letter-spacing="3">KERETA</text>
+        </g>
+        <g id="jw-pr">
+          <path d="M332 3 H686 Q697 3 697 14 V142 Q697 153 686 153 H332 V108 A30 30 0 0 0 332 48 Z" fill="#141417" stroke="#e0b766" stroke-width="4" />
+          <text x="528" y="92" text-anchor="middle" font-family="Montserrat" font-size="40" font-weight="900" fill="#ffffff" letter-spacing="2">HIDUP KAU</text>
+        </g>
+      </svg>
+      <div id="jw-ngam">yang paling <span class="g-text">NGAM</span> dengan hidup kau</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local cues: "Dua-dua" .25, "betul" 1.05, "Kereta" 1.63, "terbaik" 2.37, "ngam" 3.58, "kehidupan kau" 4.04-4.72,
+      //             "Bukan" 5.10, "pilihan" 5.88, "member" 6.22-6.54
+      tl.fromTo("#jw-kick", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.0);
+      tl.fromTo("#jw-title", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.16);
+      tl.fromTo("#jw-c0", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.22);
+      tl.fromTo("#jw-c1", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.32);
+      tl.fromTo("#jw-c0 .jw-ok", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.6)" }, 1.02);
+      tl.fromTo("#jw-c1 .jw-ok", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.6)" }, 1.14);
+      tl.fromTo("#jw-pair", { scale: 1 }, { scale: 1.03, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 1.1);
+      // formula: kereta terbaik = puzzle clicks on "ngam"
+      tl.fromTo("#jw-form", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.58);
+      tl.fromTo("#jw-fk", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 1.7);
+      tl.fromTo("#jw-pl", { x: -60, opacity: 0 }, { x: -30, opacity: 1, duration: 0.4, ease: "power3.out" }, 2.3);
+      tl.fromTo("#jw-pr", { x: 60, opacity: 0 }, { x: 30, opacity: 1, duration: 0.4, ease: "power3.out" }, 2.9);
+      tl.to("#jw-pl", { x: 0, duration: 0.22, ease: "power4.in" }, 3.38);
+      tl.to("#jw-pr", { x: 0, duration: 0.22, ease: "power4.in" }, 3.38);
+      tl.fromTo("#jw-puzzle", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.6);
+      tl.fromTo("#jw-glow", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1.1, duration: 0.3, ease: "power2.out" }, 3.6);
+      tl.to("#jw-glow", { opacity: 0.35, duration: 0.8, ease: "power2.out" }, 3.9);
+      tl.fromTo("#jw-ngam", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 3.62);
+      // "bukan ikut pilihan member": cars give way to the friend's advice, which gets crossed out
+      tl.to("#jw-pair", { opacity: 0, y: -30, duration: 0.22, ease: "power2.in" }, 4.78);
+      tl.fromTo("#jw-member", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 4.98);
+      tl.fromTo("#jw-bubble", { opacity: 0, scale: 0.6, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 5.1);
+      tl.fromTo("#jw-x", { opacity: 0, scale: 2.2, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.8)" }, 5.32);
+      tl.fromTo("#jw-stamp", { opacity: 0, scale: 2, rotation: 8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.3, ease: "back.out(1.7)" }, 5.5);
+      tl.fromTo("#jw-member", { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 5.58);
+      tl.to(["#jw-head", "#jw-member", "#jw-form"], { opacity: 0, y: -50, duration: 0.2, ease: "power2.in" }, 6.6);
+      window.__timelines["jawapan"] = tl;
+    })();
+  </script>
+</template>

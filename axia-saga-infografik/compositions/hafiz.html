@@ -1,0 +1,91 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hf-head { position: absolute; left: 120px; top: 318px; width: 840px; }
+    #hf-card {
+      position: absolute; left: 120px; top: 372px; width: 840px; height: 214px;
+      display: flex; align-items: center; gap: 24px; padding: 0 28px;
+    }
+    #hf-ava { width: 136px; height: 136px; flex: 0 0 auto; }
+    #hf-name { font-size: 70px; font-weight: 900; line-height: 1; }
+    #hf-chips { margin-top: 18px; display: flex; gap: 10px; }
+    .ps-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+      border: 1.5px solid rgba(212, 168, 86, 0.55); background: rgba(212, 168, 86, 0.1);
+      font-size: 28px; font-weight: 800; color: #f3dca4; white-space: nowrap;
+    }
+    .ps-chip svg { width: 30px; height: 30px; stroke: #f3dca4; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    #hf-car { position: absolute; left: 120px; top: 616px; width: 840px; height: 320px; }
+    #hf-car .studio { position: absolute; inset: 0; }
+    #hf-car .studio img.cut { left: 21%; width: 58%; bottom: 10%; }
+    #hf-cname {
+      position: absolute; left: 24px; bottom: 22px; z-index: 2; display: flex; align-items: center; gap: 12px;
+      padding: 10px 22px; border-radius: 999px; background: rgba(11, 11, 13, 0.86);
+      border: 1.5px solid rgba(212, 168, 86, 0.6); font-size: 28px; font-weight: 900; letter-spacing: 0.12em; color: #fff;
+    }
+    #hf-cname i { width: 12px; height: 12px; border-radius: 50%; background: #f0cf8a; box-shadow: 0 0 12px #f0cf8a; }
+    #hf-pick {
+      position: absolute; right: 46px; top: -26px; z-index: 3; padding: 12px 24px; border-radius: 16px;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%); color: #17110a;
+      font-size: 30px; font-weight: 900; letter-spacing: 0.06em; white-space: nowrap;
+      box-shadow: 0 0 0 4px rgba(11, 11, 13, 0.9), 0 14px 40px rgba(212, 168, 86, 0.45);
+    }
+    #hf-tiles { position: absolute; left: 120px; top: 968px; width: 840px; height: 204px; display: flex; gap: 30px; }
+    .ps-tile {
+      position: relative; width: 260px; height: 204px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 0 14px;
+    }
+    .ps-tt { font-size: 30px; font-weight: 800; line-height: 1.12; }
+    .ps-ok { position: absolute; right: -12px; top: -14px; width: 50px; height: 50px; }
+    .ps-ok svg { width: 28px; height: 28px; }
+  </style>
+  <div id="root" data-composition-id="hafiz" data-width="1080" data-height="1920">
+    <div id="hf-head"><div class="kicker" id="hf-kick">Watak 02</div></div>
+    <div class="card" id="hf-card">
+      <svg id="hf-ava" viewBox="0 0 150 150">
+        <defs><linearGradient id="hf-ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dea0" /><stop offset="1" stop-color="#b8873c" /></linearGradient></defs>
+        <circle cx="75" cy="75" r="72" fill="#1d1a14" stroke="url(#hf-ag)" stroke-width="4" />
+        <path d="M28 130c6-28 25-42 47-42s41 14 47 42" fill="#2a2418" stroke="url(#hf-ag)" stroke-width="3" />
+        <circle cx="75" cy="64" r="25" fill="#f4e4c4" />
+        <path d="M49 60c0-18 12-28 26-28s26 10 26 28c-6-8-16-12-26-12s-20 4-26 12z" fill="url(#hf-ag)" />
+      </svg>
+      <div>
+        <div id="hf-name">Hafiz</div>
+        <div id="hf-chips"><div class="ps-chip" id="hf-ch0"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" /></svg>Dah kahwin</div><div class="ps-chip" id="hf-ch1"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2" /><path d="M8 18c6 0 10-1 10-5s-8-3-8-6 3-3 5-3" stroke-dasharray="2.5 2.5" /><path d="M18 2.5a2.6 2.6 0 0 1 2.6 2.6c0 2.2-2.6 4.4-2.6 4.4s-2.6-2.2-2.6-4.4A2.6 2.6 0 0 1 18 2.5z" /></svg>Kampung jauh</div></div>
+      </div>
+    </div>
+    <div id="hf-car" data-layout-allow-overlap>
+      <div class="studio"><img class="photo" src="assets/img/saga_src.png" alt="" /><div id="hf-sweep" style="position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,0.55) 50%,rgba(255,255,255,0) 60%);background-size:300% 100%;background-position:100% 0"></div></div>
+      <div id="hf-cname"><i></i>PROTON SAGA MC3</div>
+      <div id="hf-pick">PILIHAN HAFIZ</div>
+    </div>
+    <div id="hf-tiles" data-layout-allow-overlap><div class="card ps-tile" id="hf-t0"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M2.5 16.5v-3.2l3.2-1.2 3-3.6h6.8l3.4 3.6 2.6 1v3.4z" /><circle cx="7" cy="16.8" r="2" /><circle cx="17" cy="16.8" r="2" /></svg></div><div class="ps-tt">Kereta sedan</div><div class="check ps-ok"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg></div></div><div class="card ps-tile" id="hf-t1"><div class="icon-box"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2.5" /><path d="M9 8V5.2h6V8M4 13h16M11 13v2h2v-2" /></svg></div><div class="ps-tt">Boot berasingan</div><div class="check ps-ok"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg></div></div><div class="card ps-tile" id="hf-t2"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M8.5 3L5 21M15.5 3L19 21M12 4v2.5M12 10v3M12 16.5v3" /></svg></div><div class="ps-tt">Selesa jalan jauh</div><div class="check ps-ok"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg></div></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const T = {name: 0.86, chips: [1.82, 2.42], car: 3.66, carName: 4.20, tiles: [5.10, 6.20, 7.26], end: 9.17};
+      tl.fromTo("#hf-kick", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.0);
+      tl.fromTo("#hf-card", { opacity: 0, x: -90 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.04);
+      tl.fromTo("#hf-ava", { scale: 0.5 }, { scale: 1, duration: 0.42, ease: "back.out(2.2)" }, 0.12);
+      tl.fromTo("#hf-name", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, T.name - 0.08);
+      tl.fromTo("#hf-name", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false, transformOrigin: "0% 50%" }, T.name + 0.2);
+      T.chips.forEach((t, i) => tl.fromTo(`#hf-ch${i}`, { opacity: 0, scale: 0.5, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(2.2)" }, t));
+      // car card
+      tl.fromTo("#hf-car", { opacity: 0, y: 80, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, T.car);
+      tl.fromTo("#hf-car img", { x: -30, scale: 1.06 }, { x: 0, scale: 1.0, duration: 3.6, ease: "power1.out" }, T.car);
+      tl.fromTo("#hf-cname", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, T.carName);
+      tl.fromTo("#hf-sweep", { backgroundPosition: "100% 0" }, { backgroundPosition: "-50% 0", duration: 0.9, ease: "power2.inOut" }, T.carName);
+      tl.fromTo("#hf-pick", { opacity: 0, scale: 2, rotation: 10 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.3, ease: "back.out(1.7)" }, T.carName + 0.05);
+      // benefit tiles
+      T.tiles.forEach((t, i) => {
+        tl.fromTo(`#hf-t${i}`, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, t);
+        tl.fromTo(`#hf-t${i} .icon-box`, { rotation: -20, scale: 0.6 }, { rotation: 0, scale: 1, duration: 0.4, ease: "back.out(2.2)" }, t + 0.08);
+        tl.fromTo(`#hf-t${i} .ps-ok`, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, t + 0.3);
+      });
+      tl.fromTo("#hf-tiles", { scale: 1 }, { scale: 1.03, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, T.end - 0.55);
+      tl.to(["#hf-head", "#hf-card", "#hf-car", "#hf-tiles"], { opacity: 0, y: -50, duration: 0.22, ease: "power2.in" }, T.end - 0.24);
+      window.__timelines["hafiz"] = tl;
+    })();
+  </script>
+</template>

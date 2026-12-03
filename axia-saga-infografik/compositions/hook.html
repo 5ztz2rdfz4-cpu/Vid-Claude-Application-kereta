@@ -1,0 +1,229 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-stack {
+      position: absolute;
+      left: 0;
+      top: 290px;
+      width: 1080px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #hk-chip svg {
+      width: 30px;
+      height: 30px;
+    }
+    #hk-l1 {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1;
+      color: #e9e9ee;
+    }
+    #hk-eq {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 26px rgba(212, 168, 86, 0.5);
+    }
+    #hk-eq svg {
+      width: 34px;
+      height: 34px;
+    }
+    #hk-num {
+      margin-top: 6px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      line-height: 1;
+    }
+    #hk-rm {
+      font-size: 76px;
+      font-weight: 900;
+      margin-top: 22px;
+      margin-right: 10px;
+    }
+    #hk-val {
+      font-size: 172px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+    }
+    #hk-per {
+      font-size: 40px;
+      font-weight: 800;
+      margin-top: 110px;
+      margin-left: 8px;
+      color: #8f8f98;
+    }
+    #hk-under {
+      margin-top: 4px;
+      width: 560px;
+      height: 10px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, rgba(212, 168, 86, 0), #e0b766 30%, #f3dca4 50%, #e0b766 70%, rgba(212, 168, 86, 0));
+    }
+    #hk-row {
+      position: relative;
+      margin-top: 46px;
+      width: 800px;
+      height: 360px;
+    }
+    .hk-car {
+      position: absolute;
+      top: 0;
+      width: 380px;
+      height: 320px;
+    }
+    #hk-c0 {
+      left: 0;
+    }
+    #hk-c1 {
+      right: 0;
+    }
+    .hk-car .studio {
+      position: absolute;
+      inset: 0;
+    }
+    .hk-tag {
+      position: absolute;
+      left: 50%;
+      bottom: -26px;
+      transform: translateX(-50%);
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #0e0e10;
+      border: 1.5px solid rgba(212, 168, 86, 0.7);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .hk-q {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: 28px;
+      background: rgba(14, 14, 16, 0.9);
+      border: 2px solid rgba(212, 168, 86, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 150px;
+      font-weight: 900;
+    }
+    #hk-vs {
+      position: absolute;
+      left: 400px;
+      top: 160px;
+      width: 120px;
+      height: 120px;
+      margin: -60px 0 0 -60px;
+      border-radius: 50%;
+      background: #0e0e10;
+      border: 4px solid #e0b766;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      font-weight: 900;
+      font-style: italic;
+      box-shadow: 0 0 40px rgba(212, 168, 86, 0.45);
+      z-index: 3;
+    }
+    #hk-stamp {
+      position: absolute;
+      left: 50%;
+      top: 292px;
+      transform: translateX(-50%);
+      padding: 18px 36px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      color: #17110a;
+      font-size: 56px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 0 0 5px rgba(11, 11, 13, 0.92), 0 18px 50px rgba(212, 168, 86, 0.5);
+      z-index: 4;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stack">
+      <div id="hk-chip" class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" /></svg>
+        Bayangkan
+      </div>
+      <div id="hk-l1">
+        <span>Gaji</span>
+        <div id="hk-eq"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1407" stroke-width="3.2" stroke-linecap="round"><path d="M5 9h14M5 15h14" /></svg></div>
+        <span>sama</span>
+      </div>
+      <div id="hk-num">
+        <span id="hk-rm" class="g-text">RM</span><span id="hk-val" class="g-text">2,000</span>
+      </div>
+      <div id="hk-under"></div>
+
+      <div id="hk-row" data-layout-allow-overlap>
+        <div class="hk-car" id="hk-c0">
+          <div class="studio card-gold"><img class="cut" src="assets/img/axia_cut.png" alt="" /></div>
+          <div class="hk-q"><span class="g-text">?</span></div>
+          <div class="hk-tag">AXIA</div>
+        </div>
+        <div class="hk-car" id="hk-c1">
+          <div class="studio card-gold"><img class="photo" src="assets/img/saga_src.png" alt="" /></div>
+          <div class="hk-q"><span class="g-text">?</span></div>
+          <div class="hk-tag">SAGA</div>
+        </div>
+        <div id="hk-vs"><span class="g-text">VS</span></div>
+        <div id="hk-stamp">SIAPA YANG BETUL?</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: "Bayangkan" .12, "gaji" 1.00, "sama" 1.62, "RM2,000" 2.22-3.42, "tapi ambil kereta" 3.48-4.24,
+      //       "lain-lain" 4.36, "Siapa" 5.06, "betul" 5.52-5.88
+      // frame 0 already reads: chip + "Gaji = sama" + RM2,000
+      tl.fromTo("#hk-chip", { y: 10 }, { y: 0, duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-num", { scale: 1.1 }, { scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-eq", { scale: 1 }, { scale: 1.25, rotation: 180, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 1.6);
+      // "RM2,000" — gold pulse on the number
+      tl.fromTo("#hk-num", { scale: 1 }, { scale: 1.08, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 2.24);
+      tl.fromTo("#hk-under", { scaleX: 1 }, { scaleX: 1.25, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 2.26);
+      tl.fromTo("#hk-under", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 0.2);
+      // two mystery cards are already there; "tapi ambil kereta lain-lain" reveals the cars, VS slams
+      tl.fromTo("#hk-c0", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.7);
+      tl.fromTo("#hk-c1", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.82);
+      tl.fromTo(".hk-q span", { scale: 1 }, { scale: 1.15, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 1.4);
+      tl.fromTo("#hk-c0 .hk-q", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 3.5);
+      tl.fromTo("#hk-c1 .hk-q", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, 3.66);
+      tl.fromTo("#hk-c0", { rotation: 0 }, { rotation: -2, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 3.5);
+      tl.fromTo("#hk-c1", { rotation: 0 }, { rotation: 2, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 3.66);
+      tl.fromTo("#hk-c0 .cut", { x: -40 }, { x: 0, duration: 2.6, ease: "power1.out" }, 3.5);
+      tl.fromTo("#hk-c1 .photo", { scale: 1.16 }, { scale: 1.04, duration: 2.6, ease: "power1.out" }, 3.6);
+      tl.fromTo("#hk-vs", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 4.36);
+      tl.fromTo("#hk-row", { x: 0 }, { x: 7, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 4.62);
+      // "Siapa yang betul?" stamp
+      tl.fromTo("#hk-stamp", { opacity: 0, scale: 2.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.32, ease: "back.out(1.7)" }, 5.04);
+      tl.fromTo("#hk-stamp", { scale: 1 }, { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 5.6);
+      // slow push so the frame never freezes
+      tl.fromTo("#hk-stack", { scale: 1 }, { scale: 1.03, duration: 6.0, ease: "none" }, 0);
+      tl.to("#hk-stack", { y: -70, opacity: 0, duration: 0.24, ease: "power2.in" }, 6.04);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>
