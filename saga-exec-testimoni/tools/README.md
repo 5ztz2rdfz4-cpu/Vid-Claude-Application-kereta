@@ -3,6 +3,7 @@
 Source: `copy_BA39FB2B-….mov` (58.8 s, 1080×1920 HEVC) and `IMG_0938.PNG` (handover photo → `assets/img/delivery.jpg`)
 from the user's Google Drive folder. The raw MOV is not stored in git.
 
+0. `transcribe.py` – faster-whisper large-v3 word transcript (16 kHz input) → `tools/transcript.json`.
 1. `plates.py RAW.mov assets/video/footage.mp4` – CSRT-tracks the number plate (QDF ····) from 3 hand-placed key
    boxes and pixelate+blurs it on every frame (0–55.5 s). `--debug sheet.jpg` draws the tracked boxes instead.
    `footage.mp4` is ~98 MB, so it is git-ignored: run this first to re-render.
