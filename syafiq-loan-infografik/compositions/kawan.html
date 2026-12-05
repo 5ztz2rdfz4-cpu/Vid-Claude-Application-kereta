@@ -1,0 +1,239 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #kw-head {
+      position: absolute;
+      left: 0;
+      top: 318px;
+      width: 1080px;
+      text-align: center;
+    }
+    #kw-h {
+      margin-top: 12px;
+      font-size: 66px;
+      font-weight: 900;
+      line-height: 1.04;
+    }
+    #kw-board {
+      position: absolute;
+      left: 120px;
+      top: 500px;
+      width: 840px;
+      height: 700px;
+    }
+    .kw-col {
+      position: absolute;
+      top: 0;
+      width: 405px;
+      height: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 30px;
+    }
+    #kw-c0 {
+      left: 0;
+    }
+    #kw-c1 {
+      left: 435px;
+    }
+    .kw-ava {
+      width: 104px;
+      height: 104px;
+    }
+    .kw-name {
+      margin-top: 12px;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+    .kw-chart {
+      position: relative;
+      margin-top: 18px;
+      width: 200px;
+      height: 300px;
+    }
+    .kw-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px dashed rgba(255, 255, 255, 0.1);
+    }
+    .kw-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #f3dca4 0%, #e0b766 40%, #9e7434 100%);
+      box-shadow: 0 0 30px rgba(212, 168, 86, 0.35);
+      transform-origin: 50% 100%;
+    }
+    #kw-b0 {
+      height: 100%;
+    }
+    #kw-b1 {
+      height: 56%;
+      background: linear-gradient(180deg, #e6e6ea 0%, #a9a9b3 50%, #6c6c75 100%);
+      box-shadow: none;
+    }
+    .kw-amt {
+      margin-top: 18px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1;
+    }
+    .kw-amt .rm {
+      font-size: 34px;
+      font-weight: 900;
+    }
+    .kw-amt .v {
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kw-badge {
+      position: absolute;
+      left: 50%;
+      bottom: 34px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 26px;
+      border-radius: 14px;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+    .kw-badge svg {
+      width: 38px;
+      height: 38px;
+    }
+    #kw-x {
+      border: 4px solid #ff6b7c;
+      background: rgba(28, 8, 12, 0.95);
+      color: #ff8d9a;
+    }
+    #kw-q {
+      border: 3px dashed rgba(255, 255, 255, 0.3);
+      color: #8f8f98;
+    }
+    #kw-ok {
+      border: 4px solid #3ecf8e;
+      background: rgba(6, 26, 18, 0.95);
+      color: #6fe3ad;
+      box-shadow: 0 0 40px rgba(62, 207, 142, 0.35);
+    }
+    #kw-vs {
+      position: absolute;
+      left: 420px;
+      top: 300px;
+      width: 96px;
+      height: 96px;
+      margin-left: -48px;
+      z-index: 3;
+      border-radius: 50%;
+      background: #0e0e10;
+      border: 4px solid #e0b766;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 900;
+      font-style: italic;
+      box-shadow: 0 0 30px rgba(212, 168, 86, 0.4);
+    }
+    #kw-diff {
+      position: absolute;
+      left: 610px;
+      top: 222px;
+      width: 230px;
+      text-align: left;
+      z-index: 2;
+    }
+  </style>
+  <div id="root" data-composition-id="kawan" data-width="1080" data-height="1920">
+    <div id="kw-head">
+      <div class="kicker" id="kw-kick">Yang pelik&hellip;</div>
+      <div id="kw-h">Gaji <span class="g-text">kecil,</span> tapi lulus?</div>
+    </div>
+
+    <div id="kw-board" data-layout-allow-overlap>
+      <div class="card kw-col" id="kw-c0">
+        <svg class="kw-ava" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="72" fill="#1d1a14" stroke="#d4a856" stroke-width="4" />
+          <path d="M28 130c6-28 25-42 47-42s41 14 47 42" fill="#2a2418" stroke="#d4a856" stroke-width="3" />
+          <circle cx="75" cy="64" r="25" fill="#f4e4c4" />
+          <path d="M49 60c0-18 12-28 26-28s26 10 26 28c-6-8-16-12-26-12s-20 4-26 12z" fill="#d4a856" />
+        </svg>
+        <div class="kw-name">SYAFIQ</div>
+        <div class="kw-chart"><div class="kw-track"></div><div class="kw-bar" id="kw-b0"></div></div>
+        <div class="kw-amt"><span class="rm g-text">RM</span><span class="v g-text">5,000</span></div>
+        <div class="kw-badge" id="kw-x">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff6b7c" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>
+          DITOLAK
+        </div>
+      </div>
+      <div class="card kw-col" id="kw-c1">
+        <svg class="kw-ava" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="72" fill="#18181c" stroke="#9a9aa4" stroke-width="4" />
+          <path d="M28 130c6-28 25-42 47-42s41 14 47 42" fill="#24242a" stroke="#9a9aa4" stroke-width="3" />
+          <circle cx="75" cy="64" r="25" fill="#e9d6b4" />
+          <path d="M50 58c2-16 13-25 25-25 13 0 23 9 25 25-8-5-15-7-25-7s-17 2-25 7z" fill="#3a3a42" />
+        </svg>
+        <div class="kw-name">KAWAN</div>
+        <div class="kw-chart"><div class="kw-track"></div><div class="kw-bar" id="kw-b1"></div></div>
+        <div class="kw-amt"><span class="rm">RM</span><span class="v" id="kw-v1">2,800</span></div>
+        <div class="kw-badge" id="kw-q">? ? ?</div>
+        <div class="kw-badge" id="kw-ok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#6fe3ad" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg>
+          LULUS
+        </div>
+      </div>
+      <div id="kw-vs"><span class="g-text">VS</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="kawan"]');
+      const v1 = root.querySelector("#kw-v1");
+      const c = { v: 0 };
+      const show = () => (v1.textContent = Math.round(c.v).toLocaleString("en-US"));
+      const tl = gsap.timeline({ paused: true });
+      // cues: Kawan .12, seorang .88, gaji 1.38, kecil 1.72, daripada 2.14, RM2,800 2.78-3.94,
+      //       Tapi 4.20, lepas 4.52-5.08, loan 5.32, kereta 5.60-5.96
+      tl.fromTo("#kw-kick", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.0);
+      tl.fromTo("#kw-h", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.08);
+      // Syafiq column carries over from the hook (already rejected)
+      tl.fromTo("#kw-c0", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.fromTo("#kw-b0", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power3.out" }, 0.2);
+      // "Kawan dia lagi seorang ni"
+      tl.fromTo("#kw-c1", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+      tl.fromTo("#kw-vs", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 0.75);
+      tl.fromTo("#kw-q", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8);
+      // "gaji kecil" — the bar grows only to 56 %
+      tl.fromTo("#kw-b1", { scaleY: 0 }, { scaleY: 1, duration: 1.2, ease: "power2.out" }, 1.7);
+      tl.fromTo("#kw-c1 .kw-amt", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.7);
+      tl.fromTo(c, { v: 0 }, { v: 2800, duration: 1.1, ease: "power2.out", onUpdate: show }, 2.75);
+      tl.fromTo("#kw-c1 .kw-amt", { scale: 1 }, { scale: 1.1, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.85);
+      // "Tapi lepas loan kereta" — LULUS
+      tl.to("#kw-q", { opacity: 0, duration: 0.12 }, 4.5);
+      tl.fromTo("#kw-ok", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.7)" }, 4.52);
+      tl.fromTo("#kw-c1", { borderColor: "rgba(255,255,255,0.09)" }, { borderColor: "rgba(62,207,142,0.7)", duration: 0.3 }, 4.55);
+      tl.fromTo("#kw-c0", { opacity: 1 }, { opacity: 0.55, duration: 0.4, immediateRender: false }, 4.8);
+      tl.fromTo("#kw-c1", { scale: 1 }, { scale: 1.04, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 5.3);
+      // slow drift
+      tl.fromTo("#kw-board", { y: 0 }, { y: -10, duration: 6.0, ease: "sine.inOut" }, 0);
+      tl.to(["#kw-head", "#kw-board"], { y: -60, opacity: 0, duration: 0.22, ease: "power2.in" }, 5.95);
+      window.__timelines["kawan"] = tl;
+    })();
+  </script>
+</template>

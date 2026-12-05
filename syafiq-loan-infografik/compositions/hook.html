@@ -1,0 +1,312 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(900px 900px at 50% 55%, rgba(255, 70, 90, 0.35), rgba(255, 70, 90, 0) 70%);
+      opacity: 0;
+    }
+    #hk-stack {
+      position: absolute;
+      left: 0;
+      top: 250px;
+      width: 1080px;
+      height: 980px;
+    }
+    #hk-chip {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    #hk-chip svg {
+      width: 30px;
+      height: 30px;
+    }
+    #hk-h {
+      position: absolute;
+      left: 0;
+      top: 84px;
+      width: 1080px;
+      text-align: center;
+      font-size: 88px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    #hk-h .l2 {
+      display: block;
+    }
+    #hk-q {
+      display: inline-block;
+      color: #ff6b7c;
+    }
+    /* persona + salary card */
+    #hk-card {
+      position: absolute;
+      left: 120px;
+      top: 316px;
+      width: 840px;
+      height: 300px;
+      padding: 0 34px;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+    #hk-ava {
+      width: 170px;
+      height: 170px;
+      flex: 0 0 auto;
+    }
+    #hk-info {
+      flex: 1;
+    }
+    #hk-name {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    #hk-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(212, 168, 86, 0.55);
+      background: rgba(212, 168, 86, 0.1);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #f3dca4;
+    }
+    #hk-ok svg {
+      width: 24px;
+      height: 24px;
+      stroke: #f3dca4;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #hk-sal-lab {
+      margin-top: 22px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #8f8f98;
+    }
+    #hk-sal {
+      margin-top: 4px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      line-height: 1;
+    }
+    #hk-rm {
+      font-size: 52px;
+      font-weight: 900;
+    }
+    #hk-val {
+      font-size: 96px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    #hk-per {
+      font-size: 30px;
+      font-weight: 800;
+      color: #8f8f98;
+    }
+    #hk-bar {
+      margin-top: 14px;
+      width: 100%;
+      height: 14px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    #hk-bar i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #9e7434, #e0b766 60%, #f3dca4);
+      transform-origin: 0 50%;
+    }
+    /* loan application */
+    #hk-loan {
+      position: absolute;
+      left: 120px;
+      top: 652px;
+      width: 840px;
+      height: 250px;
+      padding: 30px 34px;
+    }
+    #hk-lrow {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    #hk-ltit {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #8f8f98;
+    }
+    #hk-lname {
+      margin-top: 6px;
+      font-size: 44px;
+      font-weight: 900;
+    }
+    #hk-prog {
+      margin-top: 28px;
+      width: 100%;
+      height: 18px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    #hk-prog i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #9e7434, #e0b766);
+      transform-origin: 0 50%;
+    }
+    #hk-pstat {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 700;
+      color: #8f8f98;
+      letter-spacing: 0.06em;
+    }
+    #hk-stamp {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 40px;
+      border-radius: 18px;
+      border: 6px solid #ff6b7c;
+      background: rgba(28, 8, 12, 0.96);
+      color: #ff8d9a;
+      font-size: 70px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      box-shadow: 0 0 60px rgba(255, 70, 90, 0.45);
+      transform: translate(-50%, -50%) rotate(-6deg);
+    }
+    #hk-stamp svg {
+      width: 64px;
+      height: 64px;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-flash"></div>
+    <div id="hk-stack" data-layout-allow-overlap>
+      <div id="hk-chip" class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" /></svg>
+        Bayangkan
+      </div>
+      <div id="hk-h">
+        <span class="l1">Gaji <span class="g-text">besar,</span></span>
+        <span class="l2">loan kena <span id="hk-q">reject?</span></span>
+      </div>
+
+      <div class="card" id="hk-card">
+        <svg id="hk-ava" viewBox="0 0 150 150">
+          <defs><linearGradient id="hk-ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dea0" /><stop offset="1" stop-color="#b8873c" /></linearGradient></defs>
+          <circle cx="75" cy="75" r="72" fill="#1d1a14" stroke="url(#hk-ag)" stroke-width="4" />
+          <path d="M28 130c6-28 25-42 47-42s41 14 47 42" fill="#2a2418" stroke="url(#hk-ag)" stroke-width="3" />
+          <path d="M62 90l13 16 13-16" fill="none" stroke="#f3dca4" stroke-width="3" stroke-linejoin="round" />
+          <path d="M75 106v22" stroke="#d4a856" stroke-width="5" stroke-linecap="round" />
+          <circle cx="75" cy="64" r="25" fill="#f4e4c4" />
+          <path d="M49 60c0-18 12-28 26-28s26 10 26 28c-6-8-16-12-26-12s-20 4-26 12z" fill="url(#hk-ag)" />
+        </svg>
+        <div id="hk-info">
+          <div id="hk-name">SYAFIQ <span id="hk-ok"><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5" /><path d="M9 7.5V5h6v2.5M3.5 12.5h17" /></svg>KERJA BAGUS</span></div>
+          <div id="hk-sal-lab">GAJI SEBULAN</div>
+          <div id="hk-sal"><span id="hk-rm" class="g-text">RM</span><span id="hk-val" class="g-text">5,000</span><span id="hk-per">/bulan</span></div>
+          <div id="hk-bar"><i></i></div>
+        </div>
+      </div>
+
+      <div class="card" id="hk-loan" data-layout-allow-overlap>
+        <div id="hk-lrow">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M2.5 16.5v-3.2l3.2-1.2 3-3.6h6.8l3.4 3.6 2.6 1v3.4z" /><circle cx="7" cy="16.8" r="2" /><circle cx="17" cy="16.8" r="2" /></svg></div>
+          <div>
+            <div id="hk-ltit">PERMOHONAN</div>
+            <div id="hk-lname">Loan Kereta</div>
+          </div>
+        </div>
+        <div id="hk-prog"><i></i></div>
+        <div id="hk-pstat"><span id="hk-ps">Sedang diproses&hellip;</span><span id="hk-pct">0%</span></div>
+        <div id="hk-stamp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ff6b7c" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9.5" /><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" /></svg>
+          DITOLAK
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="hook"]');
+      const val = root.querySelector("#hk-val");
+      const pct = root.querySelector("#hk-pct");
+      const c = { v: 0 };
+      const p = { v: 0 };
+      const showV = () => (val.textContent = Math.round(c.v).toLocaleString("en-US"));
+      const showP = () => (pct.textContent = Math.round(p.v) + "%");
+      const tl = gsap.timeline({ paused: true });
+      // cues: Bayangkan .24, ini 1.16, Syafiq 1.44, Gaji 2.22, besar 2.92, RM5,000 3.30-4.24, sebulan 4.62,
+      //       Tapi 5.32, kenapa 6.20, apply 7.00, kereta 7.36, loan 8.60, kena 9.00, reject 9.24-9.64
+      // frame 0 already reads: chip + headline
+      tl.fromTo("#hk-chip", { y: 10 }, { y: 0, duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-h", { scale: 1.08 }, { scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-q", { scale: 1 }, { scale: 1.12, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, 0.5);
+      // "ini Syafiq" — card in
+      tl.fromTo("#hk-card", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.45);
+      tl.fromTo("#hk-ava", { scale: 0.6, rotation: -10 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.8)" }, 1.1);
+      tl.fromTo("#hk-ok", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.7);
+      // "Gaji dia pun besar. RM5,000 sebulan" — counter + bar
+      tl.fromTo("#hk-sal-lab", { opacity: 0.35 }, { opacity: 1, duration: 0.3 }, 2.2);
+      tl.fromTo("#hk-sal", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.2);
+      tl.fromTo(c, { v: 0 }, { v: 5000, duration: 1.0, ease: "power2.out", onUpdate: showV }, 3.25);
+      tl.fromTo("#hk-bar i", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.out" }, 3.25);
+      tl.fromTo("#hk-sal", { scale: 1 }, { scale: 1.07, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false, transformOrigin: "0% 60%" }, 4.25);
+      tl.fromTo("#hk-per", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.6);
+      // "Tapi kenapa bila dia apply kereta" — application card + processing
+      tl.fromTo("#hk-loan", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.3);
+      tl.fromTo("#hk-loan .icon-box", { scale: 0.5 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 5.45);
+      tl.fromTo("#hk-prog i", { scaleX: 0 }, { scaleX: 0.92, duration: 3.3, ease: "power1.inOut" }, 5.8);
+      tl.fromTo(p, { v: 0 }, { v: 92, duration: 3.3, ease: "power1.inOut", onUpdate: showP }, 5.8);
+      // "reject?" — stamp slam, red flash, shake
+      const ps = root.querySelector("#hk-ps");
+      const st = { v: 0 };
+      tl.fromTo(st, { v: 0 }, { v: 1, duration: 0.02, ease: "none", onUpdate: () => (ps.textContent = st.v > 0.5 ? "Keputusan:" : "Sedang diproses\u2026") }, 9.2);
+      tl.to("#hk-prog i", { background: "linear-gradient(90deg, #b8323f, #ff6b7c)", scaleX: 1, duration: 0.15 }, 9.2);
+      tl.to(p, { v: 100, duration: 0.15, ease: "none", onUpdate: showP }, 9.2);
+      tl.fromTo("#hk-stamp", { opacity: 0, scale: 2.6 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.6)" }, 9.22);
+      tl.fromTo("#hk-flash", { opacity: 0 }, { opacity: 1, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, 9.3);
+      tl.fromTo("#hk-stack", { x: 0 }, { x: 9, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 9.46);
+      // slow push so the frame never freezes
+      tl.fromTo("#hk-stack", { scale: 1 }, { scale: 1.025, duration: 9.5, ease: "none" }, 0);
+      tl.to("#hk-stack", { y: -70, opacity: 0, duration: 0.22, ease: "power2.in" }, 9.58);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

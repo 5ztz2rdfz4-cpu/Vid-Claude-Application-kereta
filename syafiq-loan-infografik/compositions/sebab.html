@@ -1,0 +1,259 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #sb-head {
+      position: absolute;
+      left: 120px;
+      top: 318px;
+      width: 840px;
+    }
+    #sb-h {
+      margin-top: 10px;
+      font-size: 66px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .sb-card {
+      position: absolute;
+      left: 120px;
+      width: 840px;
+      height: 228px;
+      padding: 0 30px 0 26px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    #sb-k0 {
+      top: 476px;
+    }
+    #sb-k1 {
+      top: 726px;
+    }
+    #sb-k2 {
+      top: 976px;
+    }
+    .sb-num {
+      width: 74px;
+      flex: 0 0 auto;
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .sb-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .sb-t {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    .sb-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sb-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 107, 124, 0.55);
+      background: rgba(255, 107, 124, 0.1);
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffb3bc;
+      white-space: nowrap;
+    }
+    .sb-chip svg {
+      width: 26px;
+      height: 26px;
+      stroke: #ff8d9a;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    /* gauge on card 1 */
+    #sb-gauge {
+      position: absolute;
+      right: 26px;
+      top: 24px;
+      width: 126px;
+      height: 84px;
+    }
+    /* payment record on card 2 */
+    .sb-m {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 168, 86, 0.12);
+      border: 1.5px solid rgba(212, 168, 86, 0.4);
+    }
+    .sb-m svg {
+      width: 30px;
+      height: 30px;
+      fill: none;
+      stroke-width: 3.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .sb-m.ok svg {
+      stroke: #f0cf8a;
+    }
+    .sb-m.bad {
+      background: rgba(255, 107, 124, 0.14);
+      border-color: #ff6b7c;
+    }
+    .sb-m.bad svg {
+      stroke: #ff6b7c;
+    }
+    .sb-lab {
+      margin-left: 8px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #8f8f98;
+      letter-spacing: 0.04em;
+    }
+    /* status on card 3 */
+    #sb-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 20px;
+      border-radius: 12px;
+      border: 2px solid #f2a33a;
+      background: rgba(242, 163, 58, 0.12);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #ffc46b;
+      white-space: nowrap;
+    }
+    #sb-status i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f2a33a;
+      box-shadow: 0 0 12px #f2a33a;
+    }
+    .sb-new {
+      display: inline-flex;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(212, 168, 86, 0.55);
+      background: rgba(212, 168, 86, 0.1);
+      font-size: 28px;
+      font-weight: 800;
+      color: #f3dca4;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="sebab" data-width="1080" data-height="1920">
+    <div id="sb-head">
+      <div class="kicker" id="sb-kick">Kenapa ditolak?</div>
+      <div id="sb-h">3 sebab <span class="g-text">utama</span></div>
+    </div>
+
+    <!-- 01 komitmen -->
+    <div class="card sb-card" id="sb-k0" data-layout-allow-overlap>
+      <div class="sb-num g-text">01</div>
+      <div class="icon-box"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.6" /><path d="M5 6v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6M5 10v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4M5 14v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-4" /></svg></div>
+      <div class="sb-body">
+        <div class="sb-t">Komitmen tinggi</div>
+        <div class="sb-row">
+          <div class="sb-chip" id="sb-c0"><svg viewBox="0 0 24 24"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.4 4.5 3.3-2 3.2-4.5 3.2-4.5-1.4-4.5-3.2" /></svg>Personal loan</div>
+          <div class="sb-chip" id="sb-c1"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" /><path d="M3 10h18M6.5 15h4" /></svg>Credit card</div>
+        </div>
+      </div>
+      <svg id="sb-gauge" viewBox="0 0 150 100">
+        <path d="M15 82 A60 60 0 0 1 55 25" fill="none" stroke="#e0b766" stroke-width="12" stroke-linecap="round" />
+        <path d="M60 23 A60 60 0 0 1 100 26" fill="none" stroke="#f2a33a" stroke-width="12" />
+        <path d="M105 28 A60 60 0 0 1 135 82" fill="none" stroke="#ff6b7c" stroke-width="12" stroke-linecap="round" />
+        <g id="sb-needle"><path d="M75 82 L75 34" stroke="#ffffff" stroke-width="5" stroke-linecap="round" /></g>
+        <circle cx="75" cy="82" r="9" fill="#ffffff" />
+      </svg>
+    </div>
+
+    <!-- 02 late payment -->
+    <div class="card sb-card" id="sb-k1">
+      <div class="sb-num g-text">02</div>
+      <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4" /></svg></div>
+      <div class="sb-body">
+        <div class="sb-t">Rekod <span style="color: #ff8d9a">late payment</span></div>
+        <div class="sb-row" id="sb-months">
+          <div class="sb-m ok" id="sb-m0"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg></div>
+          <div class="sb-m ok" id="sb-m1"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg></div>
+          <div class="sb-m bad" id="sb-m2"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg></div>
+          <div class="sb-m ok" id="sb-m3"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.2" /></svg></div>
+          <div class="sb-m bad" id="sb-m4"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg></div>
+          <div class="sb-lab" id="sb-mlab">dengan bank</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 baru tukar kerja -->
+    <div class="card sb-card" id="sb-k2">
+      <div class="sb-num g-text">03</div>
+      <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5" /><path d="M9 7.5V5h6v2.5M3 13h18M11 13v2h2v-2" /></svg></div>
+      <div class="sb-body">
+        <div class="sb-t">Baru tukar kerja</div>
+        <div class="sb-row">
+          <div class="sb-new" id="sb-new">Kerja baru</div>
+          <div id="sb-status"><i></i>BELUM CONFIRM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Syafiq .15, komitmen 1.33, tinggi 1.98-2.28, personal 3.17, loan 3.66, credit 4.60, card 5.12,
+      //       dia pernah 5.82, record 6.54, late 6.90, payment 7.10-7.44, bank 8.02,
+      //       Dia baru 8.54, tukar 9.10, kerja 9.42, belum 10.06, dapat 10.44, confirmation 10.74-11.28
+      tl.fromTo("#sb-kick", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.0);
+      tl.fromTo("#sb-h", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.08);
+      // 01
+      tl.fromTo("#sb-k0", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.25);
+      tl.fromTo("#sb-k0 .sb-num", { scale: 0.4 }, { scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 0.4);
+      tl.fromTo("#sb-k0", { borderColor: "rgba(255,255,255,0.09)" }, { borderColor: "rgba(212,168,86,0.6)", duration: 0.3 }, 0.5);
+      tl.fromTo("#sb-needle", { rotation: -70, svgOrigin: "75 82" }, { rotation: -20, svgOrigin: "75 82", duration: 0.6, ease: "power2.out" }, 0.6);
+      tl.to("#sb-needle", { rotation: 58, svgOrigin: "75 82", duration: 0.5, ease: "back.out(2.4)" }, 1.95);
+      tl.fromTo("#sb-gauge", { scale: 1 }, { scale: 1.1, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 2.2);
+      tl.fromTo("#sb-c0", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(2)" }, 3.15);
+      tl.fromTo("#sb-c1", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(2)" }, 4.58);
+      // 02
+      tl.to("#sb-k0", { opacity: 0.5, borderColor: "rgba(255,255,255,0.09)", duration: 0.3 }, 5.75);
+      tl.fromTo("#sb-k1", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 5.7);
+      tl.fromTo("#sb-k1 .sb-num", { scale: 0.4 }, { scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 5.85);
+      tl.fromTo("#sb-k1", { borderColor: "rgba(255,255,255,0.09)" }, { borderColor: "rgba(212,168,86,0.6)", duration: 0.3, immediateRender: false }, 5.95);
+      ["#sb-m0", "#sb-m1", "#sb-m2", "#sb-m3", "#sb-m4"].forEach((m, i) => {
+        tl.fromTo(m, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, 6.45 + i * 0.16);
+      });
+      tl.fromTo(["#sb-m2", "#sb-m4"], { rotation: 0 }, { rotation: 10, duration: 0.07, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 7.25);
+      tl.fromTo("#sb-mlab", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 7.5);
+      // 03
+      tl.to("#sb-k1", { opacity: 0.5, borderColor: "rgba(255,255,255,0.09)", duration: 0.3 }, 8.5);
+      tl.fromTo("#sb-k2", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 8.45);
+      tl.fromTo("#sb-k2 .sb-num", { scale: 0.4 }, { scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 8.6);
+      tl.fromTo("#sb-k2", { borderColor: "rgba(255,255,255,0.09)" }, { borderColor: "rgba(212,168,86,0.6)", duration: 0.3, immediateRender: false }, 8.7);
+      tl.fromTo("#sb-new", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 9.1);
+      tl.fromTo("#sb-status", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 10.04);
+      tl.fromTo("#sb-status i", { opacity: 1 }, { opacity: 0.2, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 10.4);
+      tl.fromTo("#sb-status", { scale: 1 }, { scale: 1.08, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 10.74);
+      // all three back to full for the summary beat
+      tl.to(["#sb-k0", "#sb-k1"], { opacity: 1, duration: 0.3 }, 11.2);
+      tl.to(["#sb-head", "#sb-k0", "#sb-k1", "#sb-k2"], { y: -60, opacity: 0, duration: 0.22, ease: "power2.in", stagger: 0.03 }, 11.62);
+      window.__timelines["sebab"] = tl;
+    })();
+  </script>
+</template>
