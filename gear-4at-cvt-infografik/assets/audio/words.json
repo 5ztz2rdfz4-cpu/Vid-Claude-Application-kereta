@@ -1,0 +1,566 @@
+[
+{
+"text": "Gear",
+"start": 0.2,
+"end": 0.42,
+"line": 0
+},
+{
+"text": "4AT.",
+"start": 0.5,
+"end": 0.98,
+"line": 0
+},
+{
+"text": "Gear",
+"start": 1.74,
+"end": 1.981,
+"line": 0
+},
+{
+"text": "CVT.",
+"start": 2.101,
+"end": 2.521,
+"line": 0
+},
+{
+"text": "Apa",
+"start": 3.081,
+"end": 3.301,
+"line": 0
+},
+{
+"text": "beza",
+"start": 3.401,
+"end": 3.661,
+"line": 0
+},
+{
+"text": "kedua",
+"start": 3.741,
+"end": 4.021,
+"line": 0
+},
+{
+"text": "gear",
+"start": 4.081,
+"end": 4.241,
+"line": 0
+},
+{
+"text": "ni?",
+"start": 4.281,
+"end": 4.381,
+"line": 0
+},
+{
+"text": "Kalau",
+"start": 4.781,
+"end": 5.021,
+"line": 1
+},
+{
+"text": "4AT,",
+"start": 5.081,
+"end": 5.521,
+"line": 1
+},
+{
+"text": "dia",
+"start": 5.922,
+"end": 6.062,
+"line": 1
+},
+{
+"text": "ada",
+"start": 6.182,
+"end": 6.362,
+"line": 1
+},
+{
+"text": "gear",
+"start": 6.462,
+"end": 6.622,
+"line": 1
+},
+{
+"text": "tetap.",
+"start": 6.662,
+"end": 7.022,
+"line": 1
+},
+{
+"text": "Tapi",
+"start": 7.222,
+"end": 7.462,
+"line": 2
+},
+{
+"text": "kalau",
+"start": 7.562,
+"end": 7.782,
+"line": 2
+},
+{
+"text": "CVT",
+"start": 7.822,
+"end": 8.222,
+"line": 2
+},
+{
+"text": "ni",
+"start": 8.262,
+"end": 8.342,
+"line": 2
+},
+{
+"text": "pula,",
+"start": 8.402,
+"end": 8.602,
+"line": 2
+},
+{
+"text": "dia",
+"start": 8.762,
+"end": 8.882,
+"line": 2
+},
+{
+"text": "guna",
+"start": 8.962,
+"end": 9.142,
+"line": 2
+},
+{
+"text": "tali",
+"start": 9.263,
+"end": 9.543,
+"line": 2
+},
+{
+"text": "dan",
+"start": 9.663,
+"end": 9.783,
+"line": 2
+},
+{
+"text": "puli.",
+"start": 9.843,
+"end": 10.143,
+"line": 2
+},
+{
+"text": "Tak",
+"start": 10.503,
+"end": 10.623,
+"line": 2
+},
+{
+"text": "ada",
+"start": 10.643,
+"end": 10.803,
+"line": 2
+},
+{
+"text": "gear",
+"start": 10.923,
+"end": 11.063,
+"line": 2
+},
+{
+"text": "tetap.",
+"start": 11.103,
+"end": 11.483,
+"line": 2
+},
+{
+"text": "Nak",
+"start": 12.043,
+"end": 12.163,
+"line": 3
+},
+{
+"text": "pecut",
+"start": 12.243,
+"end": 12.543,
+"line": 3
+},
+{
+"text": "rasa",
+"start": 12.583,
+"end": 12.783,
+"line": 3
+},
+{
+"text": "lebih",
+"start": 12.863,
+"end": 13.064,
+"line": 3
+},
+{
+"text": "licin",
+"start": 13.104,
+"end": 13.444,
+"line": 3
+},
+{
+"text": "dan",
+"start": 13.724,
+"end": 13.864,
+"line": 3
+},
+{
+"text": "biasanya",
+"start": 13.944,
+"end": 14.544,
+"line": 3
+},
+{
+"text": "lebih",
+"start": 14.984,
+"end": 15.304,
+"line": 3
+},
+{
+"text": "jimat",
+"start": 15.344,
+"end": 15.604,
+"line": 3
+},
+{
+"text": "minyak.",
+"start": 15.624,
+"end": 15.924,
+"line": 3
+},
+{
+"text": "Axia",
+"start": 16.044,
+"end": 16.324,
+"line": 4
+},
+{
+"text": "dengan",
+"start": 16.444,
+"end": 16.685,
+"line": 4
+},
+{
+"text": "Myvi,",
+"start": 16.725,
+"end": 17.025,
+"line": 4
+},
+{
+"text": "dia",
+"start": 17.345,
+"end": 17.465,
+"line": 4
+},
+{
+"text": "guna",
+"start": 17.565,
+"end": 17.785,
+"line": 4
+},
+{
+"text": "D-CVT.",
+"start": 18.225,
+"end": 19.065,
+"line": 4
+},
+{
+"text": "Bezza",
+"start": 19.485,
+"end": 19.785,
+"line": 5
+},
+{
+"text": "pula,",
+"start": 19.885,
+"end": 20.125,
+"line": 5
+},
+{
+"text": "pakai",
+"start": 20.366,
+"end": 20.666,
+"line": 5
+},
+{
+"text": "4AT.",
+"start": 20.706,
+"end": 21.086,
+"line": 5
+},
+{
+"text": "Kalau",
+"start": 21.466,
+"end": 21.686,
+"line": 6
+},
+{
+"text": "Saga",
+"start": 21.726,
+"end": 21.926,
+"line": 6
+},
+{
+"text": "MC3,",
+"start": 21.986,
+"end": 22.446,
+"line": 6
+},
+{
+"text": "kalau",
+"start": 22.826,
+"end": 23.026,
+"line": 6
+},
+{
+"text": "korang",
+"start": 23.046,
+"end": 23.286,
+"line": 6
+},
+{
+"text": "ambil",
+"start": 23.306,
+"end": 23.546,
+"line": 6
+},
+{
+"text": "spek",
+"start": 24.027,
+"end": 24.267,
+"line": 6
+},
+{
+"text": "standard",
+"start": 24.307,
+"end": 24.707,
+"line": 6
+},
+{
+"text": "dan",
+"start": 24.747,
+"end": 24.867,
+"line": 6
+},
+{
+"text": "eksekutif,",
+"start": 24.927,
+"end": 25.467,
+"line": 6
+},
+{
+"text": "dia",
+"start": 25.747,
+"end": 25.887,
+"line": 6
+},
+{
+"text": "pakai",
+"start": 25.967,
+"end": 26.287,
+"line": 6
+},
+{
+"text": "4AT.",
+"start": 26.327,
+"end": 26.727,
+"line": 6
+},
+{
+"text": "Tapi",
+"start": 27.067,
+"end": 27.307,
+"line": 7
+},
+{
+"text": "kalau",
+"start": 27.387,
+"end": 27.567,
+"line": 7
+},
+{
+"text": "korang",
+"start": 27.607,
+"end": 27.808,
+"line": 7
+},
+{
+"text": "ambil",
+"start": 27.828,
+"end": 28.048,
+"line": 7
+},
+{
+"text": "spek",
+"start": 28.068,
+"end": 28.268,
+"line": 7
+},
+{
+"text": "premium,",
+"start": 28.308,
+"end": 28.648,
+"line": 7
+},
+{
+"text": "dia",
+"start": 29.088,
+"end": 29.208,
+"line": 7
+},
+{
+"text": "pakai",
+"start": 29.288,
+"end": 29.608,
+"line": 7
+},
+{
+"text": "gear",
+"start": 29.708,
+"end": 29.848,
+"line": 7
+},
+{
+"text": "CVT.",
+"start": 29.908,
+"end": 30.308,
+"line": 7
+},
+{
+"text": "Nak",
+"start": 30.588,
+"end": 30.728,
+"line": 8
+},
+{
+"text": "semak",
+"start": 30.788,
+"end": 31.048,
+"line": 8
+},
+{
+"text": "varian",
+"start": 31.108,
+"end": 31.389,
+"line": 8
+},
+{
+"text": "mana",
+"start": 31.409,
+"end": 31.609,
+"line": 8
+},
+{
+"text": "yang",
+"start": 31.669,
+"end": 31.829,
+"line": 8
+},
+{
+"text": "ngam",
+"start": 31.829,
+"end": 32.009,
+"line": 8
+},
+{
+"text": "dengan",
+"start": 32.029,
+"end": 32.229,
+"line": 8
+},
+{
+"text": "bajet",
+"start": 32.249,
+"end": 32.469,
+"line": 8
+},
+{
+"text": "korang?",
+"start": 32.509,
+"end": 32.809,
+"line": 8
+},
+{
+"text": "Komen",
+"start": 33.069,
+"end": 33.349,
+"line": 9
+},
+{
+"text": "semak",
+"start": 33.369,
+"end": 33.629,
+"line": 9
+},
+{
+"text": "kat",
+"start": 33.669,
+"end": 33.769,
+"line": 9
+},
+{
+"text": "bawah",
+"start": 33.809,
+"end": 34.029,
+"line": 9
+},
+{
+"text": "sekarang.",
+"start": 34.029,
+"end": 34.389,
+"line": 9
+},
+{
+"text": "Kita",
+"start": 34.489,
+"end": 34.689,
+"line": 9
+},
+{
+"text": "akan",
+"start": 34.729,
+"end": 34.909,
+"line": 9
+},
+{
+"text": "guide",
+"start": 34.949,
+"end": 35.07,
+"line": 9
+},
+{
+"text": "korang",
+"start": 35.11,
+"end": 35.33,
+"line": 9
+},
+{
+"text": "daripada",
+"start": 35.35,
+"end": 35.71,
+"line": 9
+},
+{
+"text": "A",
+"start": 35.85,
+"end": 36.17,
+"line": 9
+},
+{
+"text": "sampai",
+"start": 36.17,
+"end": 36.45,
+"line": 9
+},
+{
+"text": "Z.",
+"start": 36.49,
+"end": 36.67,
+"line": 9
+}
+]

@@ -1,0 +1,110 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0b0b0d;
+    }
+    #bg-glow {
+      position: absolute;
+      inset: -200px;
+      background:
+        radial-gradient(900px 700px at 22% 14%, rgba(150, 108, 45, 0.30), rgba(0, 0, 0, 0) 70%),
+        radial-gradient(800px 900px at 90% 88%, rgba(120, 28, 40, 0.20), rgba(0, 0, 0, 0) 70%),
+        linear-gradient(180deg, #121214 0%, #0b0b0d 55%, #08080a 100%);
+    }
+    #bg-pattern {
+      position: absolute;
+      left: -120px;
+      top: -120px;
+      width: 1320px;
+      height: 2160px;
+      opacity: 0.07;
+    }
+    #bg-arcs {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 560px;
+    }
+    .bg-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 222, 160, 0.95) 0%, rgba(212, 168, 86, 0) 70%);
+    }
+    #bg-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(1200px 1700px at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="bg" data-width="1080" data-height="1920">
+    <div id="bg-glow"></div>
+
+    <!-- faint songket diamond lattice -->
+    <svg id="bg-pattern" viewBox="0 0 1320 2160" data-layout-ignore>
+      <defs>
+        <pattern id="bg-songket" width="120" height="120" patternUnits="userSpaceOnUse">
+          <path d="M60 4 L116 60 L60 116 L4 60 Z" fill="none" stroke="#e3bd70" stroke-width="2" />
+          <path d="M60 30 L90 60 L60 90 L30 60 Z" fill="none" stroke="#e3bd70" stroke-width="1.5" />
+          <circle cx="60" cy="60" r="5" fill="#e3bd70" />
+          <circle cx="0" cy="0" r="3" fill="#e3bd70" />
+          <circle cx="120" cy="0" r="3" fill="#e3bd70" />
+          <circle cx="0" cy="120" r="3" fill="#e3bd70" />
+          <circle cx="120" cy="120" r="3" fill="#e3bd70" />
+        </pattern>
+        <linearGradient id="bg-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0.9" />
+          <stop offset="0.45" stop-color="#fff" stop-opacity="0.15" />
+          <stop offset="0.8" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <mask id="bg-mask"><rect width="1320" height="2160" fill="url(#bg-fade)" /></mask>
+      </defs>
+      <rect width="1320" height="2160" fill="url(#bg-songket)" mask="url(#bg-mask)" />
+    </svg>
+
+    <!-- elegant bottom arcs like the brand reference -->
+    <svg id="bg-arcs" viewBox="0 0 1080 560" data-layout-ignore>
+      <path id="bg-arc1" d="M-40 470 C 260 330, 700 560, 1120 360" fill="none" stroke="rgba(212,168,86,0.22)" stroke-width="2" />
+      <path id="bg-arc2" d="M-40 520 C 300 400, 760 600, 1120 430" fill="none" stroke="rgba(212,168,86,0.12)" stroke-width="2" />
+    </svg>
+
+    <!-- floating gold dust (deterministic positions) -->
+    <div id="bg-dots" data-layout-ignore></div>
+
+    <div id="bg-vignette"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 35.0;
+      // seeded PRNG so every render is identical
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const wrap = document.querySelector('[data-composition-id="bg"] #bg-dots');
+      const dots = [];
+      for (let i = 0; i < 22; i++) {
+        const d = document.createElement("div");
+        d.className = "bg-dot";
+        const s = 6 + rnd() * 12;
+        d.style.width = s + "px";
+        d.style.height = s + "px";
+        d.style.left = rnd() * 1060 + "px";
+        d.style.top = 300 + rnd() * 1500 + "px";
+        d.style.opacity = (0.25 + rnd() * 0.5).toFixed(2);
+        wrap.appendChild(d);
+        dots.push({ el: d, rise: 120 + rnd() * 260, sway: 20 + rnd() * 40 });
+      }
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#bg-pattern", { y: 0 }, { y: -240, duration: D, ease: "none" }, 0);
+      tl.fromTo("#bg-glow", { x: 0, scale: 1 }, { x: 60, scale: 1.08, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#bg-arc1", { x: 0 }, { x: -60, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#bg-arc2", { x: 0 }, { x: 50, duration: D, ease: "sine.inOut" }, 0);
+      dots.forEach((p, i) => {
+        tl.fromTo(p.el, { y: 0, x: 0 }, { y: -p.rise * 4, x: (i % 2 ? 1 : -1) * p.sway, duration: D, ease: "none" }, 0);
+      });
+      window.__timelines["bg"] = tl;
+    })();
+  </script>
+</template>

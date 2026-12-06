@@ -1,0 +1,163 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #sg-head {
+      position: absolute;
+      left: 120px;
+      top: 318px;
+      width: 840px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    #sg-h {
+      margin-top: 10px;
+      font-size: 74px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    #sg-mc3 {
+      margin-bottom: 6px;
+      padding: 10px 22px;
+      border-radius: 14px;
+      border: 2px solid rgba(212, 168, 86, 0.7);
+      background: rgba(212, 168, 86, 0.12);
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #f3dca4;
+    }
+    #sg-car {
+      position: absolute;
+      left: 110px;
+      top: 494px;
+      width: 860px;
+      height: 260px;
+    }
+    #sg-car img.cut {
+      left: 27%;
+      width: 46%;
+      bottom: 7%;
+    }
+    #sg-tbl {
+      position: absolute;
+      left: 110px;
+      top: 774px;
+      width: 860px;
+      height: 410px;
+      padding: 22px 30px;
+    }
+    #sg-th {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 22px 14px;
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.1);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.3em;
+      color: #8f8f98;
+    }
+    .sg-row {
+      margin-top: 14px;
+      height: 98px;
+      padding: 0 16px 0 22px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sg-v {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 46px;
+      font-weight: 900;
+    }
+    .sg-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .sg-pill {
+      min-width: 170px;
+      height: 70px;
+      padding: 0 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 900;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .sg-blue {
+      background: linear-gradient(180deg, #dfe6ff 0%, #9fb4ff 55%, #6178cc 100%);
+      color: #0f1428;
+    }
+    .sg-gold {
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      color: #1b1407;
+      box-shadow: 0 0 30px rgba(212, 168, 86, 0.5);
+    }
+  </style>
+  <div id="root" data-composition-id="saga" data-width="1080" data-height="1920">
+    <div id="sg-head">
+      <div>
+        <div class="kicker" id="sg-kick">Proton</div>
+        <div id="sg-h"><span class="g-text">Saga</span> ikut spek</div>
+      </div>
+      <div id="sg-mc3">MC3</div>
+    </div>
+
+    <div class="studio" id="sg-car" data-layout-allow-overlap>
+      <img class="cut" id="sg-img" src="assets/cars/saga.png" alt="Proton Saga" />
+    </div>
+
+    <div class="card" id="sg-tbl">
+      <div id="sg-th"><span>VARIAN</span><span>GEAR</span></div>
+      <div class="sg-row" id="sg-r0"><div class="sg-v"><i class="sg-dot"></i>Standard</div><div class="sg-pill sg-blue" id="sg-p0">4AT</div></div>
+      <div class="sg-row" id="sg-r1"><div class="sg-v"><i class="sg-dot"></i>Executive</div><div class="sg-pill sg-blue" id="sg-p1">4AT</div></div>
+      <div class="sg-row" id="sg-r2"><div class="sg-v"><i class="sg-dot"></i>Premium</div><div class="sg-pill sg-gold" id="sg-p2">CVT</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Kalau .11, Saga .37, MC3 .63-1.09, kalau 1.47, korang 1.69, ambil 1.95, spek 2.67, standard 2.95-3.35,
+      //       dan 3.39, eksekutif 3.57-4.11, dia 4.39, pakai 4.61, 4AT 4.97-5.37,
+      //       Tapi 5.71, kalau 6.03, korang 6.25, ambil 6.47, spek 6.71, premium 6.95-7.29, dia 7.73, pakai 7.93,
+      //       gear 8.35, CVT 8.55-8.95
+      tl.fromTo("#sg-kick", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.0);
+      tl.fromTo("#sg-h", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1);
+      tl.fromTo("#sg-mc3", { opacity: 0, scale: 2, rotation: 8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.8)" }, 0.62);
+      // car drives in, then a slow push
+      tl.fromTo("#sg-car", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.25);
+      tl.fromTo("#sg-img", { opacity: 0, x: -260 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, 0.35);
+      tl.fromTo("#sg-img", { scale: 1 }, { scale: 1.07, duration: 8.4, ease: "none", immediateRender: false, transformOrigin: "50% 85%" }, 0.5);
+      // table
+      tl.fromTo("#sg-tbl", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 1.9);
+      tl.fromTo(".sg-row", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, 2.1);
+      const on = (r, col, t) => {
+        tl.to(r, { borderColor: col, backgroundColor: "rgba(255,255,255,0.04)", duration: 0.2 }, t);
+        tl.to(r + " .sg-dot", { backgroundColor: col, duration: 0.2 }, t);
+      };
+      on("#sg-r0", "rgba(159,180,255,0.7)", 2.93);
+      on("#sg-r1", "rgba(159,180,255,0.7)", 3.55);
+      tl.fromTo(["#sg-p0", "#sg-p1"], { opacity: 0, scale: 2, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.7)", stagger: 0.1, immediateRender: false }, 4.92);
+      tl.to(["#sg-r0", "#sg-r1"], { opacity: 0.55, duration: 0.3 }, 5.7);
+      on("#sg-r2", "rgba(212,168,86,0.85)", 6.93);
+      tl.fromTo("#sg-r2", { scale: 1 }, { scale: 1.03, duration: 0.15, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 6.95);
+      tl.fromTo("#sg-p2", { opacity: 0, scale: 2.2, rotation: 8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(1.7)", immediateRender: false }, 8.52);
+      tl.to(["#sg-r0", "#sg-r1"], { opacity: 1, duration: 0.25 }, 8.7);
+      // exit
+      tl.to(["#sg-head", "#sg-car", "#sg-tbl"], { y: -60, opacity: 0, duration: 0.22, ease: "power2.in", stagger: 0.03 }, 8.9);
+      window.__timelines["saga"] = tl;
+    })();
+  </script>
+</template>
