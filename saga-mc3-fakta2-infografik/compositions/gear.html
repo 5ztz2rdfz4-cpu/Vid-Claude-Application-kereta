@@ -1,0 +1,265 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .gr-card {
+      position: absolute;
+      left: 110px;
+      width: 860px;
+      padding: 30px 34px;
+    }
+    #gr-a {
+      top: 318px;
+      height: 392px;
+    }
+    #gr-b {
+      top: 740px;
+      height: 440px;
+    }
+    .gr-top {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .gr-num {
+      font-size: 30px;
+      font-weight: 900;
+      color: #6f6f78;
+      letter-spacing: 0.04em;
+    }
+    .gr-t {
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .gr-s {
+      margin-top: 6px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #a9a9b2;
+    }
+    .gr-blue {
+      background: linear-gradient(180deg, #e6ecff 0%, #9fb4ff 55%, #5d74c9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    #gr-a .icon-box {
+      border-color: rgba(159, 180, 255, 0.4);
+      background: linear-gradient(180deg, #1c2130 0%, #121520 100%);
+    }
+    #gr-a .icon-box svg {
+      stroke: #c7d3ff;
+    }
+    #gr-tiles {
+      position: absolute;
+      left: 34px;
+      top: 170px;
+      display: flex;
+      gap: 16px;
+    }
+    .gr-tile {
+      width: 92px;
+      height: 112px;
+      border-radius: 18px;
+      border: 2px solid rgba(159, 180, 255, 0.25);
+      background: rgba(159, 180, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 58px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.28);
+      line-height: 1;
+    }
+    .gr-tile small {
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+    #gr-saw {
+      position: absolute;
+      right: 30px;
+      top: 156px;
+      width: 330px;
+      height: 150px;
+    }
+    #gr-fix {
+      position: absolute;
+      left: 34px;
+      top: 306px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(159, 180, 255, 0.55);
+      background: rgba(159, 180, 255, 0.1);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #c7d3ff;
+      white-space: nowrap;
+    }
+    #gr-diag {
+      position: absolute;
+      left: 30px;
+      top: 150px;
+      width: 800px;
+      height: 270px;
+    }
+    #gr-nofix {
+      position: absolute;
+      right: 30px;
+      top: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      border: 3px solid #f0cf8a;
+      background: rgba(20, 15, 6, 0.96);
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #f3dca4;
+      white-space: nowrap;
+      box-shadow: 0 0 30px rgba(212, 168, 86, 0.45);
+    }
+  </style>
+  <div id="root" data-composition-id="gear" data-width="1080" data-height="1920">
+    <!-- 4AT: fixed gears -->
+    <div class="card gr-card" id="gr-a" data-layout-allow-overlap>
+      <div class="gr-top">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2" /><circle cx="12" cy="5" r="2" /><circle cx="18" cy="5" r="2" /><path d="M6 7v12M12 7v12M18 7v5H6" /></svg></div>
+        <div>
+          <div class="gr-t gr-blue">4AT</div>
+          <div class="gr-s">Automatik 4-kelajuan</div>
+        </div>
+      </div>
+      <div id="gr-tiles">
+        <div class="gr-tile" id="gr-t0">1<small>GEAR</small></div>
+        <div class="gr-tile" id="gr-t1">2<small>GEAR</small></div>
+        <div class="gr-tile" id="gr-t2">3<small>GEAR</small></div>
+        <div class="gr-tile" id="gr-t3">4<small>GEAR</small></div>
+      </div>
+      <svg id="gr-saw" viewBox="0 0 330 150" data-layout-ignore>
+        <text x="0" y="16" font-family="Montserrat, sans-serif" font-size="18" font-weight="800" fill="#6f6f78" letter-spacing="2">RPM</text>
+        <path d="M2 24 V140 H328" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="3" />
+        <path id="gr-sawp" d="M6 136 L80 40 L84 96 L160 40 L164 88 L240 40 L244 80 L322 44" fill="none" stroke="#9fb4ff" stroke-width="6" stroke-linejoin="round" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+      </svg>
+      <div id="gr-fix">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#c7d3ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg>
+        GEAR TETAP &middot; tukar ikut langkah
+      </div>
+    </div>
+
+    <!-- CVT: belt + pulleys -->
+    <div class="card gr-card" id="gr-b" data-layout-allow-overlap>
+      <div class="gr-top">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4.5" /><circle cx="18" cy="12" r="3" /><path d="M7 7.5L18 9M7 16.5L18 15" /></svg></div>
+        <div>
+          <div class="gr-t g-text">CVT</div>
+          <div class="gr-s">Guna tali &amp; puli</div>
+        </div>
+      </div>
+      <div id="gr-nofix">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#f0cf8a" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M6 18L18 6" /></svg>
+        TAK ADA GEAR TETAP
+      </div>
+      <svg id="gr-diag" viewBox="0 0 800 270" data-layout-ignore>
+        <defs>
+          <linearGradient id="gr-pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dea0" /><stop offset="1" stop-color="#9e7434" /></linearGradient>
+        </defs>
+        <path id="gr-belt" d="" fill="none" stroke="#3a3122" stroke-width="16" stroke-linejoin="round" />
+        <path id="gr-belt2" d="" fill="none" stroke="#e0b766" stroke-width="5" stroke-dasharray="22 16" stroke-linejoin="round" />
+        <g id="gr-p1">
+          <circle id="gr-p1o" cx="210" cy="135" r="96" fill="#17140e" stroke="url(#gr-pg)" stroke-width="6" />
+          <g id="gr-p1s" stroke="#d4a856" stroke-width="5" stroke-linecap="round">
+            <path d="M210 135 L210 70 M210 135 L266 167 M210 135 L154 167" />
+          </g>
+          <circle cx="210" cy="135" r="18" fill="url(#gr-pg)" />
+        </g>
+        <g id="gr-p2">
+          <circle id="gr-p2o" cx="560" cy="135" r="64" fill="#17140e" stroke="url(#gr-pg)" stroke-width="6" />
+          <g id="gr-p2s" stroke="#d4a856" stroke-width="5" stroke-linecap="round">
+            <path d="M560 135 L560 92 M560 135 L597 156 M560 135 L523 156" />
+          </g>
+          <circle cx="560" cy="135" r="14" fill="url(#gr-pg)" />
+        </g>
+        <g id="gr-lab1" font-family="Montserrat, sans-serif" font-weight="900" font-size="24" letter-spacing="3">
+          <path d="M385 60 L385 24 L470 24" fill="none" stroke="#f0cf8a" stroke-width="3" />
+          <circle cx="385" cy="64" r="7" fill="#f0cf8a" />
+          <text x="480" y="32" fill="#f3dca4">TALI</text>
+        </g>
+        <g id="gr-lab2" font-family="Montserrat, sans-serif" font-weight="900" font-size="24" letter-spacing="3">
+          <path d="M660 135 L720 135 L720 90" fill="none" stroke="#f0cf8a" stroke-width="3" />
+          <circle cx="652" cy="135" r="7" fill="#f0cf8a" />
+          <text x="690" y="76" fill="#f3dca4">PULI</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="gear"]');
+      const belt = root.querySelector("#gr-belt");
+      const belt2 = root.querySelector("#gr-belt2");
+      const p1o = root.querySelector("#gr-p1o");
+      const p2o = root.querySelector("#gr-p2o");
+      const R = { a: 96, b: 64 };
+      const draw = () => {
+        const a = R.a, b = R.b;
+        const d = `M210 ${135 - a} L560 ${135 - b} A${b} ${b} 0 0 1 560 ${135 + b} L210 ${135 + a} A${a} ${a} 0 0 1 210 ${135 - a} Z`;
+        belt.setAttribute("d", d);
+        belt2.setAttribute("d", d);
+        p1o.setAttribute("r", a);
+        p2o.setAttribute("r", b);
+      };
+      draw();
+      const tl = gsap.timeline({ paused: true });
+      // cues: Kalau .16, 4AT .46-.90, dia 1.30, ada 1.56, gear 1.84, tetap 2.04-2.40,
+      //       Tapi 2.60, kalau 2.94, CVT 3.20-3.60, pula 3.78, dia 4.14, guna 4.34, tali 4.64-4.92, dan 5.04,
+      //       puli 5.22-5.52, Tak 5.88, ada 6.02, gear 6.30, tetap 6.48-6.86
+      // 4AT card
+      tl.fromTo("#gr-a", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+      tl.fromTo("#gr-a .gr-t", { scale: 0.5 }, { scale: 1, duration: 0.4, ease: "back.out(2.2)", transformOrigin: "0% 60%" }, 0.42);
+      tl.fromTo(".gr-tile", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.06, ease: "power3.out" }, 0.6);
+      [1.3, 1.56, 1.84, 2.1].forEach((t, i) => {
+        tl.to("#gr-t" + i, { borderColor: "#9fb4ff", backgroundColor: "rgba(159,180,255,0.22)", color: "#ffffff", duration: 0.12 }, t);
+        tl.fromTo("#gr-t" + i, { scale: 1 }, { scale: 1.12, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t);
+        if (i < 3) tl.to("#gr-t" + i, { borderColor: "rgba(159,180,255,0.45)", backgroundColor: "rgba(159,180,255,0.1)", color: "rgba(255,255,255,0.7)", duration: 0.2 }, t + 0.26);
+      });
+      tl.to("#gr-sawp", { strokeDashoffset: 0, duration: 1.0, ease: "none" }, 1.25);
+      tl.fromTo("#gr-fix", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 2.02);
+      tl.fromTo("#gr-fix", { scale: 1 }, { scale: 1.07, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false, transformOrigin: "0% 50%" }, 2.3);
+      // CVT card
+      tl.to("#gr-a", { opacity: 0.45, duration: 0.3 }, 2.6);
+      tl.fromTo("#gr-b", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.55);
+      tl.fromTo("#gr-b .gr-t", { scale: 0.5 }, { scale: 1, duration: 0.4, ease: "back.out(2.2)", transformOrigin: "0% 60%" }, 3.18);
+      tl.fromTo("#gr-p1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, svgOrigin: "210 135", duration: 0.4, ease: "back.out(1.8)" }, 3.3);
+      tl.fromTo("#gr-p2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, svgOrigin: "560 135", duration: 0.4, ease: "back.out(1.8)" }, 3.45);
+      tl.fromTo(["#gr-belt", "#gr-belt2"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.7);
+      // continuous spin + belt travel (pulleys turn the whole time the card is up)
+      tl.fromTo("#gr-p1s", { rotation: 0 }, { rotation: 540, svgOrigin: "210 135", duration: 4.2, ease: "none" }, 3.3);
+      tl.fromTo("#gr-p2s", { rotation: 0 }, { rotation: 810, svgOrigin: "560 135", duration: 4.2, ease: "none" }, 3.3);
+      tl.fromTo("#gr-belt2", { strokeDashoffset: 0 }, { strokeDashoffset: -760, duration: 4.2, ease: "none" }, 3.3);
+      // "tali" / "puli"
+      tl.fromTo("#gr-lab1", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 4.6);
+      tl.fromTo("#gr-belt", { stroke: "#3a3122" }, { stroke: "#6b5428", duration: 0.2, yoyo: true, repeat: 1, immediateRender: false }, 4.64);
+      tl.fromTo("#gr-lab2", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 5.2);
+      tl.fromTo("#gr-p2", { scale: 1 }, { scale: 1.08, svgOrigin: "560 135", duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 5.24);
+      // "Tak ada gear tetap" — ratio slides smoothly (pulleys change size)
+      tl.fromTo("#gr-nofix", { opacity: 0, scale: 1.8, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.3, ease: "back.out(1.8)" }, 5.86);
+      tl.fromTo(R, { a: 96, b: 64 }, { a: 62, b: 98, duration: 1.1, ease: "sine.inOut", onUpdate: draw }, 6.0);
+      // exit
+      tl.to(["#gr-a", "#gr-b"], { y: -60, opacity: 0, duration: 0.22, ease: "power2.in", stagger: 0.04 }, 7.04);
+      window.__timelines["gear"] = tl;
+    })();
+  </script>
+</template>

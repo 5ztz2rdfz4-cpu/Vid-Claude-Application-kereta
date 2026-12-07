@@ -1,0 +1,171 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-stack {
+      position: absolute;
+      left: 0;
+      top: 290px;
+      width: 1080px;
+      height: 900px;
+    }
+    #hk-chip {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    #hk-chip svg {
+      width: 30px;
+      height: 30px;
+    }
+    #hk-h {
+      position: absolute;
+      left: 0;
+      top: 86px;
+      width: 1080px;
+      text-align: center;
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    #hk-h > span {
+      display: block;
+    }
+    #hk-qm {
+      display: inline-block;
+    }
+    .hk-card {
+      position: absolute;
+      top: 344px;
+      width: 410px;
+      height: 520px;
+      padding: 30px 30px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #hk-a {
+      left: 100px;
+    }
+    #hk-b {
+      left: 570px;
+    }
+    .hk-tag {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      color: #8f8f98;
+    }
+    .hk-big {
+      margin-top: 6px;
+      font-size: 124px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .hk-blue {
+      background: linear-gradient(180deg, #e6ecff 0%, #9fb4ff 55%, #5d74c9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hk-sub {
+      margin-top: 10px;
+      font-size: 27px;
+      font-weight: 700;
+      color: #c9c9cf;
+    }
+    .hk-graph {
+      margin-top: 26px;
+      width: 340px;
+      height: 190px;
+    }
+    #hk-vs {
+      position: absolute;
+      left: 482px;
+      top: 548px;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      box-shadow: 0 0 0 8px #0b0b0d, 0 0 50px rgba(212, 168, 86, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      font-weight: 900;
+      color: #1b1407;
+      z-index: 3;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stack" data-layout-allow-overlap>
+      <div id="hk-chip" class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2" /><circle cx="12" cy="5" r="2" /><circle cx="18" cy="5" r="2" /><path d="M6 7v12M12 7v12M18 7v5H6" /></svg>
+        Tips gear auto
+      </div>
+      <div id="hk-h">
+        <span>Apa <span class="g-text" style="display:inline">beza</span></span>
+        <span>dua gear ni<span id="hk-qm" class="g-text">?</span></span>
+      </div>
+
+      <!-- 4AT -->
+      <div class="card hk-card" id="hk-a">
+        <div class="hk-tag">GEAR</div>
+        <div class="hk-big hk-blue">4AT</div>
+        <div class="hk-sub">Automatik 4-kelajuan</div>
+        <svg class="hk-graph" viewBox="0 0 340 190" data-layout-ignore>
+          <path d="M20 10 V170 H330" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" />
+          <path id="hk-step" d="M24 164 H86 V128 H152 V92 H218 V56 H300 V22" fill="none" stroke="#9fb4ff" stroke-width="8" stroke-linejoin="round" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+          <g font-family="Montserrat, sans-serif" font-size="22" font-weight="800" fill="#c7d3ff">
+            <text x="48" y="156">1</text><text x="112" y="120">2</text><text x="178" y="84">3</text><text x="250" y="48">4</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- CVT -->
+      <div class="card card-gold hk-card" id="hk-b">
+        <div class="hk-tag">GEAR</div>
+        <div class="hk-big g-text">CVT</div>
+        <div class="hk-sub">Tanpa gear tetap</div>
+        <svg class="hk-graph" viewBox="0 0 340 190" data-layout-ignore>
+          <path d="M20 10 V170 H330" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" />
+          <path id="hk-curve" d="M24 164 C 110 160, 170 120, 210 80 S 280 26, 310 22" fill="none" stroke="#e0b766" stroke-width="8" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+        </svg>
+      </div>
+
+      <div id="hk-vs">VS</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Gear .20, 4AT .50-.98, Gear 1.74, CVT 2.10-2.52, Apa 3.08, beza 3.40, kedua 3.74, gear 4.08, ni 4.28-4.38
+      tl.fromTo("#hk-chip", { y: 10 }, { y: 0, duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#hk-h", { scale: 1.08 }, { scale: 1, duration: 0.6, ease: "power3.out" }, 0);
+      // "Gear 4AT"
+      tl.fromTo("#hk-a", { opacity: 0, x: -90, rotation: -4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.45, ease: "power3.out" }, 0.14);
+      tl.fromTo("#hk-a .hk-big", { scale: 0.5 }, { scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 0.48);
+      tl.to("#hk-step", { strokeDashoffset: 0, duration: 0.9, ease: "power1.inOut" }, 0.7);
+      // "Gear CVT"
+      tl.fromTo("#hk-b", { opacity: 0, x: 90, rotation: 4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.45, ease: "power3.out" }, 1.68);
+      tl.fromTo("#hk-b .hk-big", { scale: 0.5 }, { scale: 1, duration: 0.4, ease: "back.out(2.2)" }, 2.08);
+      tl.to("#hk-curve", { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 2.2);
+      tl.fromTo("#hk-vs", { opacity: 0, scale: 2.4, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.32, ease: "back.out(1.8)" }, 2.55);
+      tl.fromTo("#hk-stack", { x: 0 }, { x: 8, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 2.78);
+      // "Apa beza dua gear ni?"
+      tl.fromTo("#hk-qm", { scale: 1 }, { scale: 1.35, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 3, transformOrigin: "50% 80%", immediateRender: false }, 3.06);
+      tl.fromTo(["#hk-a", "#hk-b"], { y: 0 }, { y: -12, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.15, immediateRender: false }, 3.1);
+      tl.fromTo("#hk-vs", { rotation: 0 }, { rotation: 360, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 3.4);
+      // slow push so the frame never freezes, then exit
+      tl.fromTo("#hk-stack", { scale: 1 }, { scale: 1.03, duration: 4.6, ease: "none" }, 0);
+      tl.to("#hk-stack", { y: -70, opacity: 0, duration: 0.22, ease: "power2.in" }, 4.4);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>
