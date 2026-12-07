@@ -1,0 +1,139 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #pf-bp {
+      position: absolute;
+      left: 110px;
+      top: 478px;
+      width: 860px;
+      height: 560px;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(212, 168, 86, 0.08) 1px, rgba(0, 0, 0, 0) 1px) 0 0 / 40px 40px,
+        linear-gradient(90deg, rgba(212, 168, 86, 0.08) 1px, rgba(0, 0, 0, 0) 1px) 0 0 / 40px 40px,
+        radial-gradient(120% 90% at 50% 40%, #1a1d26 0%, #111318 70%);
+    }
+    #pf-tag {
+      position: absolute;
+      left: 30px;
+      top: 26px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: rgba(243, 220, 164, 0.7);
+    }
+    #pf-wire {
+      position: absolute;
+      left: 70px;
+      top: 70px;
+      width: 720px;
+      height: auto;
+    }
+    #pf-scan {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 6px;
+      height: 560px;
+      background: linear-gradient(180deg, rgba(243, 220, 164, 0), rgba(243, 220, 164, 0.95), rgba(243, 220, 164, 0));
+      box-shadow: 0 0 30px rgba(243, 220, 164, 0.8);
+    }
+    #pf-dim {
+      position: absolute;
+      left: 90px;
+      top: 452px;
+      width: 680px;
+      height: 70px;
+    }
+    #pf-ama {
+      position: absolute;
+      left: 330px;
+      top: 432px;
+      width: 200px;
+      text-align: center;
+      padding: 10px 30px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      color: #1b1407;
+      font-size: 44px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      box-shadow: 0 0 0 6px #111318, 0 0 40px rgba(212, 168, 86, 0.6);
+      white-space: nowrap;
+    }
+    #pf-own {
+      position: absolute;
+      left: 110px;
+      top: 1070px;
+      width: 860px;
+      height: 112px;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 40px;
+      font-weight: 800;
+    }
+    #pf-own .sub {
+      margin-left: auto;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+    }
+  </style>
+  <div id="root" data-composition-id="platform" data-width="1080" data-height="1920">
+    <div class="fx-head" id="pf-head">
+      <div class="fx-num">02</div>
+      <div>
+        <div class="kicker">Fakta 2</div>
+        <div class="fx-title">Platform <span class="g-text">AMA</span></div>
+      </div>
+    </div>
+
+    <div class="card card-gold" id="pf-bp" data-layout-allow-overlap>
+      <div id="pf-tag">BLUEPRINT · SAGA MC3</div>
+      <img id="pf-wire" src="assets/cars/saga_mc3_wire.png" alt="" />
+      <svg id="pf-dim" viewBox="0 0 680 70" data-layout-ignore>
+        <path id="pf-dl" d="M4 10 V60 M4 35 H676 M676 10 V60" fill="none" stroke="#e0b766" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+      </svg>
+      <div id="pf-ama">AMA</div>
+      <div id="pf-scan"></div>
+    </div>
+
+    <div class="card" id="pf-own">
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+      <div>Milik <span class="g-text">Proton</span> sendiri</div>
+      <div class="sub">100% PROTON</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Kedua .09, dia .69, dibina .89, atas 1.36, platform 1.63, AMA 2.21-2.68,
+      //       platform 2.89, Proton 3.27, sendiri 3.54-3.80
+      tl.fromTo("#pf-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.04);
+      tl.fromTo("#pf-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.14);
+      tl.fromTo("#pf-bp", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.3);
+      // "dibina" -> wireframe drawn by a scan line
+      tl.fromTo("#pf-wire", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power1.inOut" }, 0.75);
+      tl.fromTo("#pf-scan", { x: 60, opacity: 1 }, { x: 800, duration: 1.1, ease: "power1.inOut" }, 0.75);
+      tl.to("#pf-scan", { opacity: 0, duration: 0.15 }, 1.85);
+      tl.fromTo("#pf-wire", { scale: 1 }, { scale: 1.05, duration: 3.2, ease: "none", immediateRender: false, transformOrigin: "50% 80%" }, 0.75);
+      // "platform AMA" -> dimension line + stamp
+      tl.to("#pf-dl", { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 1.6);
+      tl.fromTo("#pf-ama", { opacity: 0, scale: 2.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(1.8)" }, 2.2);
+      tl.fromTo("#pf-bp", { x: 0 }, { x: 7, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 2.42);
+      // "platform Proton sendiri"
+      tl.fromTo("#pf-own", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.85);
+      tl.fromTo("#pf-own .check", { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.4)" }, 3.25);
+      tl.fromTo("#pf-own .sub", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 3.4);
+      // exit
+      tl.to(["#pf-head", "#pf-bp", "#pf-own"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 3.72);
+      window.__timelines["platform"] = tl;
+    })();
+  </script>
+</template>

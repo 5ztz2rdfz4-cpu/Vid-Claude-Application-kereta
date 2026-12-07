@@ -1,0 +1,185 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #en-card {
+      position: absolute;
+      left: 110px;
+      top: 478px;
+      width: 860px;
+      height: 700px;
+    }
+    #en-top {
+      position: absolute;
+      left: 44px;
+      top: 40px;
+      width: 772px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    #en-ico {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      border-radius: 40px;
+      background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%);
+      border: 2px solid rgba(212, 168, 86, 0.45);
+      flex: 0 0 auto;
+    }
+    #en-ico svg {
+      position: absolute;
+      left: 25px;
+      top: 25px;
+      width: 180px;
+      height: 180px;
+    }
+    #en-baru {
+      position: absolute;
+      right: -18px;
+      top: -18px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: #ff5a6e;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      box-shadow: 0 8px 20px rgba(255, 90, 110, 0.4);
+    }
+    #en-spec {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    #en-cc {
+      font-size: 150px;
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+    }
+    #en-cc small {
+      font-size: 80px;
+    }
+    #en-igt {
+      align-self: flex-start;
+    }
+    #en-div {
+      position: absolute;
+      left: 44px;
+      top: 318px;
+      width: 772px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(212, 168, 86, 0), rgba(212, 168, 86, 0.5), rgba(212, 168, 86, 0));
+    }
+    #en-gauge {
+      position: absolute;
+      left: 170px;
+      top: 340px;
+      width: 520px;
+      height: 300px;
+    }
+    #en-read {
+      position: absolute;
+      left: 170px;
+      top: 500px;
+      width: 520px;
+      text-align: center;
+    }
+    #en-val {
+      font-size: 120px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    #en-hp {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.3em;
+      color: #8f8f98;
+    }
+  </style>
+  <div id="root" data-composition-id="enjin" data-width="1080" data-height="1920">
+    <div class="fx-head" id="en-head">
+      <div class="fx-num">01</div>
+      <div>
+        <div class="kicker">Fakta 1</div>
+        <div class="fx-title">Enjin <span class="g-text">baru</span></div>
+      </div>
+    </div>
+
+    <div class="card card-gold" id="en-card" data-layout-allow-overlap>
+      <div id="en-top">
+        <div id="en-ico">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#f3dca4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path class="en-d" d="M14 24h8v-5h16v5h6l5 5h5v14h-5v-4h-4v8l-5 4H22l-4-4h-4v-7H9v6H6V27h3v5h5z" />
+            <path class="en-d" d="M26 19v-5h8v5M24 14h12" />
+            <path class="en-d" d="M22 31h18M22 37h18" />
+          </svg>
+          <div id="en-baru">BARU</div>
+        </div>
+        <div id="en-spec">
+          <div id="en-cc" class="g-text">1.5<small>L</small></div>
+          <div class="chip" id="en-igt">i-GT</div>
+        </div>
+      </div>
+      <div id="en-div"></div>
+      <svg id="en-gauge" viewBox="0 0 520 300" data-layout-ignore>
+        <path d="M40 270 A 220 220 0 0 1 480 270" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="26" stroke-linecap="round" />
+        <path id="en-arc" d="M40 270 A 220 220 0 0 1 480 270" fill="none" stroke="url(#en-grad)" stroke-width="26" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" />
+        <defs>
+          <linearGradient id="en-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#9e7434" />
+            <stop offset="0.6" stop-color="#e0b766" />
+            <stop offset="1" stop-color="#f8e6b4" />
+          </linearGradient>
+        </defs>
+        <g stroke="rgba(255,255,255,0.35)" stroke-width="3">
+          <path d="M70 270 h-18" /><path d="M104.4 153 l-12.7 -12.7" /><path d="M260 80 v-18" /><path d="M415.6 153 l12.7 -12.7" /><path d="M450 270 h18" />
+        </g>
+        <g id="en-needle">
+          <path d="M260 270 L 260 92" stroke="#ffffff" stroke-width="7" stroke-linecap="round" />
+          <circle cx="260" cy="270" r="16" fill="#f3dca4" />
+        </g>
+      </svg>
+      <div id="en-read">
+        <div id="en-val" class="g-text">0</div>
+        <div id="en-hp">KUASA KUDA (HP)</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Satu .06, Saga .60, MC3 .94, guna 1.36, enjin 1.62, baru 1.86, 1.5 2.32, i-GT 3.70,
+      //       menjanakan 4.48, 118 5.16-5.98, hp 6.06-6.46
+      tl.fromTo("#en-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.02);
+      tl.fromTo("#en-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#en-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.35);
+      tl.fromTo("#en-ico", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 0.6);
+      tl.fromTo(".en-d", { strokeDasharray: 400, strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut", stagger: 0.12 }, 0.7);
+      tl.fromTo("#en-baru", { opacity: 0, scale: 2.2, rotation: 14 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }, 1.84);
+      tl.fromTo("#en-cc", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "0% 60%" }, 2.3);
+      tl.fromTo("#en-igt", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 3.68);
+      tl.fromTo("#en-igt", { scale: 1 }, { scale: 1.1, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.98);
+      // gauge
+      tl.fromTo(["#en-div", "#en-gauge", "#en-read"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 4.3);
+      tl.fromTo("#en-needle", { rotation: -90 }, { rotation: 52, duration: 1.4, ease: "power2.inOut", svgOrigin: "260 270" }, 4.6);
+      tl.to("#en-arc", { strokeDashoffset: 0.21, duration: 1.4, ease: "power2.inOut" }, 4.6);
+      const c = { v: 0 };
+      tl.to(c, { v: 118, duration: 1.4, ease: "power2.inOut", onUpdate: () => {
+        const el = document.querySelector('[data-composition-id="enjin"] #en-val');
+        if (el) el.textContent = Math.round(c.v);
+      } }, 4.6);
+      tl.fromTo("#en-needle", { rotation: 52 }, { rotation: 47, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut", svgOrigin: "260 270", immediateRender: false }, 6.0);
+      tl.fromTo("#en-val", { scale: 1 }, { scale: 1.12, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 6.02);
+      // slow push + exit
+      tl.fromTo("#en-card", { scale: 1 }, { scale: 1.02, duration: 6.0, ease: "none", immediateRender: false }, 0.5);
+      tl.to(["#en-head", "#en-card"], { y: -60, opacity: 0, duration: 0.22, ease: "power2.in", stagger: 0.03 }, 6.3);
+      window.__timelines["enjin"] = tl;
+    })();
+  </script>
+</template>

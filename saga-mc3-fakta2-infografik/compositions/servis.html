@@ -1,0 +1,211 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #sv-hot {
+      display: inline-block;
+      margin-left: 16px;
+      padding: 4px 14px;
+      border-radius: 10px;
+      background: #ff5a6e;
+      color: #fff;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      vertical-align: middle;
+    }
+    #sv-track {
+      position: absolute;
+      left: 110px;
+      top: 478px;
+      width: 860px;
+      height: 420px;
+    }
+    #sv-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 860px;
+      height: 420px;
+    }
+    .sv-pin {
+      position: absolute;
+      top: 70px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .sv-lab {
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-size: 34px;
+      font-weight: 900;
+      position: relative;
+    }
+    #sv-p1 {
+      left: 32px;
+    }
+    #sv-p1 .sv-lab {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      color: #e6e6ea;
+    }
+    #sv-p2 {
+      right: 22px;
+    }
+    #sv-p2 .sv-lab {
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      color: #1b1407;
+      box-shadow: 0 0 36px rgba(212, 168, 86, 0.55);
+    }
+    .sv-stem {
+      width: 4px;
+      height: 150px;
+      border-radius: 2px;
+    }
+    #sv-p1 .sv-stem {
+      background: rgba(255, 255, 255, 0.35);
+    }
+    #sv-p2 .sv-stem {
+      background: #e0b766;
+    }
+    #sv-x {
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 50%;
+      height: 6px;
+      margin-top: -3px;
+      border-radius: 3px;
+      background: #ff5a6e;
+      transform-origin: 0% 50%;
+    }
+    #sv-bukan {
+      position: absolute;
+      left: 40px;
+      top: 18px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      color: #ff6b7c;
+    }
+    #sv-car {
+      position: absolute;
+      left: 46px;
+      top: 280px;
+      width: 96px;
+      height: 56px;
+    }
+    #sv-res {
+      position: absolute;
+      left: 110px;
+      top: 930px;
+      width: 860px;
+      height: 250px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    #sv-res .icon-box {
+      width: 120px;
+      height: 120px;
+      border-radius: 30px;
+    }
+    #sv-res .icon-box svg {
+      width: 66px;
+      height: 66px;
+    }
+    #sv-rk {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      color: #8f8f98;
+    }
+    #sv-rv {
+      margin-top: 4px;
+      font-size: 92px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    #sv-res .check {
+      margin-left: auto;
+    }
+  </style>
+  <div id="root" data-composition-id="servis" data-width="1080" data-height="1920">
+    <div class="fx-head" id="sv-head">
+      <div class="fx-num fx-hot">05</div>
+      <div>
+        <div class="kicker">Fakta 5<span id="sv-hot">PALING RAMAI TAK TAHU</span></div>
+        <div class="fx-title">Servis <span class="g-text">pertama</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="sv-track" data-layout-allow-overlap>
+      <svg id="sv-svg" viewBox="0 0 860 420" data-layout-ignore>
+        <path d="M60 330 H800" stroke="rgba(255,255,255,0.12)" stroke-width="14" stroke-linecap="round" />
+        <path id="sv-road" d="M60 330 H800" stroke="#e0b766" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" />
+        <path d="M60 330 H800" stroke="#0b0b0d" stroke-width="3" stroke-dasharray="18 22" />
+        <g fill="#8f8f98" font-family="Montserrat, sans-serif" font-size="22" font-weight="700">
+          <text x="60" y="384" text-anchor="middle">0</text>
+          <text x="800" y="384" text-anchor="end">KM</text>
+        </g>
+      </svg>
+      <div id="sv-bukan">BUKAN</div>
+      <div class="sv-pin" id="sv-p1"><div class="sv-lab">1,000 KM<div id="sv-x"></div></div><div class="sv-stem"></div></div>
+      <div class="sv-pin" id="sv-p2"><div class="sv-lab">10,000 KM</div><div class="sv-stem"></div></div>
+      <svg id="sv-car" viewBox="0 0 96 56" data-layout-ignore>
+        <path d="M8 38 V30 L20 26 L32 12 H66 L80 26 L90 30 V38 Z" fill="#f3dca4" />
+        <path d="M36 16 H50 V26 H28 Z M54 16 H64 L74 26 H54 Z" fill="#1b1407" opacity="0.7" />
+        <circle cx="26" cy="40" r="9" fill="#1b1407" stroke="#f3dca4" stroke-width="3" />
+        <circle cx="72" cy="40" r="9" fill="#1b1407" stroke="#f3dca4" stroke-width="3" />
+      </svg>
+    </div>
+
+    <div class="card card-gold" id="sv-res">
+      <div class="icon-box">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.4-.4-2.3z" /></svg>
+      </div>
+      <div>
+        <div id="sv-rk">SERVIS PERTAMA PADA</div>
+        <div id="sv-rv" class="g-text">10,000 KM</div>
+      </div>
+      <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Dan .09, yang .25, kelima .49, dia .97, punya 1.13, first 1.37, service 1.53-1.85, bukan 2.05,
+      //       1,000 2.49-2.79, tapi 3.05, 10,000 3.59-4.25, km 4.31-4.75, yang 4.95, pertama 5.13-5.53
+      tl.fromTo("#sv-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.04);
+      tl.fromTo("#sv-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.14);
+      tl.fromTo("#sv-hot", { opacity: 0, scale: 2, rotation: 6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }, 0.48);
+      tl.fromTo("#sv-head .fx-num", { boxShadow: "0 0 0px rgba(255,90,110,0)" }, { boxShadow: "0 0 46px rgba(255,90,110,0.75)", duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 0.5);
+      // "first service" -> track
+      tl.fromTo("#sv-track", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.9);
+      tl.fromTo("#sv-car", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.3);
+      // "bukan 1,000" -> first pin, struck out
+      tl.fromTo("#sv-p1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 2.0);
+      tl.fromTo("#sv-x", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out" }, 2.72);
+      tl.fromTo("#sv-bukan", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 2.72);
+      tl.to("#sv-p1", { opacity: 0.5, duration: 0.3 }, 3.0);
+      // "tapi 10,000" -> car drives the road to the gold pin
+      tl.to("#sv-road", { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut" }, 3.05);
+      tl.to("#sv-car", { x: 652, duration: 0.85, ease: "power2.inOut" }, 3.05);
+      tl.fromTo("#sv-p2", { opacity: 0, y: 30, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(2.2)" }, 3.58);
+      tl.fromTo("#sv-track", { x: 0 }, { x: 7, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 3.9);
+      // result
+      tl.fromTo("#sv-res", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.95);
+      tl.fromTo("#sv-rv", { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "0% 60%" }, 4.05);
+      tl.fromTo("#sv-res .check", { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.4)" }, 5.1);
+      // exit
+      tl.to(["#sv-head", "#sv-track", "#sv-res"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 5.4);
+      window.__timelines["servis"] = tl;
+    })();
+  </script>
+</template>

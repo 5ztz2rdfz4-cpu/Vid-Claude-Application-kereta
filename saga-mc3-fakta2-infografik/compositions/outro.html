@@ -151,7 +151,7 @@
     </div>
 
     <div id="ou-raya">
-      <div class="t1" id="ou-r1">PILIH GEAR IKUT GAYA KORANG</div>
+      <div class="t1" id="ou-r1">NAK SAGA MC3? TANYA KAMI</div>
       <svg id="ou-orn" viewBox="0 0 360 24"><path d="M0 12 H150 M210 12 H360" stroke="#c0913f" stroke-width="2" /><path d="M180 2 L190 12 L180 22 L170 12 Z" fill="#c0913f" /><circle cx="158" cy="12" r="3" fill="#c0913f" /><circle cx="202" cy="12" r="3" fill="#c0913f" /></svg>
       <div class="t2" id="ou-r2">#SalamAutomobile</div>
     </div>
@@ -159,29 +159,29 @@
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      // cream iris opens over the dark film (5.0 s closing)
-      tl.fromTo("#ou-cream", { clipPath: "circle(0% at 50% 52%)" }, { clipPath: "circle(120% at 50% 52%)", duration: 0.55, ease: "power3.inOut" }, 0);
-      tl.fromTo("#ou-pattern", { y: 0 }, { y: -50, duration: 5.05, ease: "none" }, 0);
+      // cream iris opens over the dark film (3.35 s closing)
+      tl.fromTo("#ou-cream", { clipPath: "circle(0% at 50% 52%)" }, { clipPath: "circle(120% at 50% 52%)", duration: 0.5, ease: "power3.inOut" }, 0);
+      tl.fromTo("#ou-pattern", { y: 0 }, { y: -40, duration: 3.4, ease: "none" }, 0);
       // logo assembly: gold S sweeps in, A rises, wordmark writes on
-      tl.fromTo("#ou-gold", { clipPath: "inset(0% 100% 0% 0%)", x: -30 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.6, ease: "power3.out" }, 0.22);
-      tl.fromTo("#ou-a", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)", transformOrigin: "60% 40%" }, 0.42);
-      tl.fromTo("#ou-salam", { clipPath: "inset(0% 50% 0% 50%)", opacity: 0 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.5, ease: "power3.out" }, 0.68);
-      tl.fromTo("#ou-logo", { scale: 1 }, { scale: 1.025, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, 0.72);
-      tl.fromTo("#ou-rules", { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power3.out" }, 0.9);
-      tl.fromTo("#ou-auto", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.95);
-      tl.fromTo("#ou-tag", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 1.15);
-      tl.fromTo("#ou-shine", { backgroundPosition: "100% 0" }, { backgroundPosition: "-50% 0", duration: 1.0, ease: "power2.inOut" }, 3.0);
-      // "Kita akan guide korang daripada A sampai Z" (voice: Kita .12, A 1.48, sampai 1.80, Z 2.12)
-      tl.fromTo("#ou-line", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.45);
-      tl.fromTo("#ou-A", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.4)" }, 1.48);
-      tl.fromTo("#ou-sampai", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 1.78);
-      tl.fromTo("#ou-Z", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.4)" }, 2.1);
+      tl.fromTo("#ou-gold", { clipPath: "inset(0% 100% 0% 0%)", x: -30 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.55, ease: "power3.out" }, 0.18);
+      tl.fromTo("#ou-a", { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)", transformOrigin: "60% 40%" }, 0.36);
+      tl.fromTo("#ou-salam", { clipPath: "inset(0% 50% 0% 50%)", opacity: 0 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.45, ease: "power3.out" }, 0.58);
+      tl.fromTo("#ou-logo", { scale: 1 }, { scale: 1.025, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, 0.62);
+      tl.fromTo("#ou-rules", { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.out" }, 0.76);
+      tl.fromTo("#ou-auto", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 0.8);
+      tl.fromTo("#ou-tag", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.98);
+      tl.fromTo("#ou-shine", { backgroundPosition: "100% 0" }, { backgroundPosition: "-50% 0", duration: 0.9, ease: "power2.inOut" }, 2.25);
+      // brand line "Kita akan guide korang daripada A sampai Z"
+      tl.fromTo("#ou-line", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.5);
+      tl.fromTo("#ou-A", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 0.78);
+      tl.fromTo("#ou-sampai", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, 0.95);
+      tl.fromTo("#ou-Z", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 1.1);
       // closing line
-      tl.fromTo("#ou-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.45);
-      tl.fromTo("#ou-orn", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.45, ease: "power3.out" }, 2.52);
-      tl.fromTo("#ou-r2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.58);
+      tl.fromTo("#ou-r1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.2);
+      tl.fromTo("#ou-orn", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "power3.out" }, 1.25);
+      tl.fromTo("#ou-r2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 1.3);
       // gentle settle while holding
-      tl.fromTo("#ou-logo", { y: 0 }, { y: -8, duration: 3.0, ease: "sine.inOut", immediateRender: false }, 2.0);
+      tl.fromTo("#ou-logo", { y: 0 }, { y: -8, duration: 1.8, ease: "sine.inOut", immediateRender: false }, 1.5);
       window.__timelines["outro"] = tl;
     })();
   </script>

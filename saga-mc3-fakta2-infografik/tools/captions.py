@@ -1,11 +1,11 @@
 import json, sys, html
-END=34.37
-words=json.load(open(sys.argv[1]))[:86]  # "Kita akan guide..." is shown by the logo closing
-GOLD={"cvt","d-cvt","licin","jimat","minyak","premium","semak","komen","bajet","saga","mc3","tali","puli"}
-RED=set()
-BLUE={"4at","tetap","standard","eksekutif"}
+END=36.55
+words=json.load(open(sys.argv[1]))
+GOLD={"saga","mc3","1.5","i-gt","118","hp","ama","proton","3","cvt","premium","5","tahun","150,000","km","10,000","pertama","komen","nombor","lagi","sendiri"}
+RED={"tak","tahu","bukan","1,000"}
+BLUE={"4at","standard","executive"}
 def key(t): return t.lower().strip(".,?!")
-SIZES=[2,2,5,2,4,5,5,4,5,5,3,3,4,3,4,3,3,4,2,4,4,5,5]
+SIZES=[4,3,4, 4,5,3,3, 3,3,2,3, 3,3,3, 3,3,2,3,3, 3,3,2, 3,4,2,3,2, 3,3,4]
 assert sum(SIZES)==len(words), (sum(SIZES),len(words))
 groups=[];i=0
 for n in SIZES: groups.append(words[i:i+n]); i+=n

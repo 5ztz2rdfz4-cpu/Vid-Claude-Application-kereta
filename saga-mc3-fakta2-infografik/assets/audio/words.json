@@ -1,0 +1,554 @@
+[
+{
+"text": "Hari",
+"start": 0.08,
+"end": 0.3,
+"line": 0
+},
+{
+"text": "tu,",
+"start": 0.36,
+"end": 0.44,
+"line": 0
+},
+{
+"text": "ramai",
+"start": 0.88,
+"end": 1.14,
+"line": 0
+},
+{
+"text": "orang",
+"start": 1.22,
+"end": 1.38,
+"line": 0
+},
+{
+"text": "tengok",
+"start": 1.4,
+"end": 1.66,
+"line": 0
+},
+{
+"text": "video",
+"start": 1.861,
+"end": 2.081,
+"line": 0
+},
+{
+"text": "pasal",
+"start": 2.141,
+"end": 2.401,
+"line": 0
+},
+{
+"text": "5",
+"start": 2.441,
+"end": 2.601,
+"line": 0
+},
+{
+"text": "fakta",
+"start": 2.681,
+"end": 2.921,
+"line": 0
+},
+{
+"text": "Saga",
+"start": 2.981,
+"end": 3.221,
+"line": 0
+},
+{
+"text": "MC3.",
+"start": 3.301,
+"end": 3.681,
+"line": 0
+},
+{
+"text": "Kali",
+"start": 3.921,
+"end": 4.121,
+"line": 1
+},
+{
+"text": "ni,",
+"start": 4.181,
+"end": 4.261,
+"line": 1
+},
+{
+"text": "ada",
+"start": 4.561,
+"end": 4.741,
+"line": 1
+},
+{
+"text": "lagi",
+"start": 4.801,
+"end": 4.961,
+"line": 1
+},
+{
+"text": "5",
+"start": 4.981,
+"end": 5.142,
+"line": 1
+},
+{
+"text": "fakta",
+"start": 5.202,
+"end": 5.422,
+"line": 1
+},
+{
+"text": "dan",
+"start": 5.462,
+"end": 5.582,
+"line": 1
+},
+{
+"text": "nombor",
+"start": 5.622,
+"end": 5.882,
+"line": 1
+},
+{
+"text": "5",
+"start": 5.902,
+"end": 6.122,
+"line": 1
+},
+{
+"text": "tu",
+"start": 6.202,
+"end": 6.302,
+"line": 1
+},
+{
+"text": "paling",
+"start": 6.442,
+"end": 6.822,
+"line": 1
+},
+{
+"text": "ramai",
+"start": 6.882,
+"end": 7.102,
+"line": 1
+},
+{
+"text": "yang",
+"start": 7.142,
+"end": 7.302,
+"line": 1
+},
+{
+"text": "tak",
+"start": 7.322,
+"end": 7.422,
+"line": 1
+},
+{
+"text": "tahu.",
+"start": 7.462,
+"end": 7.622,
+"line": 1
+},
+{
+"text": "Satu,",
+"start": 7.762,
+"end": 8.042,
+"line": 2
+},
+{
+"text": "Saga",
+"start": 8.302,
+"end": 8.563,
+"line": 2
+},
+{
+"text": "MC3",
+"start": 8.643,
+"end": 9.003,
+"line": 2
+},
+{
+"text": "guna",
+"start": 9.063,
+"end": 9.223,
+"line": 2
+},
+{
+"text": "enjin",
+"start": 9.323,
+"end": 9.543,
+"line": 2
+},
+{
+"text": "baru,",
+"start": 9.563,
+"end": 9.783,
+"line": 2
+},
+{
+"text": "1.5",
+"start": 10.023,
+"end": 11.403,
+"line": 2
+},
+{
+"text": "i-GT,",
+"start": 11.403,
+"end": 11.904,
+"line": 2
+},
+{
+"text": "menjanakan",
+"start": 12.184,
+"end": 12.784,
+"line": 2
+},
+{
+"text": "118",
+"start": 12.864,
+"end": 13.684,
+"line": 2
+},
+{
+"text": "hp.",
+"start": 13.764,
+"end": 14.164,
+"line": 2
+},
+{
+"text": "Kedua,",
+"start": 14.344,
+"end": 14.644,
+"line": 3
+},
+{
+"text": "dia",
+"start": 14.944,
+"end": 15.064,
+"line": 3
+},
+{
+"text": "dibina",
+"start": 15.145,
+"end": 15.485,
+"line": 3
+},
+{
+"text": "atas",
+"start": 15.605,
+"end": 15.845,
+"line": 3
+},
+{
+"text": "platform",
+"start": 15.885,
+"end": 16.285,
+"line": 3
+},
+{
+"text": "AMA,",
+"start": 16.465,
+"end": 16.925,
+"line": 3
+},
+{
+"text": "platform",
+"start": 17.145,
+"end": 17.485,
+"line": 3
+},
+{
+"text": "Proton",
+"start": 17.525,
+"end": 17.785,
+"line": 3
+},
+{
+"text": "sendiri.",
+"start": 17.785,
+"end": 18.045,
+"line": 3
+},
+{
+"text": "Tiga,",
+"start": 18.285,
+"end": 18.566,
+"line": 4
+},
+{
+"text": "Saga",
+"start": 18.846,
+"end": 19.086,
+"line": 4
+},
+{
+"text": "ni",
+"start": 19.186,
+"end": 19.246,
+"line": 4
+},
+{
+"text": "ada",
+"start": 19.306,
+"end": 19.426,
+"line": 4
+},
+{
+"text": "3",
+"start": 19.486,
+"end": 19.686,
+"line": 4
+},
+{
+"text": "varian,",
+"start": 19.746,
+"end": 20.066,
+"line": 4
+},
+{
+"text": "Standard,",
+"start": 20.126,
+"end": 20.546,
+"line": 4
+},
+{
+"text": "Executive,",
+"start": 20.706,
+"end": 21.246,
+"line": 4
+},
+{
+"text": "guna",
+"start": 21.446,
+"end": 21.646,
+"line": 4
+},
+{
+"text": "gear",
+"start": 21.746,
+"end": 21.887,
+"line": 4
+},
+{
+"text": "4AT,",
+"start": 21.967,
+"end": 22.347,
+"line": 4
+},
+{
+"text": "Premium,",
+"start": 22.587,
+"end": 22.947,
+"line": 4
+},
+{
+"text": "guna",
+"start": 23.207,
+"end": 23.407,
+"line": 4
+},
+{
+"text": "CVT.",
+"start": 23.467,
+"end": 23.827,
+"line": 4
+},
+{
+"text": "Keempat,",
+"start": 24.007,
+"end": 24.507,
+"line": 5
+},
+{
+"text": "waranti",
+"start": 24.607,
+"end": 24.967,
+"line": 5
+},
+{
+"text": "dia",
+"start": 25.067,
+"end": 25.167,
+"line": 5
+},
+{
+"text": "5",
+"start": 25.248,
+"end": 25.428,
+"line": 5
+},
+{
+"text": "tahun",
+"start": 25.508,
+"end": 25.868,
+"line": 5
+},
+{
+"text": "ataupun",
+"start": 26.048,
+"end": 26.488,
+"line": 5
+},
+{
+"text": "150,000",
+"start": 26.568,
+"end": 27.728,
+"line": 5
+},
+{
+"text": "km.",
+"start": 27.968,
+"end": 28.468,
+"line": 5
+},
+{
+"text": "Dan",
+"start": 28.649,
+"end": 28.769,
+"line": 6
+},
+{
+"text": "yang",
+"start": 28.829,
+"end": 28.989,
+"line": 6
+},
+{
+"text": "kelima,",
+"start": 29.049,
+"end": 29.369,
+"line": 6
+},
+{
+"text": "dia",
+"start": 29.529,
+"end": 29.629,
+"line": 6
+},
+{
+"text": "punya",
+"start": 29.689,
+"end": 29.869,
+"line": 6
+},
+{
+"text": "first",
+"start": 29.929,
+"end": 30.049,
+"line": 6
+},
+{
+"text": "service",
+"start": 30.089,
+"end": 30.409,
+"line": 6
+},
+{
+"text": "bukan",
+"start": 30.609,
+"end": 30.969,
+"line": 6
+},
+{
+"text": "1,000",
+"start": 31.049,
+"end": 31.349,
+"line": 6
+},
+{
+"text": "tapi",
+"start": 31.609,
+"end": 31.909,
+"line": 6
+},
+{
+"text": "10,000",
+"start": 32.15,
+"end": 32.81,
+"line": 6
+},
+{
+"text": "km",
+"start": 32.87,
+"end": 33.31,
+"line": 6
+},
+{
+"text": "yang",
+"start": 33.51,
+"end": 33.67,
+"line": 6
+},
+{
+"text": "pertama.",
+"start": 33.69,
+"end": 34.09,
+"line": 6
+},
+{
+"text": "Korang",
+"start": 34.27,
+"end": 34.51,
+"line": 7
+},
+{
+"text": "baru",
+"start": 34.53,
+"end": 34.69,
+"line": 7
+},
+{
+"text": "tahu",
+"start": 34.73,
+"end": 34.81,
+"line": 7
+},
+{
+"text": "yang",
+"start": 34.89,
+"end": 35.01,
+"line": 7
+},
+{
+"text": "nombor",
+"start": 35.03,
+"end": 35.21,
+"line": 7
+},
+{
+"text": "berapa?",
+"start": 35.23,
+"end": 35.511,
+"line": 7
+},
+{
+"text": "Cuba",
+"start": 35.751,
+"end": 35.951,
+"line": 7
+},
+{
+"text": "komen",
+"start": 36.011,
+"end": 36.251,
+"line": 7
+},
+{
+"text": "kat",
+"start": 36.291,
+"end": 36.391,
+"line": 7
+},
+{
+"text": "bawah.",
+"start": 36.411,
+"end": 36.651,
+"line": 7
+}
+]
