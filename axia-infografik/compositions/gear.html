@@ -1,0 +1,217 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #gr-card {
+      position: absolute;
+      left: 110px;
+      top: 478px;
+      width: 860px;
+      height: 700px;
+    }
+    #gr-top {
+      position: absolute;
+      left: 44px;
+      top: 40px;
+      width: 772px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    #gr-shift {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      border-radius: 40px;
+      background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%);
+      border: 2px solid rgba(212, 168, 86, 0.45);
+      flex: 0 0 auto;
+    }
+    .gr-l {
+      position: absolute;
+      left: 40px;
+      width: 60px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      color: #6f6a60;
+    }
+    #gr-lP { top: 30px; }
+    #gr-lR { top: 74px; }
+    #gr-lN { top: 118px; }
+    #gr-lD { top: 162px; }
+    #gr-rail {
+      position: absolute;
+      left: 130px;
+      top: 36px;
+      width: 14px;
+      height: 162px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    #gr-knob {
+      position: absolute;
+      left: 113px;
+      top: 26px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      box-shadow: 0 0 22px rgba(212, 168, 86, 0.6);
+    }
+    #gr-spec {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    #gr-auto {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.3em;
+      color: #8f8f98;
+    }
+    #gr-cvt {
+      font-size: 132px;
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+    }
+    #gr-vs {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    #gr-bukan {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: #ff6b7c;
+    }
+    #gr-4at {
+      position: relative;
+      padding: 8px 22px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 107, 124, 0.8);
+      background: rgba(255, 90, 110, 0.12);
+      font-size: 38px;
+      font-weight: 900;
+      color: #ffd2d8;
+    }
+    #gr-x {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      top: 50%;
+      height: 7px;
+      margin-top: -3px;
+      border-radius: 4px;
+      background: #ff5a6e;
+      transform: rotate(-12deg);
+      transform-origin: 0% 50%;
+    }
+    #gr-div {
+      position: absolute;
+      left: 44px;
+      top: 318px;
+      width: 772px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(212, 168, 86, 0), rgba(212, 168, 86, 0.5), rgba(212, 168, 86, 0));
+    }
+    #gr-chart {
+      position: absolute;
+      left: 44px;
+      top: 350px;
+      width: 772px;
+      height: 300px;
+    }
+    .gr-leg {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+  </style>
+  <div id="root" data-composition-id="gear" data-width="1080" data-height="1920">
+    <div class="fx-head" id="gr-head">
+      <div class="fx-num">01</div>
+      <div>
+        <div class="kicker">Fakta 1</div>
+        <div class="fx-title">Gear <span class="g-text">auto</span></div>
+      </div>
+    </div>
+
+    <div class="card card-gold" id="gr-card" data-layout-allow-overlap>
+      <div id="gr-top">
+        <div id="gr-shift">
+          <div class="gr-l" id="gr-lP">P</div>
+          <div class="gr-l" id="gr-lR">R</div>
+          <div class="gr-l" id="gr-lN">N</div>
+          <div class="gr-l" id="gr-lD">D</div>
+          <div id="gr-rail"></div>
+          <div id="gr-knob"></div>
+        </div>
+        <div id="gr-spec">
+          <div id="gr-auto">TRANSMISI</div>
+          <div id="gr-cvt" class="g-text">D-CVT</div>
+          <div id="gr-vs">
+            <span id="gr-bukan">BUKAN</span>
+            <span id="gr-4at">4AT<span id="gr-x"></span></span>
+          </div>
+        </div>
+      </div>
+      <div id="gr-div"></div>
+      <svg id="gr-chart" viewBox="0 0 772 300" data-layout-ignore>
+        <path d="M40 250 H 740" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+        <path d="M40 250 V 40" stroke="rgba(255,255,255,0.14)" stroke-width="2" />
+        <text x="740" y="282" text-anchor="end" fill="#6f6f78" font-size="20" font-weight="700" letter-spacing="3">KELAJUAN</text>
+        <text x="52" y="36" fill="#6f6f78" font-size="20" font-weight="700" letter-spacing="3">TARIKAN</text>
+        <path id="gr-step" d="M40 250 L 150 140 L 150 205 L 300 110 L 300 175 L 470 95 L 470 150 L 700 80" fill="none" stroke="#ff6b7c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" opacity="0.85" />
+        <path id="gr-smooth" d="M40 250 C 160 150, 330 110, 700 72" fill="none" stroke="url(#gr-grad)" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" />
+        <defs>
+          <linearGradient id="gr-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#9e7434" />
+            <stop offset="0.6" stop-color="#e0b766" />
+            <stop offset="1" stop-color="#f8e6b4" />
+          </linearGradient>
+        </defs>
+        <g id="gr-leg1"><rect x="420" y="196" width="26" height="8" rx="4" fill="#e0b766" /><text class="gr-leg" x="456" y="208" fill="#f3dca4">D-CVT · LANCAR</text></g>
+        <g id="gr-leg2"><rect x="420" y="226" width="26" height="8" rx="4" fill="#ff6b7c" /><text class="gr-leg" x="456" y="238" fill="#ffb3bd">4AT · BERSELA</text></g>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Satu .08, Axia .66, guna 1.14, gear 1.38, auto 1.58, D-CVT 2.08-2.78, bukan 3.04, 4AT 3.48-3.86
+      tl.fromTo("#gr-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.02);
+      tl.fromTo("#gr-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#gr-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+      tl.fromTo("#gr-shift", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 0.5);
+      tl.fromTo("#gr-auto", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.7);
+      // "gear auto" -> knob drops P -> D
+      tl.fromTo("#gr-knob", { y: 0 }, { y: 132, duration: 0.5, ease: "back.out(1.4)" }, 1.36);
+      tl.to("#gr-lD", { color: "#f3dca4", scale: 1.25, duration: 0.2, ease: "power2.out" }, 1.78);
+      tl.to("#gr-lP", { color: "#3d3a34", duration: 0.2 }, 1.5);
+      // "D-CVT"
+      tl.fromTo("#gr-cvt", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "0% 60%" }, 2.06);
+      tl.fromTo(["#gr-div", "#gr-chart"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.06 }, 2.1);
+      tl.fromTo("#gr-leg1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.3);
+      tl.to("#gr-smooth", { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, 2.25);
+      // "bukan 4AT"
+      tl.fromTo("#gr-vs", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 3.02);
+      tl.fromTo("#gr-leg2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.1);
+      tl.to("#gr-step", { strokeDashoffset: 0, duration: 0.6, ease: "none" }, 3.05);
+      tl.fromTo("#gr-x", { scaleX: 0 }, { scaleX: 1, duration: 0.16, ease: "power3.out" }, 3.5);
+      tl.fromTo("#gr-4at", { x: 0 }, { x: 6, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 3.52);
+      // slow push + exit
+      tl.fromTo("#gr-card", { scale: 1 }, { scale: 1.02, duration: 3.4, ease: "none", immediateRender: false }, 0.5);
+      tl.to(["#gr-head", "#gr-card"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 3.74);
+      window.__timelines["gear"] = tl;
+    })();
+  </script>
+</template>

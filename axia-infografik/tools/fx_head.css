@@ -1,0 +1,32 @@
+      /* numbered fact header (01-05) */
+      .fx-head {
+        position: absolute;
+        left: 110px;
+        top: 318px;
+        width: 860px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .fx-num {
+        width: 116px;
+        height: 116px;
+        border-radius: 28px;
+        background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+        box-shadow: 0 0 0 1px rgba(255, 240, 200, 0.5) inset, 0 14px 40px rgba(212, 168, 86, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 56px;
+        font-weight: 900;
+        color: #1b1407;
+        flex: 0 0 auto;
+      }
+      .fx-title {
+        margin-top: 6px;
+        font-size: 70px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.015em;
+      }

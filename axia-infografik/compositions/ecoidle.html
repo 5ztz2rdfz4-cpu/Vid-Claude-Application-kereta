@@ -1,0 +1,307 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #ei-card {
+      position: absolute;
+      left: 110px;
+      top: 478px;
+      width: 860px;
+      height: 700px;
+    }
+    #ei-top {
+      position: absolute;
+      left: 44px;
+      top: 40px;
+      width: 772px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    #ei-ico {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      border-radius: 36px;
+      background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%);
+      border: 2px solid rgba(212, 168, 86, 0.45);
+      flex: 0 0 auto;
+    }
+    #ei-ico svg {
+      position: absolute;
+      left: 25px;
+      top: 25px;
+      width: 140px;
+      height: 140px;
+    }
+    #ei-spec {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    #ei-name {
+      font-size: 92px;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+    #ei-var {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    #ei-varl {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #8f8f98;
+    }
+    .ei-pill {
+      padding: 6px 22px;
+      border-radius: 14px;
+      border: 2px solid rgba(212, 168, 86, 0.8);
+      background: rgba(212, 168, 86, 0.14);
+      font-size: 40px;
+      font-weight: 900;
+      color: #f3dca4;
+    }
+    #ei-div {
+      position: absolute;
+      left: 44px;
+      top: 270px;
+      width: 772px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(212, 168, 86, 0), rgba(212, 168, 86, 0.5), rgba(212, 168, 86, 0));
+    }
+    #ei-light {
+      position: absolute;
+      left: 74px;
+      top: 306px;
+      width: 132px;
+      height: 352px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, #1f1f24 0%, #111114 100%);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+    }
+    .ei-lamp {
+      position: absolute;
+      left: 21px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    #ei-r { top: 20px; }
+    #ei-a { top: 131px; }
+    #ei-g { top: 242px; }
+    .ei-on {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      opacity: 0;
+    }
+    #ei-r .ei-on {
+      background: radial-gradient(circle at 40% 35%, #ffb0b8 0%, #ff4d61 45%, #b3192c 100%);
+      box-shadow: 0 0 40px rgba(255, 77, 97, 0.85);
+    }
+    #ei-a .ei-on {
+      background: radial-gradient(circle at 40% 35%, #ffe7a8 0%, #ffb52e 45%, #b9761a 100%);
+      box-shadow: 0 0 36px rgba(255, 181, 46, 0.8);
+    }
+    #ei-g .ei-on {
+      background: radial-gradient(circle at 40% 35%, #b8ffd2 0%, #2fd47a 45%, #13834a 100%);
+      box-shadow: 0 0 36px rgba(47, 212, 122, 0.8);
+    }
+    #ei-panel {
+      position: absolute;
+      left: 250px;
+      top: 306px;
+      width: 566px;
+      height: 352px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1.5px solid rgba(255, 255, 255, 0.09);
+    }
+    #ei-plbl {
+      position: absolute;
+      left: 34px;
+      top: 30px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      color: #8f8f98;
+    }
+    #ei-stat {
+      position: absolute;
+      right: 30px;
+      top: 18px;
+      width: 220px;
+      height: 64px;
+    }
+    .ei-st {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+    #ei-on {
+      background: rgba(47, 212, 122, 0.14);
+      border: 2px solid rgba(47, 212, 122, 0.8);
+      color: #9ff0c4;
+    }
+    #ei-off {
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      color: #1b1407;
+      box-shadow: 0 0 30px rgba(212, 168, 86, 0.55);
+      opacity: 0;
+    }
+    .ei-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    #ei-rpm {
+      position: absolute;
+      left: 34px;
+      top: 128px;
+      width: 498px;
+      height: 110px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .ei-b {
+      flex: 1;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .ei-b.lit {
+      background: linear-gradient(180deg, #f8e6b4 0%, #e0b766 50%, #a87b36 100%);
+    }
+    #ei-rpml {
+      position: absolute;
+      left: 34px;
+      top: 250px;
+      width: 498px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #6f6f78;
+    }
+    #ei-note {
+      position: absolute;
+      left: 34px;
+      top: 296px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f3dca4;
+    }
+  </style>
+  <div id="root" data-composition-id="ecoidle" data-width="1080" data-height="1920">
+    <div class="fx-head" id="ei-head">
+      <div class="fx-num">03</div>
+      <div>
+        <div class="kicker">Fakta 3</div>
+        <div class="fx-title">Enjin <span class="g-text">auto stop</span></div>
+      </div>
+    </div>
+
+    <div class="card card-gold" id="ei-card" data-layout-allow-overlap>
+      <div id="ei-top">
+        <div id="ei-ico">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#f3dca4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <g id="ei-arrow"><path d="M50 18A22 22 0 1 0 54 34" /><path d="M50 8v10H40" /></g>
+            <path d="M23 43l9-22 9 22M26.5 35h11" />
+          </svg>
+        </div>
+        <div id="ei-spec">
+          <div id="ei-var">
+            <span id="ei-varl">VARIAN</span>
+            <span class="ei-pill" id="ei-se">SE</span>
+            <span class="ei-pill" id="ei-av">AV</span>
+          </div>
+          <div id="ei-name" class="g-text">ECO IDLE</div>
+        </div>
+      </div>
+      <div id="ei-div"></div>
+
+      <div id="ei-light">
+        <div class="ei-lamp" id="ei-r"><div class="ei-on"></div></div>
+        <div class="ei-lamp" id="ei-a"><div class="ei-on"></div></div>
+        <div class="ei-lamp" id="ei-g"><div class="ei-on"></div></div>
+      </div>
+
+      <div id="ei-panel">
+        <div id="ei-plbl">ENJIN</div>
+        <div id="ei-stat">
+          <div class="ei-st" id="ei-on"><span class="ei-dot"></span>HIDUP</div>
+          <div class="ei-st" id="ei-off">AUTO OFF</div>
+        </div>
+        <div id="ei-rpm">
+          <div class="ei-b lit" style="height: 20%"></div>
+          <div class="ei-b lit" style="height: 28%"></div>
+          <div class="ei-b lit" id="ei-b2" style="height: 36%"></div>
+          <div class="ei-b" style="height: 44%"></div>
+          <div class="ei-b" style="height: 52%"></div>
+          <div class="ei-b" style="height: 60%"></div>
+          <div class="ei-b" style="height: 68%"></div>
+          <div class="ei-b" style="height: 76%"></div>
+          <div class="ei-b" style="height: 88%"></div>
+          <div class="ei-b" style="height: 100%"></div>
+        </div>
+        <div id="ei-rpml"><span>RPM</span><span>0</span></div>
+        <div id="ei-note">Lampu merah &rarr; enjin rehat</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Ketiga .08, untuk .74, varian 1.10, SE 1.44, AV 2.00, dah 2.48, eco 2.96, idle 3.22-3.54,
+      //       Bila 3.70, berhenti 3.94, traffic 4.50, light 4.76, enjin 5.14, mati 5.62, sendiri 5.86-6.12
+      tl.fromTo("#ei-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.02);
+      tl.fromTo("#ei-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#ei-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+      tl.fromTo("#ei-ico", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 0.5);
+      // "varian SE dan AV"
+      tl.fromTo("#ei-varl", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.06);
+      tl.fromTo("#ei-se", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 1.42);
+      tl.fromTo("#ei-av", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 1.98);
+      // "eco idle"
+      tl.fromTo("#ei-name", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "0% 60%" }, 2.94);
+      tl.fromTo("#ei-arrow path", { strokeDasharray: 140, strokeDashoffset: 140 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.25 }, 2.94);
+      // "Bila berhenti dekat traffic light"
+      tl.fromTo(["#ei-div", "#ei-light", "#ei-panel"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.06 }, 3.5);
+      tl.fromTo("#ei-g .ei-on", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 3.66);
+      tl.to("#ei-g .ei-on", { opacity: 0, duration: 0.12 }, 3.98);
+      tl.fromTo("#ei-a .ei-on", { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, 3.98);
+      tl.to("#ei-a .ei-on", { opacity: 0, duration: 0.12 }, 4.46);
+      tl.fromTo("#ei-r .ei-on", { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, 4.46);
+      tl.fromTo("#ei-r", { scale: 1 }, { scale: 1.1, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 4.5);
+      // idle rpm flicker while engine runs
+      tl.fromTo("#ei-b2", { opacity: 1 }, { opacity: 0.45, duration: 0.11, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, 3.7);
+      // "enjin akan mati sendiri"
+      tl.fromTo("#ei-stat", { scale: 1 }, { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 5.12);
+      tl.to(".ei-b.lit", { opacity: 0.12, duration: 0.3, ease: "power2.in", stagger: { each: 0.06, from: "end" } }, 5.6);
+      tl.to("#ei-on", { opacity: 0, scale: 0.8, duration: 0.14, ease: "power2.in" }, 5.6);
+      tl.fromTo("#ei-off", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(2)" }, 5.7);
+      tl.fromTo("#ei-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.5);
+      // slow push + exit
+      tl.fromTo("#ei-card", { scale: 1 }, { scale: 1.02, duration: 5.6, ease: "none", immediateRender: false }, 0.5);
+      tl.to(["#ei-head", "#ei-card"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 5.96);
+      window.__timelines["ecoidle"] = tl;
+    })();
+  </script>
+</template>

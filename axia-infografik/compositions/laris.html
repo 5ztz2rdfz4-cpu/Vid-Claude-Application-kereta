@@ -1,0 +1,196 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #lr-card {
+      position: absolute;
+      left: 110px;
+      top: 478px;
+      width: 860px;
+      height: 700px;
+    }
+    #lr-chip {
+      position: absolute;
+      left: 44px;
+      top: 36px;
+      white-space: nowrap;
+    }
+    #lr-chip svg {
+      width: 30px;
+      height: 30px;
+    }
+    .lr-row {
+      position: absolute;
+      left: 44px;
+      width: 772px;
+      height: 158px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1.5px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 0 26px;
+    }
+    #lr-r1 { top: 120px; }
+    #lr-r2 { top: 298px; }
+    #lr-r3 { top: 476px; }
+    .lr-rank {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #1d1d22 0%, #141417 100%);
+      border: 2px solid rgba(212, 168, 86, 0.5);
+      color: #f3dca4;
+      flex: 0 0 auto;
+    }
+    .lr-mys {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .lr-blob {
+      width: 170px;
+      height: 96px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.5);
+      flex: 0 0 auto;
+    }
+    .lr-bars {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lr-bar {
+      height: 22px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    #lr-r3 {
+      background: linear-gradient(90deg, rgba(212, 168, 86, 0.2), rgba(212, 168, 86, 0.06));
+      border-color: rgba(212, 168, 86, 0.75);
+    }
+    #lr-r3 .lr-rank {
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      border-color: #f3dca4;
+      color: #1b1407;
+    }
+    #lr-thumb {
+      position: relative;
+      width: 200px;
+      height: 112px;
+      flex: 0 0 auto;
+    }
+    #lr-thumb img.cut {
+      left: 8%;
+      width: 84%;
+      bottom: 9%;
+    }
+    #lr-name {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #lr-brand {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #8f8f98;
+    }
+    #lr-model {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    #lr-badge {
+      position: absolute;
+      right: -14px;
+      top: -22px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: #ff5a6e;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(255, 90, 110, 0.4);
+    }
+  </style>
+  <div id="root" data-composition-id="laris" data-width="1080" data-height="1920">
+    <div class="fx-head" id="lr-head">
+      <div class="fx-num">05</div>
+      <div>
+        <div class="kicker">Fakta 5</div>
+        <div class="fx-title">Paling <span class="g-text">laris</span></div>
+      </div>
+    </div>
+
+    <div class="card card-gold" id="lr-card" data-layout-allow-overlap>
+      <div class="chip" id="lr-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+        Malaysia · sehingga Okt 2026
+      </div>
+      <div class="lr-row" id="lr-r1">
+        <div class="lr-rank">1</div>
+        <div class="lr-mys"><div class="lr-blob" id="lr-q1">?</div><div class="lr-bars"><div class="lr-bar" style="width: 92%"></div><div class="lr-bar" style="width: 58%"></div></div></div>
+      </div>
+      <div class="lr-row" id="lr-r2">
+        <div class="lr-rank">2</div>
+        <div class="lr-mys"><div class="lr-blob">?</div><div class="lr-bars"><div class="lr-bar" style="width: 80%"></div><div class="lr-bar" style="width: 50%"></div></div></div>
+      </div>
+      <div class="lr-row" id="lr-r3">
+        <div class="lr-rank">3</div>
+        <div class="studio" id="lr-thumb"><img class="cut" src="assets/cars/axia.png" alt="Perodua Axia" /></div>
+        <div id="lr-name">
+          <div id="lr-brand">PERODUA</div>
+          <div id="lr-model" class="g-text">AXIA</div>
+        </div>
+        <div id="lr-badge">TOP 3 PALING LARIS</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: yang .07, nombor .27, 5 .55-.75, sehingga .98, Oktober 1.41-1.80, Axia 1.96, adalah 2.39,
+      //       kereta 2.77, ketiga 3.25-3.59, paling 3.73, laris 4.11-4.34, Malaysia 4.51-4.85, tahun 5.27-5.53
+      tl.fromTo("#lr-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.02);
+      tl.fromTo("#lr-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#lr-head .fx-num", { scale: 1 }, { scale: 1.12, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 0.55);
+      tl.fromTo("#lr-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+      // "sehingga Oktober"
+      tl.fromTo("#lr-chip", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.96);
+      // leaderboard rows
+      tl.fromTo(["#lr-r1", "#lr-r2"], { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out", stagger: 0.1 }, 1.7);
+      tl.fromTo("#lr-r3", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, 1.94);
+      // "ketiga" -> rank 3 punch
+      tl.fromTo("#lr-r3 .lr-rank", { scale: 1 }, { scale: 1.18, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.24);
+      tl.fromTo("#lr-r3", { scale: 1 }, { scale: 1.03, duration: 0.3, ease: "back.out(2)", immediateRender: false }, 3.24);
+      // "paling laris"
+      tl.fromTo("#lr-badge", { opacity: 0, scale: 2, rotation: 10 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }, 4.08);
+      // hint for the CTA: who is number 1?
+      tl.fromTo("#lr-q1", { scale: 1, color: "rgba(255,255,255,0.5)" }, { scale: 1.14, color: "#f0cf8a", duration: 0.18, yoyo: true, repeat: 3, ease: "power2.inOut", immediateRender: false }, 4.9);
+      tl.fromTo("#lr-r1", { borderColor: "rgba(255,255,255,0.09)" }, { borderColor: "rgba(212,168,86,0.7)", duration: 0.3, immediateRender: false }, 4.9);
+      // slow push + exit
+      tl.fromTo("#lr-card", { scale: 1 }, { scale: 1.02, duration: 5.0, ease: "none", immediateRender: false }, 0.5);
+      tl.to(["#lr-head", "#lr-card"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 5.42);
+      window.__timelines["laris"] = tl;
+    })();
+  </script>
+</template>

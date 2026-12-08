@@ -1,0 +1,240 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #jm-card {
+      position: absolute;
+      left: 110px;
+      top: 478px;
+      width: 860px;
+      height: 700px;
+    }
+    #jm-stamp {
+      position: absolute;
+      left: 44px;
+      top: 40px;
+      white-space: nowrap;
+    }
+    #jm-stamp svg {
+      width: 30px;
+      height: 30px;
+    }
+    #jm-top {
+      position: absolute;
+      left: 44px;
+      top: 128px;
+      width: 772px;
+      height: 230px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    #jm-ico {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 38px;
+      background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%);
+      border: 2px solid rgba(212, 168, 86, 0.45);
+      flex: 0 0 auto;
+    }
+    #jm-ico svg {
+      position: absolute;
+      left: 30px;
+      top: 30px;
+      width: 140px;
+      height: 140px;
+    }
+    #jm-read {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    #jm-lbl {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.26em;
+      color: #8f8f98;
+    }
+    #jm-numrow {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    #jm-val {
+      font-size: 156px;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    #jm-unit {
+      font-size: 50px;
+      font-weight: 900;
+      color: #f3dca4;
+    }
+    #jm-div {
+      position: absolute;
+      left: 44px;
+      top: 388px;
+      width: 772px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(212, 168, 86, 0), rgba(212, 168, 86, 0.5), rgba(212, 168, 86, 0));
+    }
+    #jm-route {
+      position: absolute;
+      left: 44px;
+      top: 420px;
+      width: 772px;
+      height: 240px;
+    }
+    #jm-drop {
+      position: absolute;
+      left: 0;
+      top: 40px;
+      width: 120px;
+      text-align: center;
+    }
+    #jm-drop svg {
+      width: 74px;
+      height: 92px;
+    }
+    #jm-dropl {
+      margin-top: 6px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #f3dca4;
+    }
+    #jm-track {
+      position: absolute;
+      left: 150px;
+      top: 104px;
+      width: 590px;
+      height: 14px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    #jm-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 590px;
+      height: 14px;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #9e7434, #e0b766 60%, #f8e6b4);
+      transform-origin: 0% 50%;
+    }
+    #jm-car {
+      position: absolute;
+      left: 122px;
+      top: 50px;
+      width: 64px;
+      height: 40px;
+    }
+    .jm-tick {
+      position: absolute;
+      top: 132px;
+      width: 80px;
+      margin-left: -40px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #6f6f78;
+    }
+    #jm-pin {
+      position: absolute;
+      left: 640px;
+      top: 150px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      color: #1b1407;
+      font-size: 30px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 0 26px rgba(212, 168, 86, 0.5);
+    }
+  </style>
+  <div id="root" data-composition-id="jimat" data-width="1080" data-height="1920">
+    <div class="fx-head" id="jm-head">
+      <div class="fx-num">04</div>
+      <div>
+        <div class="kicker">Fakta 4</div>
+        <div class="fx-title">Jimat <span class="g-text">minyak</span></div>
+      </div>
+    </div>
+
+    <div class="card card-gold" id="jm-card" data-layout-allow-overlap>
+      <div class="chip" id="jm-stamp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.3-7.5 10-4.3-1.7-7.5-5.4-7.5-10v-6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+        Angka rasmi Perodua
+      </div>
+      <div id="jm-top">
+        <div id="jm-ico">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#f3dca4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path class="jm-d" d="M12 56V12a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v44M8 56h34" />
+            <path class="jm-d" d="M17 16h16v12H17z" />
+            <path class="jm-d" d="M38 24h5a4 4 0 0 1 4 4v16a3 3 0 0 0 6 0V22l-7-7" />
+          </svg>
+        </div>
+        <div id="jm-read">
+          <div id="jm-lbl">SEHINGGA</div>
+          <div id="jm-numrow">
+            <span id="jm-val" class="g-text">0.0</span>
+            <span id="jm-unit">km/L</span>
+          </div>
+        </div>
+      </div>
+      <div id="jm-div"></div>
+      <div id="jm-route">
+        <div id="jm-drop">
+          <svg viewBox="0 0 40 50"><path d="M20 3C20 3 5 21 5 31a15 15 0 0 0 30 0C35 21 20 3 20 3z" fill="rgba(212,168,86,0.2)" stroke="#e0b766" stroke-width="2.6" /><path d="M13 33a7 7 0 0 0 7 7" fill="none" stroke="#f3dca4" stroke-width="2.6" stroke-linecap="round" /></svg>
+          <div id="jm-dropl">1 LITER</div>
+        </div>
+        <div id="jm-track"><div id="jm-fill"></div></div>
+        <svg id="jm-car" viewBox="0 0 64 40" fill="none" stroke="#f3dca4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 28V21l7-9h26l11 9h6a3 3 0 0 1 3 3v4" /><circle cx="18" cy="30" r="5" fill="#141417" /><circle cx="46" cy="30" r="5" fill="#141417" /><path d="M23 30h18" /></svg>
+        <div class="jm-tick" style="left: 150px">0</div>
+        <div class="jm-tick" style="left: 365px">10</div>
+        <div class="jm-tick" style="left: 580px">20</div>
+        <div id="jm-pin">27.4 km</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: keempat .08, mengikut .66, angka 1.06, rasmi 1.32, Perodua 1.58-1.88, untuk 2.04, fuel 2.34,
+      //       consumption 2.50, boleh 3.10, sampai 3.34, 27.4 3.82-4.98, km 5.04, seliter 5.54-5.97
+      tl.fromTo("#jm-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.02);
+      tl.fromTo("#jm-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#jm-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+      // "angka rasmi Perodua" -> stamp
+      tl.fromTo("#jm-stamp", { opacity: 0, scale: 1.8, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)", transformOrigin: "0% 50%" }, 1.3);
+      // "fuel consumption" -> pump draws
+      tl.fromTo("#jm-ico", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 2.0);
+      tl.fromTo(".jm-d", { strokeDasharray: 200, strokeDashoffset: 200 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut", stagger: 0.1 }, 2.1);
+      tl.fromTo("#jm-read", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 2.4);
+      tl.fromTo(["#jm-div", "#jm-route"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.06 }, 3.0);
+      tl.set("#jm-fill", { scaleX: 0 }, 0);
+      tl.set("#jm-pin", { opacity: 0 }, 0);
+      // "27.4" -> counter + car drives along the track
+      const c = { v: 0 };
+      tl.to(c, { v: 27.4, duration: 1.15, ease: "power2.out", onUpdate: () => {
+        const el = document.querySelector('[data-composition-id="jimat"] #jm-val');
+        if (el) el.textContent = c.v.toFixed(1);
+      } }, 3.82);
+      tl.to("#jm-fill", { scaleX: 1, duration: 1.15, ease: "power2.out" }, 3.82);
+      tl.fromTo("#jm-car", { x: 0 }, { x: 590, duration: 1.15, ease: "power2.out" }, 3.82);
+      tl.fromTo("#jm-val", { scale: 1 }, { scale: 1.1, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false, transformOrigin: "0% 60%" }, 4.98);
+      tl.fromTo("#jm-pin", { opacity: 0, y: 16, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2.2)", immediateRender: false }, 5.02);
+      tl.fromTo("#jm-unit", { scale: 1 }, { scale: 1.15, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 5.54);
+      // slow push + exit
+      tl.fromTo("#jm-card", { scale: 1 }, { scale: 1.02, duration: 5.4, ease: "none", immediateRender: false }, 0.5);
+      tl.to(["#jm-head", "#jm-card"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 5.82);
+      window.__timelines["jimat"] = tl;
+    })();
+  </script>
+</template>
