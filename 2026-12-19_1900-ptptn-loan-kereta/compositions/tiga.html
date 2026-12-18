@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tg-head { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; }
+    #tg-h { margin-top: 12px; font-size: 86px; font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; }
+    #tg-card { position: absolute; left: 110px; top: 560px; width: 860px; height: 560px; }
+    #tg-bank { position: absolute; left: 330px; top: 50px; width: 200px; height: 200px; border-radius: 40px; background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%); border: 2px solid rgba(212,168,86,0.45); display: flex; align-items: center; justify-content: center; }
+    #tg-bank svg { width: 120px; height: 120px; stroke: #f3dca4; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #tg-nums { position: absolute; left: 110px; top: 320px; width: 640px; height: 130px; display: flex; justify-content: space-between; }
+    .tg-n { width: 160px; height: 130px; border-radius: 26px; display: flex; align-items: center; justify-content: center; font-size: 70px; font-weight: 900; background: linear-gradient(180deg, #1d1d22 0%, #141417 100%); border: 2px solid rgba(212,168,86,0.55); color: #f3dca4; }
+    #tg-n3 { background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%); border-color: #f3dca4; color: #1b1407; box-shadow: 0 0 40px rgba(212,168,86,0.6); }
+    #tg-tip { position: absolute; right: 60px; top: 236px; padding: 12px 26px; border-radius: 16px; background: #ff5a6e; color: #fff; font-size: 30px; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap; box-shadow: 0 12px 30px rgba(255,90,110,0.35); z-index: 4; }
+    #tg-tip::after { content: ""; position: absolute; right: 60px; bottom: -14px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 16px solid #ff5a6e; }
+  </style>
+  <div id="root" data-composition-id="tiga" data-width="1080" data-height="1920">
+    <div id="tg-head">
+      <div class="kicker">Tapi bank tengok</div>
+      <div id="tg-h"><span class="g-text">3 BENDA</span> NI</div>
+    </div>
+    <div class="card card-gold" id="tg-card" data-layout-allow-overlap>
+      <div id="tg-bank"><svg viewBox="0 0 64 64"><path d="M6 56h52" /><path d="M10 50h44" /><path d="M14 50V28M26 50V28M38 50V28M50 50V28" /><path d="M6 24l26-14 26 14z" /></svg></div>
+      <div id="tg-nums"><div class="tg-n" id="tg-n1">1</div><div class="tg-n" id="tg-n2">2</div><div class="tg-n" id="tg-n3">3</div></div>
+      <div id="tg-tip">RAMAI TAK TAHU!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local cues: Tapi .02, 3 .70, bank 1.40, nombor 3 1.96-2.26, ramai tak tahu 2.56-3.08
+      tl.fromTo("#tg-head > *", { opacity: 0, y: 30, scale: 1.1 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out", stagger: 0.1 }, 0.02);
+      tl.fromTo("#tg-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.25);
+      tl.fromTo("#tg-bank", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 1.35);
+      tl.fromTo(".tg-n", { opacity: 0, y: 30, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2)", stagger: 0.12 }, 0.65);
+      tl.to(["#tg-n1", "#tg-n2"], { opacity: 0.45, duration: 0.25 }, 1.95);
+      tl.fromTo("#tg-n3", { scale: 1, y: 0 }, { scale: 1.16, y: -8, duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, 2.2);
+      tl.fromTo("#tg-tip", { opacity: 0, y: 20, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(2)", transformOrigin: "85% 100%" }, 2.45);
+      tl.to(["#tg-head", "#tg-card"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 3.0);
+      /*REMAP*/(function(tl,S0,S1,K){function F(t){if(t<=K[0][0])return K[0][1]+(t-K[0][0]);for(var i=1;i<K.length;i++){if(t<=K[i][0]){var a=K[i-1],b=K[i];return a[1]+(b[1]-a[1])*(t-a[0])/((b[0]-a[0])||1);}}var z=K[K.length-1];return z[1]+(t-z[0]);}
+tl.getChildren(false,true,true).forEach(function(c){var st=c.startTime(),d=c.duration(),ns=Math.max(0,F(S0+st)-S1);if(d>1.0){var ne=F(S0+st+d)-S1;if(ne-ns>0.3)c.duration(ne-ns);}c.startTime(ns);});})(tl,2.98,4.875,[[0.0, 0.0], [0.18, 0.32], [0.34, 0.64], [0.46, 0.921], [1.28, 2.481], [1.4, 2.581], [1.581, 2.822], [1.601, 2.842], [1.721, 2.982], [1.761, 3.062], [2.061, 3.442], [2.121, 3.542], [2.281, 3.702], [2.481, 4.002], [2.801, 4.463], [3.001, 4.923], [3.241, 5.343], [3.421, 5.583], [3.581, 5.823], [3.681, 5.923], [3.921, 6.204], [4.001, 6.304], [4.201, 6.604], [4.382, 6.764], [4.562, 6.944], [4.602, 7.004], [4.882, 7.324], [4.942, 7.664], [5.202, 7.965], [5.242, 8.005], [5.462, 8.305], [5.542, 8.585], [5.782, 8.925], [5.822, 8.985], [5.922, 9.105], [5.962, 9.165], [6.062, 9.385], [6.282, 9.886], [6.582, 10.266], [6.682, 10.526], [6.942, 10.926], [6.982, 11.026], [7.323, 11.527], [7.463, 11.987], [8.423, 13.428], [8.543, 13.568], [8.763, 13.868], [8.823, 13.948], [9.123, 14.288], [9.183, 14.368], [9.443, 14.668], [9.483, 14.748], [9.904, 15.309], [9.984, 15.409], [10.344, 15.769], [10.524, 15.909], [10.684, 16.109], [13.625, 16.629], [13.825, 16.87], [14.025, 17.27], [14.425, 17.75], [14.525, 17.93], [15.506, 19.671], [15.586, 19.871], [16.006, 20.312], [16.106, 20.412], [16.486, 20.872], [16.546, 20.992], [16.966, 21.732], [17.006, 21.832], [17.406, 22.393], [19.107, 22.873], [19.367, 23.233], [19.567, 23.693], [19.827, 23.994], [19.887, 24.114], [20.047, 24.294], [20.107, 24.394], [20.587, 25.074], [21.568, 25.514], [21.708, 25.675], [21.748, 25.775], [21.968, 26.075], [22.028, 26.135], [22.368, 26.515], [23.528, 26.575], [23.728, 26.815], [23.929, 27.335], [24.229, 27.616], [24.329, 27.716], [24.689, 28.136], [24.889, 28.616], [25.029, 28.756], [25.089, 28.836], [25.269, 29.036], [25.389, 29.177], [25.649, 29.437], [25.809, 29.557], [25.949, 29.657], [26.009, 29.697], [26.249, 29.937], [26.309, 29.997], [26.609, 30.297], [26.71, 30.357], [26.91, 30.577], [27.11, 31.038], [27.31, 31.258], [27.39, 31.358], [27.53, 31.518], [27.57, 31.558], [27.69, 31.678], [27.73, 31.738], [27.97, 31.998], [28.19, 32.358], [28.39, 32.518], [28.47, 32.578], [28.69, 32.739], [28.77, 32.819], [28.97, 32.979], [29.03, 33.039], [29.33, 33.259], [31.391, 33.439], [31.811, 33.819], [32.4, 34.27], [62.4, 64.27000000000001]]);/*ENDREMAP*/
+      window.__timelines["tiga"] = tl;
+    })();
+  </script>
+</template>

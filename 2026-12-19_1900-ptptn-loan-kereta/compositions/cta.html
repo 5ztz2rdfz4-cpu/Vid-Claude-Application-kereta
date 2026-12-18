@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ct-head { position: absolute; left: 0; top: 318px; width: 1080px; text-align: center; }
+    #ct-h { margin-top: 12px; font-size: 92px; font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; }
+    #ct-phone { position: absolute; left: 130px; top: 590px; width: 420px; height: 600px; border-radius: 52px; background: #0d0d10; border: 3px solid rgba(212,168,86,0.7); box-shadow: 0 0 0 8px #1b1b20, 0 30px 70px rgba(0,0,0,0.6), 0 0 50px rgba(212,168,86,0.2); overflow: hidden; }
+    #ct-notch { position: absolute; left: 150px; top: 14px; width: 120px; height: 26px; border-radius: 14px; background: #1b1b20; }
+    #ct-form { position: absolute; left: 30px; top: 64px; width: 360px; }
+    #ct-ft { font-size: 20px; font-weight: 800; letter-spacing: 0.22em; color: #d4a856; }
+    #ct-fh { margin-top: 6px; font-size: 38px; font-weight: 900; line-height: 1.05; }
+    .ct-f { margin-top: 18px; height: 74px; border-radius: 16px; background: #18181c; border: 1.5px solid rgba(255,255,255,0.12); padding: 10px 18px; }
+    .ct-f .l { font-size: 17px; font-weight: 700; letter-spacing: 0.12em; color: #8f8f98; }
+    .ct-f .v { margin-top: 4px; font-size: 26px; font-weight: 800; color: #fff; }
+    #ct-send { margin-top: 22px; height: 76px; border-radius: 18px; background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%); color: #1b1407; font-size: 30px; font-weight: 900; letter-spacing: 0.08em; display: flex; align-items: center; justify-content: center; }
+    #ct-perks { position: absolute; left: 590px; top: 620px; width: 380px; display: flex; flex-direction: column; gap: 22px; }
+    .ct-pk { height: 118px; display: flex; align-items: center; gap: 18px; padding: 0 20px; }
+    .ct-pk .t1 { font-size: 18px; font-weight: 800; letter-spacing: 0.22em; color: #8f8f98; }
+    .ct-pk .t2 { margin-top: 4px; font-size: 34px; font-weight: 900; color: #f3dca4; }
+    #ct-arrow { position: absolute; left: 640px; top: 1052px; width: 300px; height: 120px; }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ct-head">
+      <div class="kicker">Nak tahu layak kereta apa?</div>
+      <div id="ct-h">KLIK LINK<br /><span class="g-text">KAT BIO</span></div>
+    </div>
+    <div id="ct-phone" data-layout-allow-overlap>
+      <div id="ct-notch"></div>
+      <div id="ct-form">
+        <div id="ct-ft">SALAM AUTOMOBILE</div>
+        <div id="ct-fh">Semak kelayakan</div>
+        <div class="ct-f" id="ct-f1"><div class="l">GAJI BULANAN</div><div class="v">RM ____</div></div>
+        <div class="ct-f" id="ct-f2"><div class="l">MODEL IDAMAN</div><div class="v">Axia / Bezza / Saga</div></div>
+        <div class="ct-f" id="ct-f3"><div class="l">NO. WHATSAPP</div><div class="v">01_-_______</div></div>
+        <div id="ct-send">HANTAR</div>
+      </div>
+    </div>
+    <div id="ct-perks">
+      <div class="card card-gold ct-pk" id="ct-p1"><div class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></div><div><div class="t1">KOS</div><div class="t2">PERCUMA</div></div></div>
+      <div class="card card-gold ct-pk" id="ct-p2"><div class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></div><div><div class="t1">MASA</div><div class="t2">1 MINIT</div></div></div>
+      <div class="card card-gold ct-pk" id="ct-p3"><div class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></div><div><div class="t1">DAPAT</div><div class="t2">ANGGARAN</div></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const C = [2.2, 2.55, 3.4]; // [head, link, perks]
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ct-head .kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+      tl.fromTo("#ct-h", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, C[0]);
+      tl.fromTo("#ct-phone", { opacity: 0, y: 80, rotation: -4 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+      tl.fromTo(".ct-f", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out", stagger: 0.1 }, 0.6);
+      tl.fromTo("#ct-send", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.95);
+      tl.fromTo("#ct-h .g-text", { scale: 1 }, { scale: 1.08, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, C[1]);
+      tl.fromTo("#ct-send", { scale: 1 }, { scale: 1.06, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, C[1] + 0.3);
+      tl.fromTo(".ct-pk", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out", stagger: 0.22 }, C[2]);
+      /*REMAP*/(function(tl,S0,S1,K){function F(t){if(t<=K[0][0])return K[0][1]+(t-K[0][0]);for(var i=1;i<K.length;i++){if(t<=K[i][0]){var a=K[i-1],b=K[i];return a[1]+(b[1]-a[1])*(t-a[0])/((b[0]-a[0])||1);}}var z=K[K.length-1];return z[1]+(t-z[0]);}
+tl.getChildren(false,true,true).forEach(function(c){var st=c.startTime(),d=c.duration(),ns=Math.max(0,F(S0+st)-S1);if(d>1.0){var ne=F(S0+st+d)-S1;if(ne-ns>0.3)c.duration(ne-ns);}c.startTime(ns);});})(tl,24.82,28.450,[[0.0, 0.0], [0.18, 0.32], [0.34, 0.64], [0.46, 0.921], [1.28, 2.481], [1.4, 2.581], [1.581, 2.822], [1.601, 2.842], [1.721, 2.982], [1.761, 3.062], [2.061, 3.442], [2.121, 3.542], [2.281, 3.702], [2.481, 4.002], [2.801, 4.463], [3.001, 4.923], [3.241, 5.343], [3.421, 5.583], [3.581, 5.823], [3.681, 5.923], [3.921, 6.204], [4.001, 6.304], [4.201, 6.604], [4.382, 6.764], [4.562, 6.944], [4.602, 7.004], [4.882, 7.324], [4.942, 7.664], [5.202, 7.965], [5.242, 8.005], [5.462, 8.305], [5.542, 8.585], [5.782, 8.925], [5.822, 8.985], [5.922, 9.105], [5.962, 9.165], [6.062, 9.385], [6.282, 9.886], [6.582, 10.266], [6.682, 10.526], [6.942, 10.926], [6.982, 11.026], [7.323, 11.527], [7.463, 11.987], [8.423, 13.428], [8.543, 13.568], [8.763, 13.868], [8.823, 13.948], [9.123, 14.288], [9.183, 14.368], [9.443, 14.668], [9.483, 14.748], [9.904, 15.309], [9.984, 15.409], [10.344, 15.769], [10.524, 15.909], [10.684, 16.109], [13.625, 16.629], [13.825, 16.87], [14.025, 17.27], [14.425, 17.75], [14.525, 17.93], [15.506, 19.671], [15.586, 19.871], [16.006, 20.312], [16.106, 20.412], [16.486, 20.872], [16.546, 20.992], [16.966, 21.732], [17.006, 21.832], [17.406, 22.393], [19.107, 22.873], [19.367, 23.233], [19.567, 23.693], [19.827, 23.994], [19.887, 24.114], [20.047, 24.294], [20.107, 24.394], [20.587, 25.074], [21.568, 25.514], [21.708, 25.675], [21.748, 25.775], [21.968, 26.075], [22.028, 26.135], [22.368, 26.515], [23.528, 26.575], [23.728, 26.815], [23.929, 27.335], [24.229, 27.616], [24.329, 27.716], [24.689, 28.136], [24.889, 28.616], [25.029, 28.756], [25.089, 28.836], [25.269, 29.036], [25.389, 29.177], [25.649, 29.437], [25.809, 29.557], [25.949, 29.657], [26.009, 29.697], [26.249, 29.937], [26.309, 29.997], [26.609, 30.297], [26.71, 30.357], [26.91, 30.577], [27.11, 31.038], [27.31, 31.258], [27.39, 31.358], [27.53, 31.518], [27.57, 31.558], [27.69, 31.678], [27.73, 31.738], [27.97, 31.998], [28.19, 32.358], [28.39, 32.518], [28.47, 32.578], [28.69, 32.739], [28.77, 32.819], [28.97, 32.979], [29.03, 33.039], [29.33, 33.259], [31.391, 33.439], [31.811, 33.819], [32.4, 34.27], [62.4, 64.27000000000001]]);/*ENDREMAP*/
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>
