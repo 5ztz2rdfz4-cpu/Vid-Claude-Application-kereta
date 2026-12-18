@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hk-stack { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .hk-cw { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; }
+    .hk-chip { white-space: nowrap; }
+    .hk-chip svg { width: 30px; height: 30px; }
+    #hk-h { position: absolute; left: 0; top: 386px; width: 1080px; text-align: center; font-size: 88px; font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; }
+    #hk-h > span { display: block; }
+    #hk-car { position: absolute; left: 110px; top: 760px; width: 860px; height: 420px; }
+    #hk-nabil { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; z-index: 2; }
+    #hk-saga { position: absolute; right: -10px; bottom: 30px; width: 540px; height: auto; z-index: 1; }
+    #hk-tag { position: absolute; right: 26px; top: 26px; padding: 10px 20px; border-radius: 14px; background: #141417; color: #f3dca4; font-size: 28px; font-weight: 800; letter-spacing: 0.16em; z-index: 3; }
+    #hk-ok { position: absolute; left: 600px; top: 700px; padding: 18px 40px; border-radius: 26px; background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%); color: #1b1407; font-size: 76px; font-weight: 900; letter-spacing: -0.01em; box-shadow: 0 0 0 6px rgba(20,20,23,0.9), 0 0 60px rgba(212,168,86,0.6); z-index: 5; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stack" data-layout-allow-overlap>
+      <div class="hk-cw"><div class="chip hk-chip" id="hk-c1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" /><path d="M10 9.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9" /><circle cx="12" cy="14" r=".6" /></svg>
+        Soalan customer
+      </div></div>
+      <div id="hk-h">
+        <span>ADA <span class="g-text">PTPTN</span>,</span>
+        <span>BOLEH LOAN</span>
+        <span>KERETA?</span>
+      </div>
+      <div class="studio" id="hk-car">
+        <div id="hk-tag">NABIL AHNAF</div>
+        <img id="hk-saga" src="assets/cars/saga.png" alt="Proton Saga" />
+        <img id="hk-nabil" src="assets/cars/nabil_cut.png" alt="Nabil Ahnaf" />
+      </div>
+      <div id="hk-ok">BOLEH!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Ada .18, PTPTN .46, boleh 1.40, kereta 1.76, tak 2.12, Boleh! 2.48
+      tl.fromTo("#hk-h > span", { opacity: 0, y: 40, scale: 1.14 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out", stagger: 0.1 }, 0);
+      tl.fromTo("#hk-c1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.15);
+      tl.fromTo("#hk-car", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.25);
+      tl.fromTo("#hk-nabil", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.35);
+      tl.fromTo("#hk-saga", { opacity: 0, x: 300 }, { opacity: 1, x: 0, duration: 0.8, ease: "power3.out" }, 0.5);
+      tl.fromTo("#hk-tag", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.9);
+      tl.fromTo("#hk-h .g-text", { scale: 1 }, { scale: 1.1, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 0.5);
+      tl.fromTo("#hk-saga", { scale: 1 }, { scale: 1.06, duration: 2.4, ease: "none", immediateRender: false, transformOrigin: "50% 85%" }, 0.9);
+      tl.fromTo("#hk-ok", { opacity: 0, scale: 0.3, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.35, ease: "back.out(2.4)" }, 2.45);
+      tl.to("#hk-stack", { y: -70, opacity: 0, duration: 0.2, ease: "power2.in" }, 2.78);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #krismas-card { position: absolute; left: 110px; top: 478px; width: 860px; height: 700px; }
+    #krismas-cal { position: absolute; left: 60px; top: 56px; width: 740px; height: 330px; display: flex; justify-content: center; align-items: center; gap: 40px; }
+    .krismas-day { position: relative; width: 250px; height: 300px; border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, #1d1d22 0%, #141417 100%); border: 2px solid rgba(212,168,86,0.55); display: flex; flex-direction: column; align-items: center; }
+    .krismas-day .top { width: 100%; height: 70px; background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%); color: #1b1407; font-size: 28px; font-weight: 900; letter-spacing: 0.2em; display: flex; align-items: center; justify-content: center; }
+    .krismas-day .num { margin-top: 26px; font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+    #krismas-dash { font-size: 90px; font-weight: 900; color: #6f6f78; }
+    #krismas-div { position: absolute; left: 44px; top: 420px; width: 772px; height: 2px; background: linear-gradient(90deg, rgba(212,168,86,0), rgba(212,168,86,0.5), rgba(212,168,86,0)); }
+    #krismas-row { position: absolute; left: 60px; top: 456px; width: 740px; display: flex; align-items: center; gap: 26px; }
+    #krismas-row .t1 { font-size: 24px; font-weight: 800; letter-spacing: 0.24em; color: #8f8f98; }
+    #krismas-row .t2 { margin-top: 6px; font-size: 44px; font-weight: 900; }
+    #krismas-chip { position: absolute; left: 60px; top: 590px; }
+  </style>
+  <div id="root" data-composition-id="krismas" data-width="1080" data-height="1920">
+    <div class="fx-head" id="krismas-head">
+      <div class="fx-num">01</div>
+      <div>
+        <div class="kicker">Musim 1</div>
+        <div class="fx-title">Krismas <span class="g-text">2026</span></div>
+      </div>
+    </div>
+    <div class="card card-gold" id="krismas-card" data-layout-allow-overlap>
+      <div id="krismas-cal">
+        <div class="krismas-day" id="krismas-d1"><div class="top">DIS</div><div class="num g-text">23</div></div>
+        <div id="krismas-dash">&amp;</div>
+        <div class="krismas-day" id="krismas-d2"><div class="top">DIS</div><div class="num g-text">24</div></div>
+      </div>
+      <div id="krismas-div"></div>
+      <div id="krismas-row">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></div>
+        <div><div class="t1">MASA</div><div class="t2">12:00 pagi &ndash; 11:59 malam</div></div>
+      </div>
+      <div class="chip" id="krismas-chip">Sepanjang hari</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#krismas-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.02);
+      tl.fromTo("#krismas-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#krismas-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+      tl.fromTo("#krismas-d1", { opacity: 0, y: 50, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "back.out(1.8)" }, 1.45);
+      tl.fromTo("#krismas-dash", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.45 + 0.5);
+      tl.fromTo("#krismas-d2", { opacity: 0, y: 50, rotation: 6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "back.out(1.8)" }, 1.45 + 0.7);
+      tl.fromTo(["#krismas-div", "#krismas-row"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.06 }, 1.45 + 1.3);
+      tl.fromTo("#krismas-chip", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", transformOrigin: "0% 50%" }, 1.45 + 1.7);
+      tl.fromTo("#krismas-card", { scale: 1 }, { scale: 1.02, duration: 5.10 - 0.8, ease: "none", immediateRender: false }, 0.5);
+      tl.to(["#krismas-head", "#krismas-card"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 5.10 - 0.22);
+      window.__timelines["krismas"] = tl;
+    })();
+  </script>
+</template>

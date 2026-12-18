@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #rk-card { position: absolute; left: 110px; top: 478px; width: 860px; height: 700px; }
+    #rk-top { position: absolute; left: 44px; top: 40px; width: 772px; display: flex; align-items: center; gap: 24px; }
+    #rk-top .t1 { font-size: 24px; font-weight: 800; letter-spacing: 0.24em; color: #8f8f98; }
+    #rk-top .t2 { margin-top: 4px; font-size: 46px; font-weight: 900; }
+    #rk-div { position: absolute; left: 44px; top: 160px; width: 772px; height: 2px; background: linear-gradient(90deg, rgba(212,168,86,0), rgba(212,168,86,0.5), rgba(212,168,86,0)); }
+    #rk-row { position: absolute; left: 44px; top: 190px; width: 772px; height: 250px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1.5px solid rgba(212,168,86,0.45); padding: 24px 28px; }
+    #rk-row .l { font-size: 24px; font-weight: 800; letter-spacing: 0.2em; color: #8f8f98; }
+    #rk-row .n { margin-top: 6px; font-size: 44px; font-weight: 900; }
+    #rk-months { margin-top: 24px; display: flex; gap: 12px; }
+    .rk-m { width: 50px; height: 50px; border-radius: 12px; background: #1c1c21; border: 1.5px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; }
+    .rk-m svg { width: 30px; height: 30px; stroke: #1b1407; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    #rk-badge { position: absolute; left: 44px; top: 470px; width: 772px; height: 120px; border-radius: 22px; display: flex; align-items: center; gap: 22px; padding: 0 26px; background: rgba(212,168,86,0.1); border: 1.5px solid rgba(212,168,86,0.6); }
+    #rk-badge .t1 { font-size: 24px; font-weight: 800; letter-spacing: 0.22em; color: #c9a45e; }
+    #rk-badge .t2 { margin-top: 4px; font-size: 44px; font-weight: 900; color: #f3dca4; }
+    #rk-fol { position: absolute; left: 44px; top: 610px; padding: 12px 24px; border-radius: 999px; background: #1c1c21; border: 1.5px solid rgba(255,255,255,0.18); font-size: 30px; font-weight: 800; color: #fff; }
+    #rk-fol b { color: #f0cf8a; }
+  </style>
+  <div id="root" data-composition-id="rekod" data-width="1080" data-height="1920">
+    <div class="fx-head" id="rk-head">
+      <div class="fx-num">01</div>
+      <div>
+        <div class="kicker">Rekod bayaran</div>
+        <div class="fx-title">Laporan <span class="g-text">kredit</span></div>
+      </div>
+    </div>
+    <div class="card card-gold" id="rk-card" data-layout-allow-overlap>
+      <div id="rk-top">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z" /><path d="M9 9h6M9 13h6M9 17h4" /></svg></div>
+        <div><div class="t1">LAPORAN KREDIT</div><div class="t2">CCRIS kau</div></div>
+      </div>
+      <div id="rk-div"></div>
+      <div id="rk-row">
+        <div class="l">PINJAMAN PENDIDIKAN</div>
+        <div class="n">PTPTN</div>
+        <div id="rk-months"></div>
+      </div>
+      <div id="rk-badge">
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></div>
+        <div><div class="t1">BANK NAMPAK</div><div class="t2">Bertanggungjawab</div></div>
+      </div>
+      <div id="rk-fol"><b>+ Follow</b> untuk tips loan lain</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const wrap = document.querySelector('[data-composition-id="rekod"] #rk-months');
+      for (let i = 0; i < 12; i++) { const d = document.createElement("div"); d.className = "rk-m"; d.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>'; wrap.appendChild(d); }
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#rk-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.02);
+      tl.fromTo("#rk-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#rk-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+      tl.fromTo("#rk-top", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.5);
+      tl.fromTo(["#rk-div", "#rk-row"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.06 }, 1.2);
+      tl.fromTo("#rk-row .n", { scale: 1 }, { scale: 1.1, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false, transformOrigin: "0% 50%" }, 1.3);
+      tl.fromTo("#rk-top", { scale: 1 }, { scale: 1.04, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false, transformOrigin: "0% 50%" }, 3.3);
+      tl.fromTo("#rk-fol", { opacity: 0, y: 20, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.3);
+      tl.to("#rk-fol", { opacity: 0, y: -10, duration: 0.25 }, 4.4);
+      tl.to(".rk-m", { background: "linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%)", borderColor: "#f3dca4", duration: 0.12, stagger: 0.09 }, 4.7);
+      tl.to(".rk-m svg", { opacity: 1, duration: 0.12, stagger: 0.09 }, 4.72);
+      tl.fromTo("#rk-badge", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 6.4);
+      tl.fromTo("#rk-card", { scale: 1 }, { scale: 1.02, duration: 6.5, ease: "none", immediateRender: false }, 0.5);
+      tl.to(["#rk-head", "#rk-card"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 7.12);
+      window.__timelines["rekod"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #km-card { position: absolute; left: 110px; top: 478px; width: 860px; height: 700px; }
+    #km-lab { position: absolute; left: 44px; top: 40px; font-size: 24px; font-weight: 800; letter-spacing: 0.24em; color: #8f8f98; }
+    #km-gaji { position: absolute; left: 44px; top: 76px; font-size: 54px; font-weight: 900; }
+    #km-bar { position: absolute; left: 44px; top: 170px; width: 772px; height: 90px; border-radius: 20px; background: #1c1c21; border: 1.5px solid rgba(255,255,255,0.12); overflow: hidden; display: flex; }
+    .km-seg { height: 100%; transform-origin: 0% 50%; }
+    #km-s1 { width: 22%; background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%); }
+    #km-s2 { width: 12%; background: #ff6b7c; }
+    #km-s3 { width: 10%; background: #9e7434; }
+    .km-leg { position: absolute; left: 44px; width: 772px; height: 84px; display: flex; align-items: center; gap: 20px; padding: 0 22px; border-radius: 18px; background: rgba(255,255,255,0.03); border: 1.5px solid rgba(255,255,255,0.08); font-size: 36px; font-weight: 800; }
+    .km-leg i { width: 30px; height: 30px; border-radius: 8px; flex: 0 0 auto; }
+    #km-l1 { top: 290px; } #km-l2 { top: 390px; border-color: rgba(255,107,124,0.7); } #km-l3 { top: 490px; }
+    #km-mid { position: absolute; left: 44px; top: 604px; padding: 12px 24px; border-radius: 999px; background: rgba(212,168,86,0.12); border: 1.5px solid rgba(212,168,86,0.7); font-size: 30px; font-weight: 800; color: #f3dca4; }
+  </style>
+  <div id="root" data-composition-id="komitmen" data-width="1080" data-height="1920">
+    <div class="fx-head" id="km-head">
+      <div class="fx-num">02</div>
+      <div>
+        <div class="kicker">Komitmen bulanan</div>
+        <div class="fx-title">Macam <span class="g-text">hutang</span></div>
+      </div>
+    </div>
+    <div class="card card-gold" id="km-card" data-layout-allow-overlap>
+      <div id="km-lab">GAJI BERSIH SEBULAN</div>
+      <div id="km-gaji">Komitmen kau</div>
+      <div id="km-bar"><div class="km-seg" id="km-s1"></div><div class="km-seg" id="km-s2"></div><div class="km-seg" id="km-s3"></div></div>
+      <div class="km-leg" id="km-l1"><i style="background:#dcb064"></i>Ansuran kereta baru</div>
+      <div class="km-leg" id="km-l2"><i style="background:#ff6b7c"></i>Ansuran PTPTN</div>
+      <div class="km-leg" id="km-l3"><i style="background:#9e7434"></i>Hutang lain (kad kredit dll.)</div>
+      <div id="km-mid">Kira gaji kau: link kat bio</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#km-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.02);
+      tl.fromTo("#km-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#km-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+      tl.fromTo(["#km-lab", "#km-gaji", "#km-bar"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", stagger: 0.08 }, 0.5);
+      tl.fromTo("#km-s2", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.98);
+      tl.fromTo("#km-l2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 1.0);
+      tl.fromTo("#km-mid", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", transformOrigin: "0% 50%" }, 1.6);
+      tl.fromTo("#km-s1", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 3.0);
+      tl.fromTo("#km-l1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 3.0);
+      tl.fromTo("#km-s3", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 4.1);
+      tl.fromTo("#km-l3", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 4.1);
+      tl.fromTo("#km-card", { scale: 1 }, { scale: 1.02, duration: 4.8, ease: "none", immediateRender: false }, 0.5);
+      tl.to(["#km-head", "#km-card"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 5.26);
+      window.__timelines["komitmen"] = tl;
+    })();
+  </script>
+</template>

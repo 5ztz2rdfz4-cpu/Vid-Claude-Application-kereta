@@ -1,0 +1,66 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hk-stack { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .hk-cw { position: absolute; left: 0; top: 300px; width: 1080px; display: flex; justify-content: center; }
+    .hk-chip { white-space: nowrap; }
+    .hk-chip svg { width: 30px; height: 30px; }
+    #hk-h { position: absolute; left: 0; top: 386px; width: 1080px; text-align: center; font-size: 96px; font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; }
+    #hk-h > span { display: block; }
+    #hk-car { position: absolute; left: 110px; top: 640px; width: 860px; height: 330px; }
+    #hk-car img.cut { left: 22%; width: 56%; bottom: 7%; }
+    #hk-tag { position: absolute; left: 34px; top: 30px; padding: 10px 20px; border-radius: 14px; background: #141417; color: #f3dca4; font-size: 28px; font-weight: 800; letter-spacing: 0.16em; z-index: 3; }
+    #hk-badge { position: absolute; right: 120px; top: 600px; width: 210px; height: 210px; border-radius: 50%; background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%); box-shadow: 0 0 0 6px rgba(20,20,23,0.9), 0 0 60px rgba(212,168,86,0.6); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #1b1407; z-index: 4; }
+    #hk-badge b { font-size: 84px; font-weight: 900; line-height: 0.9; letter-spacing: -0.03em; }
+    #hk-badge i { font-style: normal; font-size: 26px; font-weight: 800; letter-spacing: 0.18em; }
+    #hk-row { position: absolute; left: 110px; top: 1010px; width: 860px; height: 130px; display: flex; gap: 24px; }
+    .hk-m { flex: 1; display: flex; align-items: center; gap: 20px; padding: 0 26px; }
+    .hk-m .t1 { font-size: 22px; font-weight: 800; letter-spacing: 0.24em; color: #8f8f98; }
+    .hk-m .t2 { font-size: 36px; font-weight: 900; line-height: 1.05; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stack" data-layout-allow-overlap>
+      <div class="hk-cw"><div class="chip hk-chip" id="hk-c1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11" /><path d="M9 20v-6h6v6" /><path d="M2 20h20" /></svg>
+        Berita tol
+      </div></div>
+      <div id="hk-h">
+        <span>TOL</span>
+        <span class="g-text">SEPARUH HARGA!</span>
+      </div>
+      <div class="studio" id="hk-car">
+        <div id="hk-tag">KENDERAAN KELAS 1</div>
+        <img class="cut" id="hk-img" src="assets/cars/car.png" alt="Perodua Bezza" />
+      </div>
+      <div id="hk-badge"><b>50%</b><i>DISKAUN</i></div>
+      <div id="hk-row">
+        <div class="card card-gold hk-m" id="hk-m1">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2l3 6h-6z" /><path d="M12 6l5 9H7z" /><path d="M12 11l6 9H6z" /><path d="M12 20v2" /></svg></div>
+          <div><div class="t1">MUSIM 1</div><div class="t2">Krismas</div></div>
+        </div>
+        <div class="card card-gold hk-m" id="hk-m2">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M8 3h8l-1 3H9z" /><ellipse cx="12" cy="13" rx="7" ry="7" /><path d="M12 6v14M5 13h14" /></svg></div>
+          <div><div class="t1">MUSIM 2</div><div class="t2">Tahun Baharu Cina</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Tol .14, separuh .34, harga .72, geng 1.08, Kerajaan 1.38, diskaun 2.2, 50% 2.74, dua musim 4.26, perayaan 4.92
+      tl.fromTo("#hk-h > span", { opacity: 0, y: 40, scale: 1.14 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out", stagger: 0.12 }, 0);
+      tl.fromTo("#hk-c1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.15);
+      tl.fromTo("#hk-car", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.3);
+      tl.fromTo("#hk-img", { opacity: 0, x: 320 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, 0.4);
+      tl.fromTo("#hk-img", { scale: 1 }, { scale: 1.07, duration: 5.0, ease: "none", immediateRender: false, transformOrigin: "50% 85%" }, 0.6);
+      tl.fromTo("#hk-tag", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.9);
+      tl.fromTo("#hk-h > span:nth-child(2)", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 0.72);
+      tl.fromTo("#hk-badge", { opacity: 0, scale: 0.3, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)" }, 2.74);
+      tl.fromTo("#hk-badge", { scale: 1 }, { scale: 1.08, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.5);
+      tl.fromTo(".hk-m", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.18 }, 4.2);
+      tl.to("#hk-stack", { y: -70, opacity: 0, duration: 0.2, ease: "power2.in" }, 5.36);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

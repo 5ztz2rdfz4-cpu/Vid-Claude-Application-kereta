@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tbc-card { position: absolute; left: 110px; top: 478px; width: 860px; height: 700px; }
+    #tbc-cal { position: absolute; left: 60px; top: 56px; width: 740px; height: 330px; display: flex; justify-content: center; align-items: center; gap: 40px; }
+    .tbc-day { position: relative; width: 250px; height: 300px; border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, #1d1d22 0%, #141417 100%); border: 2px solid rgba(212,168,86,0.55); display: flex; flex-direction: column; align-items: center; }
+    .tbc-day .top { width: 100%; height: 70px; background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%); color: #1b1407; font-size: 28px; font-weight: 900; letter-spacing: 0.2em; display: flex; align-items: center; justify-content: center; }
+    .tbc-day .num { margin-top: 26px; font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+    #tbc-dash { font-size: 90px; font-weight: 900; color: #6f6f78; }
+    #tbc-div { position: absolute; left: 44px; top: 420px; width: 772px; height: 2px; background: linear-gradient(90deg, rgba(212,168,86,0), rgba(212,168,86,0.5), rgba(212,168,86,0)); }
+    #tbc-row { position: absolute; left: 60px; top: 456px; width: 740px; display: flex; align-items: center; gap: 26px; }
+    #tbc-row .t1 { font-size: 24px; font-weight: 800; letter-spacing: 0.24em; color: #8f8f98; }
+    #tbc-row .t2 { margin-top: 6px; font-size: 44px; font-weight: 900; }
+    #tbc-chip { position: absolute; left: 60px; top: 590px; }
+  </style>
+  <div id="root" data-composition-id="tbc" data-width="1080" data-height="1920">
+    <div class="fx-head" id="tbc-head">
+      <div class="fx-num">02</div>
+      <div>
+        <div class="kicker">Musim 2</div>
+        <div class="fx-title">Tahun Baharu <span class="g-text">Cina</span></div>
+      </div>
+    </div>
+    <div class="card card-gold" id="tbc-card" data-layout-allow-overlap>
+      <div id="tbc-cal">
+        <div class="tbc-day" id="tbc-d1"><div class="top">FEB 2027</div><div class="num g-text">4</div></div>
+        <div id="tbc-dash">&amp;</div>
+        <div class="tbc-day" id="tbc-d2"><div class="top">FEB 2027</div><div class="num g-text">5</div></div>
+      </div>
+      <div id="tbc-div"></div>
+      <div id="tbc-row">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></div>
+        <div><div class="t1">TARIKH</div><div class="t2">4 &amp; 5 Februari 2027</div></div>
+      </div>
+      <div class="chip" id="tbc-chip">2 hari diskaun 50%</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#tbc-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.02);
+      tl.fromTo("#tbc-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#tbc-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+      tl.fromTo("#tbc-d1", { opacity: 0, y: 50, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "back.out(1.8)" }, 1.75);
+      tl.fromTo("#tbc-dash", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.75 + 0.5);
+      tl.fromTo("#tbc-d2", { opacity: 0, y: 50, rotation: 6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "back.out(1.8)" }, 1.75 + 0.7);
+      tl.fromTo(["#tbc-div", "#tbc-row"], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", stagger: 0.06 }, 2.3);
+      tl.fromTo("#tbc-chip", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", transformOrigin: "0% 50%" }, 2.55);
+      tl.fromTo("#tbc-card", { scale: 1 }, { scale: 1.02, duration: 3.43 - 0.8, ease: "none", immediateRender: false }, 0.5);
+      tl.to(["#tbc-head", "#tbc-card"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 3.43 - 0.22);
+      window.__timelines["tbc"] = tl;
+    })();
+  </script>
+</template>

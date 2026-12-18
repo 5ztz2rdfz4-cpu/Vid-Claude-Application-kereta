@@ -1,0 +1,476 @@
+[
+{
+"text": "Ada",
+"start": 0.18,
+"end": 0.34,
+"line": 0
+},
+{
+"text": "PTPTN,",
+"start": 0.46,
+"end": 1.28,
+"line": 0
+},
+{
+"text": "boleh",
+"start": 1.4,
+"end": 1.581,
+"line": 0
+},
+{
+"text": "loan",
+"start": 1.601,
+"end": 1.721,
+"line": 0
+},
+{
+"text": "kereta",
+"start": 1.761,
+"end": 2.061,
+"line": 0
+},
+{
+"text": "tak?",
+"start": 2.121,
+"end": 2.281,
+"line": 0
+},
+{
+"text": "Boleh!",
+"start": 2.481,
+"end": 2.801,
+"line": 0
+},
+{
+"text": "Tapi",
+"start": 3.001,
+"end": 3.241,
+"line": 1
+},
+{
+"text": "ada",
+"start": 3.421,
+"end": 3.581,
+"line": 1
+},
+{
+"text": "3",
+"start": 3.681,
+"end": 3.921,
+"line": 1
+},
+{
+"text": "benda",
+"start": 4.001,
+"end": 4.201,
+"line": 1
+},
+{
+"text": "bank",
+"start": 4.382,
+"end": 4.562,
+"line": 1
+},
+{
+"text": "tengok,",
+"start": 4.602,
+"end": 4.882,
+"line": 1
+},
+{
+"text": "nombor",
+"start": 4.942,
+"end": 5.202,
+"line": 1
+},
+{
+"text": "3",
+"start": 5.242,
+"end": 5.462,
+"line": 1
+},
+{
+"text": "ramai",
+"start": 5.542,
+"end": 5.782,
+"line": 1
+},
+{
+"text": "tak",
+"start": 5.822,
+"end": 5.922,
+"line": 1
+},
+{
+"text": "tahu.",
+"start": 5.962,
+"end": 6.062,
+"line": 1
+},
+{
+"text": "Satu,",
+"start": 6.282,
+"end": 6.582,
+"line": 2
+},
+{
+"text": "rekod",
+"start": 6.682,
+"end": 6.942,
+"line": 2
+},
+{
+"text": "bayaran.",
+"start": 6.982,
+"end": 7.323,
+"line": 2
+},
+{
+"text": "PTPTN",
+"start": 7.463,
+"end": 8.423,
+"line": 2
+},
+{
+"text": "boleh",
+"start": 8.543,
+"end": 8.763,
+"line": 2
+},
+{
+"text": "keluar",
+"start": 8.823,
+"end": 9.123,
+"line": 2
+},
+{
+"text": "dalam",
+"start": 9.183,
+"end": 9.443,
+"line": 2
+},
+{
+"text": "laporan",
+"start": 9.483,
+"end": 9.904,
+"line": 2
+},
+{
+"text": "kredit",
+"start": 9.984,
+"end": 10.344,
+"line": 2
+},
+{
+"text": "kau.",
+"start": 10.524,
+"end": 10.684,
+"line": 2
+},
+{
+"text": "Bayar",
+"start": 10.884,
+"end": 11.144,
+"line": 3
+},
+{
+"text": "konsisten,",
+"start": 11.184,
+"end": 11.704,
+"line": 3
+},
+{
+"text": "bank",
+"start": 11.824,
+"end": 12.004,
+"line": 3
+},
+{
+"text": "nampak",
+"start": 12.044,
+"end": 12.384,
+"line": 3
+},
+{
+"text": "kau",
+"start": 12.524,
+"end": 12.645,
+"line": 3
+},
+{
+"text": "bertanggungjawab.",
+"start": 12.685,
+"end": 13.425,
+"line": 3
+},
+{
+"text": "Dua,",
+"start": 13.625,
+"end": 13.825,
+"line": 4
+},
+{
+"text": "ansuran",
+"start": 14.025,
+"end": 14.425,
+"line": 4
+},
+{
+"text": "PTPTN",
+"start": 14.525,
+"end": 15.506,
+"line": 4
+},
+{
+"text": "dikira",
+"start": 15.586,
+"end": 16.006,
+"line": 4
+},
+{
+"text": "sebagai",
+"start": 16.106,
+"end": 16.486,
+"line": 4
+},
+{
+"text": "komitmen",
+"start": 16.546,
+"end": 16.966,
+"line": 4
+},
+{
+"text": "bulanan,",
+"start": 17.006,
+"end": 17.406,
+"line": 4
+},
+{
+"text": "sama",
+"start": 17.606,
+"end": 17.886,
+"line": 4
+},
+{
+"text": "macam",
+"start": 17.966,
+"end": 18.226,
+"line": 4
+},
+{
+"text": "hutang",
+"start": 18.287,
+"end": 18.567,
+"line": 4
+},
+{
+"text": "lain.",
+"start": 18.607,
+"end": 18.867,
+"line": 4
+},
+{
+"text": "Tiga,",
+"start": 19.107,
+"end": 19.367,
+"line": 5
+},
+{
+"text": "kalau",
+"start": 19.567,
+"end": 19.827,
+"line": 5
+},
+{
+"text": "ada",
+"start": 19.887,
+"end": 20.047,
+"line": 5
+},
+{
+"text": "tunggakan,",
+"start": 20.107,
+"end": 20.587,
+"line": 5
+},
+{
+"text": "selesaikan",
+"start": 20.647,
+"end": 21.248,
+"line": 5
+},
+{
+"text": "atau",
+"start": 21.328,
+"end": 21.508,
+"line": 5
+},
+{
+"text": "buat",
+"start": 21.568,
+"end": 21.708,
+"line": 5
+},
+{
+"text": "pelan",
+"start": 21.748,
+"end": 21.968,
+"line": 5
+},
+{
+"text": "bayaran",
+"start": 22.028,
+"end": 22.368,
+"line": 5
+},
+{
+"text": "dengan",
+"start": 22.408,
+"end": 22.628,
+"line": 5
+},
+{
+"text": "PTPTN",
+"start": 22.708,
+"end": 23.488,
+"line": 5
+},
+{
+"text": "dulu,",
+"start": 23.528,
+"end": 23.728,
+"line": 5
+},
+{
+"text": "baru",
+"start": 23.929,
+"end": 24.229,
+"line": 5
+},
+{
+"text": "apply.",
+"start": 24.329,
+"end": 24.689,
+"line": 5
+},
+{
+"text": "Nak",
+"start": 24.889,
+"end": 25.029,
+"line": 6
+},
+{
+"text": "tahu",
+"start": 25.089,
+"end": 25.269,
+"line": 6
+},
+{
+"text": "gaji",
+"start": 25.389,
+"end": 25.649,
+"line": 6
+},
+{
+"text": "kau",
+"start": 25.809,
+"end": 25.949,
+"line": 6
+},
+{
+"text": "layak",
+"start": 26.009,
+"end": 26.249,
+"line": 6
+},
+{
+"text": "kereta",
+"start": 26.309,
+"end": 26.609,
+"line": 6
+},
+{
+"text": "apa?",
+"start": 26.71,
+"end": 26.91,
+"line": 6
+},
+{
+"text": "Klik",
+"start": 27.11,
+"end": 27.31,
+"line": 7
+},
+{
+"text": "link",
+"start": 27.39,
+"end": 27.53,
+"line": 7
+},
+{
+"text": "kat",
+"start": 27.57,
+"end": 27.69,
+"line": 7
+},
+{
+"text": "bio,",
+"start": 27.73,
+"end": 27.97,
+"line": 7
+},
+{
+"text": "isi",
+"start": 28.19,
+"end": 28.39,
+"line": 7
+},
+{
+"text": "gaji",
+"start": 28.47,
+"end": 28.69,
+"line": 7
+},
+{
+"text": "1",
+"start": 28.77,
+"end": 28.97,
+"line": 7
+},
+{
+"text": "minit,",
+"start": 29.03,
+"end": 29.33,
+"line": 7
+},
+{
+"text": "aku",
+"start": 29.531,
+"end": 29.791,
+"line": 7
+},
+{
+"text": "WhatsApp",
+"start": 29.891,
+"end": 30.311,
+"line": 7
+},
+{
+"text": "anggaran",
+"start": 30.411,
+"end": 30.751,
+"line": 7
+},
+{
+"text": "bulanan,",
+"start": 30.811,
+"end": 31.171,
+"line": 7
+},
+{
+"text": "percuma.",
+"start": 31.391,
+"end": 31.811,
+"line": 7
+}
+]

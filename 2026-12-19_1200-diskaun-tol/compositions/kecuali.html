@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #kc-head .fx-num { background: linear-gradient(180deg, #ff8a98 0%, #ff5a6e 60%, #d63e53 100%); color: #fff; box-shadow: 0 14px 40px rgba(255,90,110,0.35); }
+    .red { color: #ff6b7c; }
+    .kc-c { position: absolute; left: 110px; width: 860px; height: 300px; display: flex; align-items: center; gap: 36px; padding: 0 44px; border-color: rgba(255,107,124,0.6) !important; }
+    #kc-c1 { top: 500px; } #kc-c2 { top: 840px; }
+    .kc-x { width: 150px; height: 150px; border-radius: 34px; flex: 0 0 auto; background: rgba(255,90,110,0.12); border: 2px solid rgba(255,107,124,0.8); display: flex; align-items: center; justify-content: center; }
+    .kc-x svg { width: 80px; height: 80px; stroke: #ff6b7c; stroke-width: 4; stroke-linecap: round; fill: none; }
+    .kc-c .t1 { font-size: 24px; font-weight: 800; letter-spacing: 0.24em; color: #8f8f98; }
+    .kc-c .t2 { margin-top: 8px; font-size: 58px; font-weight: 900; line-height: 1.02; }
+    .kc-c .t3 { margin-top: 10px; font-size: 30px; font-weight: 700; color: #c9c9cf; }
+  </style>
+  <div id="root" data-composition-id="kecuali" data-width="1080" data-height="1920">
+    <div class="fx-head" id="kc-head">
+      <div class="fx-num">!</div>
+      <div>
+        <div class="kicker">Kecuali</div>
+        <div class="fx-title">Tiada <span class="red">diskaun</span></div>
+      </div>
+    </div>
+    <div class="card kc-c" id="kc-c1">
+      <div class="kc-x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></div>
+      <div><div class="t1">PLAZA TOL</div><div class="t2">BSI</div><div class="t3">Bangunan Sultan Iskandar, JB</div></div>
+    </div>
+    <div class="card kc-c" id="kc-c2">
+      <div class="kc-x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></div>
+      <div><div class="t1">PLAZA TOL</div><div class="t2">Tanjung Kupang</div><div class="t3">Linkedua, Johor</div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#kc-head .fx-num", { opacity: 0, scale: 0.4, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, 0.02);
+      tl.fromTo("#kc-head > div:last-child", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#kc-c1", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.75);
+      tl.fromTo("#kc-c1 .kc-x", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2.4)" }, 1.55);
+      tl.fromTo("#kc-c1", { x: 0 }, { x: 7, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 1.65);
+      tl.fromTo("#kc-c2", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 2.2);
+      tl.fromTo("#kc-c2 .kc-x", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2.4)" }, 2.55);
+      tl.fromTo("#kc-c2", { x: 0 }, { x: 7, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 2.65);
+      tl.to(["#kc-head", "#kc-c1", "#kc-c2"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 3.3);
+      window.__timelines["kecuali"] = tl;
+    })();
+  </script>
+</template>

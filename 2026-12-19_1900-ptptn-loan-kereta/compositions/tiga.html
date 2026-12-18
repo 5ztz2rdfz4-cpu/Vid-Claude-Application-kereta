@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tg-head { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; }
+    #tg-h { margin-top: 12px; font-size: 86px; font-weight: 900; line-height: 1.02; letter-spacing: -0.02em; }
+    #tg-card { position: absolute; left: 110px; top: 560px; width: 860px; height: 560px; }
+    #tg-bank { position: absolute; left: 330px; top: 50px; width: 200px; height: 200px; border-radius: 40px; background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%); border: 2px solid rgba(212,168,86,0.45); display: flex; align-items: center; justify-content: center; }
+    #tg-bank svg { width: 120px; height: 120px; stroke: #f3dca4; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #tg-nums { position: absolute; left: 110px; top: 320px; width: 640px; height: 130px; display: flex; justify-content: space-between; }
+    .tg-n { width: 160px; height: 130px; border-radius: 26px; display: flex; align-items: center; justify-content: center; font-size: 70px; font-weight: 900; background: linear-gradient(180deg, #1d1d22 0%, #141417 100%); border: 2px solid rgba(212,168,86,0.55); color: #f3dca4; }
+    #tg-n3 { background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%); border-color: #f3dca4; color: #1b1407; box-shadow: 0 0 40px rgba(212,168,86,0.6); }
+    #tg-tip { position: absolute; right: 60px; top: 236px; padding: 12px 26px; border-radius: 16px; background: #ff5a6e; color: #fff; font-size: 30px; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap; box-shadow: 0 12px 30px rgba(255,90,110,0.35); z-index: 4; }
+    #tg-tip::after { content: ""; position: absolute; right: 60px; bottom: -14px; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 16px solid #ff5a6e; }
+  </style>
+  <div id="root" data-composition-id="tiga" data-width="1080" data-height="1920">
+    <div id="tg-head">
+      <div class="kicker">Tapi bank tengok</div>
+      <div id="tg-h"><span class="g-text">3 BENDA</span> NI</div>
+    </div>
+    <div class="card card-gold" id="tg-card" data-layout-allow-overlap>
+      <div id="tg-bank"><svg viewBox="0 0 64 64"><path d="M6 56h52" /><path d="M10 50h44" /><path d="M14 50V28M26 50V28M38 50V28M50 50V28" /><path d="M6 24l26-14 26 14z" /></svg></div>
+      <div id="tg-nums"><div class="tg-n" id="tg-n1">1</div><div class="tg-n" id="tg-n2">2</div><div class="tg-n" id="tg-n3">3</div></div>
+      <div id="tg-tip">RAMAI TAK TAHU!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // local cues: Tapi .02, 3 .70, bank 1.40, nombor 3 1.96-2.26, ramai tak tahu 2.56-3.08
+      tl.fromTo("#tg-head > *", { opacity: 0, y: 30, scale: 1.1 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out", stagger: 0.1 }, 0.02);
+      tl.fromTo("#tg-card", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.25);
+      tl.fromTo("#tg-bank", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 1.35);
+      tl.fromTo(".tg-n", { opacity: 0, y: 30, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2)", stagger: 0.12 }, 0.65);
+      tl.to(["#tg-n1", "#tg-n2"], { opacity: 0.45, duration: 0.25 }, 1.95);
+      tl.fromTo("#tg-n3", { scale: 1, y: 0 }, { scale: 1.16, y: -8, duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, 2.2);
+      tl.fromTo("#tg-tip", { opacity: 0, y: 20, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(2)", transformOrigin: "85% 100%" }, 2.45);
+      tl.to(["#tg-head", "#tg-card"], { y: -60, opacity: 0, duration: 0.2, ease: "power2.in", stagger: 0.03 }, 3.0);
+      window.__timelines["tiga"] = tl;
+    })();
+  </script>
+</template>
