@@ -1,0 +1,20 @@
+<template>
+  <style>#ov-root{position:absolute;inset:0;pointer-events:none}.r-text{color:#ff5a6e}</style>
+  <div id="ov-root" data-composition-id="header" data-width="1080" data-height="1920">
+<div id="hd-wrap" style="position:absolute;left:110px;top:228px;display:flex;align-items:center;gap:18px;opacity:0"><img src="assets/logo/mark_ondark.png" style="height:46px;width:auto" alt="" />
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:25px;font-weight:800;letter-spacing:.3em;color:#fff">SALAM</div><div style="font-size:13px;font-weight:600;letter-spacing:.42em;color:#d4a856">AUTOMOBILE</div></div></div><div id="ov-fol" style="position:absolute;left:0;top:1350px;width:1080px;display:flex;justify-content:center;opacity:0"><div style="display:flex;align-items:center;gap:18px;padding:16px 30px 16px 18px;border-radius:999px;background:rgba(20,20,24,.92);border:2px solid rgba(212,168,86,.7);box-shadow:0 14px 40px rgba(0,0,0,.5)"><div style="width:62px;height:62px;border-radius:31px;background:#ff3b5c;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;color:#fff;line-height:1">+</div><div style="font-size:32px;font-weight:800;color:#fff">Follow untuk perbandingan lain</div></div></div><div id="ov-c0" style="position:absolute;left:0;top:1350px;width:1080px;display:flex;justify-content:center;opacity:0"><div class="chip" style="font-size:26px;letter-spacing:.08em;text-transform:none;background:rgba(20,20,24,.92)">Semakan percuma: link kat bio</div></div><div id="ov-note" style="position:absolute;left:110px;top:1455px;width:860px;text-align:center;font-size:22px;font-weight:600;line-height:1.35;color:#8f8f98;opacity:0">Mana dulu tiba. Ikut laman rasmi Proton &amp; Perodua (semakan 19 Dis 2026). Terma penuh dalam buku waranti.</div><div id="ov-fl0" style="position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 40%,rgba(255,226,150,.55),rgba(212,168,86,.0) 70%);opacity:0"></div><div id="ov-fl1" style="position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 40%,rgba(255,226,150,.55),rgba(212,168,86,.0) 70%);opacity:0"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hd-wrap",{opacity:0,y:-24},{opacity:1,y:0,duration:.6,ease:"power3.out"},3.858);
+      tl.to("#hd-wrap",{opacity:0,duration:.2},31.660);
+      tl.fromTo("#ov-fol",{opacity:0,y:40,scale:.8},{opacity:1,y:0,scale:1,duration:.35,ease:"back.out(2)"},1.324);tl.to("#ov-fol",{opacity:0,y:20,duration:.25},3.724);
+      tl.fromTo("#ov-c0",{opacity:0,y:20},{opacity:1,y:0,duration:.3,ease:"power3.out"},24.449);tl.to("#ov-c0",{opacity:0,duration:.25},26.849);
+      tl.fromTo("#ov-note",{opacity:0},{opacity:1,duration:.4},3.878);tl.to("#ov-note",{opacity:0,duration:.2},21.500);
+      tl.fromTo("#ov-fl0",{opacity:0},{opacity:1,duration:.08},6.473);tl.to("#ov-fl0",{opacity:0,duration:.35},6.573);
+      tl.fromTo("#ov-fl1",{opacity:0},{opacity:1,duration:.08},17.270);tl.to("#ov-fl1",{opacity:0,duration:.35},17.370);
+      window.__timelines["header"] = tl;
+    })();
+  </script>
+</template>
