@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1088,height:1446}});
+await p.goto('file:///home/user/Vid-Claude-Application-kereta/2026-12-23_1200-loan-5-vs-9-tahun/cover/cover.html');await p.waitForFunction(()=>document.body.dataset.ok);await p.waitForTimeout(400);await p.screenshot({path:'/home/user/Vid-Claude-Application-kereta/2026-12-23_1200-loan-5-vs-9-tahun/cover/raw.png'});await b.close();})();
