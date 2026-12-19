@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .cp-group {
+      position: absolute;
+      left: 110px;
+      width: 860px;
+      top: 1250px;
+      text-align: center;
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.005em;
+      opacity: 0;
+      visibility: hidden;
+      overflow: visible;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+    }
+    .cw {
+      display: inline-block;
+      margin: 0 0.2em;
+      color: rgba(255, 255, 255, 0.38);
+    }
+    .cw.on {
+      color: #ffffff;
+    }
+    .cw.kg.on {
+      color: #f0cf8a;
+    }
+    .cw.kr.on {
+      color: #ff6b7c;
+    }
+    .cw.kb.on {
+      color: #9fb4ff;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cp-group" id="cp-g0"><span class="cw" id="cp-g0w0">Ada</span><span class="cw kg" id="cp-g0w1">PTPTN</span><span class="cw kg" id="cp-g0w2">boleh</span></div>
+    <div class="cp-group" id="cp-g1"><span class="cw" id="cp-g1w0">loan</span><span class="cw" id="cp-g1w1">kereta</span><span class="cw" id="cp-g1w2">tak?</span></div>
+    <div class="cp-group" id="cp-g2"><span class="cw kg" id="cp-g2w0">Boleh!</span></div>
+    <div class="cp-group" id="cp-g3"><span class="cw" id="cp-g3w0">Tapi</span><span class="cw" id="cp-g3w1">ada</span><span class="cw kg" id="cp-g3w2">3</span></div>
+    <div class="cp-group" id="cp-g4"><span class="cw" id="cp-g4w0">benda</span><span class="cw" id="cp-g4w1">bank</span><span class="cw" id="cp-g4w2">tengok.</span></div>
+    <div class="cp-group" id="cp-g5"><span class="cw" id="cp-g5w0">Nombor</span><span class="cw kg" id="cp-g5w1">3</span><span class="cw" id="cp-g5w2">ramai</span></div>
+    <div class="cp-group" id="cp-g6"><span class="cw" id="cp-g6w0">tak</span><span class="cw" id="cp-g6w1">tahu.</span></div>
+    <div class="cp-group" id="cp-g7"><span class="cw" id="cp-g7w0">Satu</span><span class="cw" id="cp-g7w1">rekod</span><span class="cw kg" id="cp-g7w2">bayaran.</span></div>
+    <div class="cp-group" id="cp-g8"><span class="cw kg" id="cp-g8w0">PTPTN</span><span class="cw kg" id="cp-g8w1">boleh</span><span class="cw" id="cp-g8w2">keluar</span></div>
+    <div class="cp-group" id="cp-g9"><span class="cw" id="cp-g9w0">dalam</span><span class="cw kg" id="cp-g9w1">laporan</span></div>
+    <div class="cp-group" id="cp-g10"><span class="cw kg" id="cp-g10w0">kredit</span><span class="cw" id="cp-g10w1">kau.</span></div>
+    <div class="cp-group" id="cp-g11"><span class="cw" id="cp-g11w0">Dua</span><span class="cw" id="cp-g11w1">ansuran</span><span class="cw kg" id="cp-g11w2">PTPTN</span></div>
+    <div class="cp-group" id="cp-g12"><span class="cw" id="cp-g12w0">dikira</span><span class="cw" id="cp-g12w1">sebagai</span></div>
+    <div class="cp-group" id="cp-g13"><span class="cw kg" id="cp-g13w0">komitmen</span><span class="cw kg" id="cp-g13w1">bulanan.</span></div>
+    <div class="cp-group" id="cp-g14"><span class="cw" id="cp-g14w0">Tiga</span><span class="cw" id="cp-g14w1">kalau</span><span class="cw" id="cp-g14w2">ada</span></div>
+    <div class="cp-group" id="cp-g15"><span class="cw kr" id="cp-g15w0">tunggakan</span><span class="cw" id="cp-g15w1">buat</span><span class="cw kg" id="cp-g15w2">pelan</span></div>
+    <div class="cp-group" id="cp-g16"><span class="cw kg" id="cp-g16w0">bayaran</span><span class="cw" id="cp-g16w1">dulu.</span></div>
+    <div class="cp-group" id="cp-g17"><span class="cw" id="cp-g17w0">Baru</span><span class="cw" id="cp-g17w1">apply.</span></div>
+    <div class="cp-group" id="cp-g18"><span class="cw" id="cp-g18w0">Nak</span><span class="cw" id="cp-g18w1">tahu</span><span class="cw" id="cp-g18w2">gaji</span><span class="cw" id="cp-g18w3">kau</span></div>
+    <div class="cp-group" id="cp-g19"><span class="cw" id="cp-g19w0">layak</span><span class="cw" id="cp-g19w1">kereta</span><span class="cw" id="cp-g19w2">apa?</span></div>
+    <div class="cp-group" id="cp-g20"><span class="cw" id="cp-g20w0">Klik</span><span class="cw kg" id="cp-g20w1">link</span><span class="cw" id="cp-g20w2">kat</span><span class="cw kg" id="cp-g20w3">bio.</span></div>
+    <div class="cp-group" id="cp-g21"><span class="cw" id="cp-g21w0">Isi</span><span class="cw" id="cp-g21w1">gaji</span><span class="cw" id="cp-g21w2">1</span></div>
+    <div class="cp-group" id="cp-g22"><span class="cw" id="cp-g22w0">minit</span><span class="cw kg" id="cp-g22w1">percuma.</span></div>
+  </div>
+  <script>
+    (function () {
+      const G = [{"g": 0, "s": 0.24, "e": 2.762, "w": [0.32, 0.921, 2.581]}, {"g": 1, "s": 2.762, "e": 3.922, "w": [2.842, 3.062, 3.542]}, {"g": 2, "s": 3.922, "e": 4.843, "w": [4.002]}, {"g": 3, "s": 4.843, "e": 6.224, "w": [4.923, 5.583, 5.923]}, {"g": 4, "s": 6.224, "e": 7.584, "w": [6.304, 6.764, 7.004]}, {"g": 5, "s": 7.584, "e": 8.905, "w": [7.664, 8.005, 8.585]}, {"g": 6, "s": 8.905, "e": 9.806, "w": [8.985, 9.165]}, {"g": 7, "s": 9.806, "e": 11.907, "w": [9.886, 10.526, 11.026]}, {"g": 8, "s": 11.907, "e": 14.288, "w": [11.987, 13.568, 13.948]}, {"g": 9, "s": 14.288, "e": 15.329, "w": [14.368, 14.748]}, {"g": 10, "s": 15.329, "e": 16.549, "w": [15.409, 15.909]}, {"g": 11, "s": 16.549, "e": 19.791, "w": [16.629, 17.27, 17.93]}, {"g": 12, "s": 19.791, "e": 20.912, "w": [19.871, 20.412]}, {"g": 13, "s": 20.912, "e": 22.793, "w": [20.992, 21.832]}, {"g": 14, "s": 22.793, "e": 24.314, "w": [22.873, 23.693, 24.114]}, {"g": 15, "s": 24.314, "e": 26.055, "w": [24.394, 25.514, 25.775]}, {"g": 16, "s": 26.055, "e": 27.255, "w": [26.135, 26.575]}, {"g": 17, "s": 27.255, "e": 28.536, "w": [27.335, 27.716]}, {"g": 18, "s": 28.536, "e": 29.617, "w": [28.616, 28.836, 29.177, 29.557]}, {"g": 19, "s": 29.617, "e": 30.958, "w": [29.697, 29.997, 30.357]}, {"g": 20, "s": 30.958, "e": 32.278, "w": [31.038, 31.358, 31.558, 31.738]}, {"g": 21, "s": 32.278, "e": 32.959, "w": [32.358, 32.578, 32.819]}, {"g": 22, "s": 32.959, "e": 34.27, "w": [33.039, 33.439]}];
+      const tl = gsap.timeline({ paused: true });
+      G.forEach(({ g, s, e, w }) => {
+        const id = `#cp-g${g}`;
+        tl.set(id, { visibility: "visible" }, s);
+        tl.fromTo(id, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, s);
+        w.forEach((t, i) => {
+          const wid = `#cp-g${g}w${i}`;
+          const el = document.querySelector('[data-composition-id="captions"] #cp-g' + g + "w" + i);
+          const on = el.classList.contains("kg") ? "#f0cf8a" : el.classList.contains("kr") ? "#ff6b7c" : el.classList.contains("kb") ? "#9fb4ff" : "#ffffff";
+          tl.fromTo(wid, { color: "rgba(255,255,255,0.38)" }, { color: on, duration: 0.12, ease: "power2.out" }, t);
+          tl.fromTo(wid, { scale: 1 }, { scale: 1.05, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, t);
+        });
+        tl.to(id, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.1);
+        tl.set(id, { opacity: 0, visibility: "hidden" }, e);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,244 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #ct-head {
+      position: absolute;
+      left: 0;
+      top: 318px;
+      width: 1080px;
+      text-align: center;
+    }
+    #ct-h {
+      margin-top: 10px;
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1.06;
+    }
+    #ct-pod {
+      position: absolute;
+      left: 150px;
+      top: 530px;
+      width: 780px;
+      height: 370px;
+    }
+    .ct-col {
+      position: absolute;
+      bottom: 0;
+      width: 220px;
+      border-radius: 22px 22px 8px 8px;
+      background: linear-gradient(180deg, #1f1f24 0%, #131316 100%);
+      border: 2px solid rgba(212, 168, 86, 0.45);
+      display: flex;
+      justify-content: center;
+      padding-top: 18px;
+      font-size: 64px;
+      font-weight: 900;
+      color: #f3dca4;
+      transform-origin: 50% 100%;
+    }
+    #ct-c1 {
+      left: 280px;
+      height: 220px;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      border-color: #f3dca4;
+      color: #1b1407;
+      box-shadow: 0 0 50px rgba(212, 168, 86, 0.45);
+    }
+    #ct-c2 {
+      left: 0;
+      height: 160px;
+    }
+    #ct-c3 {
+      left: 560px;
+      height: 120px;
+    }
+    .ct-q {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+    #ct-q1 {
+      left: 320px;
+      top: 0;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle at 40% 35%, #2a2418 0%, #141417 100%);
+      border: 3px solid #e0b766;
+      box-shadow: 0 0 46px rgba(212, 168, 86, 0.55);
+      font-size: 92px;
+      color: #f0cf8a;
+    }
+    #ct-q2 {
+      left: 60px;
+      top: 100px;
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      font-size: 60px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    #ct-axia {
+      left: 560px;
+      top: 138px;
+      width: 220px;
+      height: 104px;
+      position: absolute;
+    }
+    #ct-axia img.cut {
+      left: 8%;
+      width: 84%;
+      bottom: 9%;
+    }
+    #ct-box {
+      position: absolute;
+      left: 120px;
+      top: 940px;
+      width: 840px;
+      height: 112px;
+      padding: 0 18px 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-radius: 999px;
+    }
+    #ct-me {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f6dea0, #b8873c);
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #ct-me svg {
+      width: 40px;
+      height: 40px;
+    }
+    #ct-field {
+      position: relative;
+      flex: 1;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      font-size: 40px;
+      font-weight: 800;
+    }
+    #ct-ph {
+      position: absolute;
+      left: 0;
+      font-size: 32px;
+      font-weight: 600;
+      color: #6f6f78;
+    }
+    #ct-caret {
+      display: inline-block;
+      width: 4px;
+      height: 46px;
+      margin-left: 6px;
+      background: #f0cf8a;
+    }
+    #ct-send {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+    #ct-send svg {
+      width: 40px;
+      height: 40px;
+    }
+    #ct-cw {
+      position: absolute;
+      left: 0;
+      top: 1094px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    #ct-esok {
+      white-space: nowrap;
+      border-color: rgba(255, 107, 124, 0.9);
+      background: #ff5a6e;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(255, 90, 110, 0.35);
+    }
+    #ct-esok svg {
+      width: 30px;
+      height: 30px;
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="ct-head">
+      <div class="kicker" id="ct-kick">Cuba teka</div>
+      <div id="ct-h">Siapa kereta<br /><span class="g-text">nombor 1?</span></div>
+    </div>
+
+    <div id="ct-pod" data-layout-allow-overlap>
+      <div class="ct-col" id="ct-c2">2</div>
+      <div class="ct-col" id="ct-c1">1</div>
+      <div class="ct-col" id="ct-c3">3</div>
+      <div class="ct-q" id="ct-q2">?</div>
+      <div class="ct-q" id="ct-q1">?</div>
+      <div class="studio" id="ct-axia"><img class="cut" src="assets/cars/axia.png" alt="Perodua Axia" /></div>
+    </div>
+
+    <div class="card card-gold" id="ct-box" data-layout-allow-overlap>
+      <div id="ct-me"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1407" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="8" r="3.6" /><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5" /></svg></div>
+      <div id="ct-field">
+        <span id="ct-typed"></span><span id="ct-caret"></span>
+      </div>
+      <div id="ct-send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1b1407" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" /></svg>
+      </div>
+    </div>
+
+    <div id="ct-cw"><div class="chip" id="ct-esok">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
+      Jawapan esok · follow!
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="cta"]');
+      const typed = root.querySelector("#ct-typed");
+      const W = "Nombor 1 ialah...";
+      const k = { n: 0 };
+      const show = () => (typed.textContent = W.slice(0, Math.floor(k.n + 0.001)));
+      const tl = gsap.timeline({ paused: true });
+      // local cues: Korang .08, cuba .28, teka .52, siapa .94, kereta 1.32, jatuh 1.54, nombor 1.76, 1 1.94-2.16,
+      //             Comment 2.32, kat 2.60, bawah 2.72-3.0, esok 3.12, aku 3.38, jawab 3.54-3.78
+      tl.fromTo("#ct-kick", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.0);
+      tl.fromTo("#ct-h", { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.6)" }, 0.06);
+      // podium rises 3 -> 2 -> 1
+      tl.fromTo("#ct-c3", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.3);
+      tl.fromTo("#ct-axia", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.5);
+      tl.fromTo("#ct-c2", { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.5);
+      tl.fromTo("#ct-q2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(2)" }, 0.7);
+      tl.fromTo("#ct-c1", { scaleY: 0 }, { scaleY: 1, duration: 0.34, ease: "back.out(1.6)" }, 0.9);
+      // "nombor 1?" -> mystery disc slams
+      tl.fromTo("#ct-q1", { opacity: 0, scale: 0.3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.36, ease: "back.out(2.2)" }, 1.9);
+      tl.fromTo("#ct-q1", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 2.3);
+      // "Comment kat bawah" -> comment box typing
+      tl.fromTo("#ct-box", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 2.28);
+      tl.fromTo(k, { n: 0 }, { n: W.length, duration: 0.6, ease: "none", onUpdate: show }, 2.5);
+      tl.fromTo("#ct-send", { scale: 1 }, { scale: 0.86, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.inOut", immediateRender: false }, 3.16);
+      // "esok aku jawab"
+      tl.fromTo("#ct-esok", { opacity: 0, y: 20, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 3.12);
+      tl.fromTo("#ct-esok", { scale: 1 }, { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 3.56);
+      window.__timelines["cta"] = tl;
+    })();
+  </script>
+</template>

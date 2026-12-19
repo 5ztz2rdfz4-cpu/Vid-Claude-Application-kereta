@@ -1,0 +1,206 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-stack {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .hk-cw {
+      position: absolute;
+      left: 0;
+      top: 300px;
+      width: 1080px;
+      display: flex;
+      justify-content: center;
+    }
+    .hk-chip {
+      white-space: nowrap;
+    }
+    .hk-chip svg {
+      width: 30px;
+      height: 30px;
+    }
+    #hk-c2 {
+      border-color: rgba(255, 107, 124, 0.9);
+      background: rgba(255, 90, 110, 0.14);
+      color: #ffd2d8;
+    }
+    #hk-h {
+      position: absolute;
+      left: 0;
+      top: 386px;
+      width: 1080px;
+      text-align: center;
+      font-size: 84px;
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+    }
+    #hk-h > span {
+      display: block;
+    }
+    #hk-biasa {
+      position: relative;
+      display: inline-block;
+    }
+    #hk-strike {
+      position: absolute;
+      left: -14px;
+      right: -14px;
+      top: 50%;
+      height: 12px;
+      margin-top: -6px;
+      border-radius: 6px;
+      background: #ff5a6e;
+      box-shadow: 0 0 22px rgba(255, 90, 110, 0.6);
+      transform-origin: 0% 50%;
+    }
+    #hk-car {
+      position: absolute;
+      left: 110px;
+      top: 760px;
+      width: 860px;
+      height: 286px;
+    }
+    #hk-car img.cut {
+      left: 24%;
+      width: 52%;
+      bottom: 7%;
+    }
+    #hk-tag {
+      position: absolute;
+      left: 34px;
+      top: 30px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      background: #141417;
+      color: #f3dca4;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      z-index: 3;
+    }
+    #hk-nums {
+      position: absolute;
+      left: 120px;
+      top: 1080px;
+      width: 820px;
+      height: 112px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .hk-n {
+      position: relative;
+      width: 128px;
+      height: 112px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 58px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #1d1d22 0%, #141417 100%);
+      border: 2px solid rgba(212, 168, 86, 0.55);
+      color: #f3dca4;
+    }
+    #hk-n4 {
+      background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+      border-color: #f3dca4;
+      color: #1b1407;
+      box-shadow: 0 0 40px rgba(212, 168, 86, 0.6);
+    }
+    #hk-tip {
+      position: absolute;
+      right: 120px;
+      top: 990px;
+      padding: 12px 26px;
+      border-radius: 16px;
+      background: #ff5a6e;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(255, 90, 110, 0.35);
+      z-index: 4;
+    }
+    #hk-tip::after {
+      content: "";
+      position: absolute;
+      right: 52px;
+      bottom: -14px;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 16px solid #ff5a6e;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-stack" data-layout-allow-overlap>
+      <div class="hk-cw"><div class="chip hk-chip" id="hk-c1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f3dca4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><circle cx="17" cy="9" r="2.6" /><path d="M17 14.2c2.6.2 4.5 2.2 4.5 5.3" /></svg>
+        Ramai ingat&hellip;
+      </div></div>
+      <div class="hk-cw"><div class="chip hk-chip" id="hk-c2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffd2d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" /><path d="M12 7v5.5l3.5 2" /></svg>
+        Tapi tunggu dulu
+      </div></div>
+
+      <div id="hk-h">
+        <span><span class="g-text">AXIA</span> NI CUMA</span>
+        <span>KERETA MURAH</span>
+        <span><span id="hk-biasa">BIASA JE?<span id="hk-strike"></span></span></span>
+      </div>
+
+      <div class="studio" id="hk-car">
+        <div id="hk-tag">PERODUA AXIA</div>
+        <img class="cut" id="hk-img" src="assets/cars/axia.png" alt="Perodua Axia" />
+      </div>
+
+      <div id="hk-nums">
+        <div class="hk-n" id="hk-n0">1</div>
+        <div class="hk-n" id="hk-n1">2</div>
+        <div class="hk-n" id="hk-n2">3</div>
+        <div class="hk-n" id="hk-n3">4</div>
+        <div class="hk-n" id="hk-n4">5</div>
+      </div>
+      <div id="hk-tip">TUNGGU POIN NO. 5!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // cues: Ramai .08, ingat .52, Axia .84, kereta 1.28, murah 1.52, biasa 1.92, je 2.40,
+      //       Tapi 2.66, kau 2.94, tunggu 3.08, sampai 3.36, poin 3.66, nombor 3.84, 5 4.06-4.22
+      // headline lands on frame 0 (punch-in), car slides in
+      tl.fromTo("#hk-h > span", { opacity: 0, y: 40, scale: 1.12 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power3.out", stagger: 0.07 }, 0);
+      tl.fromTo("#hk-c1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.2);
+      tl.fromTo("#hk-car", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.3);
+      tl.fromTo("#hk-img", { opacity: 0, x: 320 }, { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, 0.4);
+      tl.fromTo("#hk-img", { scale: 1 }, { scale: 1.07, duration: 3.8, ease: "none", immediateRender: false, transformOrigin: "50% 85%" }, 0.6);
+      tl.fromTo("#hk-tag", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.86);
+      // "murah" / "biasa je" beats
+      tl.fromTo("#hk-h > span:nth-child(2)", { scale: 1 }, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 1.5);
+      tl.fromTo("#hk-biasa", { scale: 1 }, { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 1.92);
+      // "Tapi" -> strike through BIASA JE?, chip flips
+      tl.fromTo("#hk-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, 2.66);
+      tl.to("#hk-biasa", { color: "#6c6c74", duration: 0.2 }, 2.7);
+      tl.fromTo("#hk-biasa", { x: 0 }, { x: 7, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, 2.7);
+      tl.to("#hk-c1", { opacity: 0, scaleY: 0, duration: 0.14, ease: "power2.in" }, 2.62);
+      tl.fromTo("#hk-c2", { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.22, ease: "back.out(2)" }, 2.76);
+      // "sampai poin nombor 5" -> tiles count up, 5 lifts
+      tl.fromTo(".hk-n", { opacity: 0, y: 30, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2)", stagger: 0.07 }, 3.0);
+      tl.to(["#hk-n0", "#hk-n1", "#hk-n2", "#hk-n3"], { opacity: 0.45, duration: 0.25 }, 3.5);
+      tl.fromTo("#hk-n4", { scale: 1, y: 0 }, { scale: 1.14, y: -8, duration: 0.3, ease: "back.out(2.4)", immediateRender: false }, 4.04);
+      tl.fromTo("#hk-tip", { opacity: 0, y: 20, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(2)", transformOrigin: "85% 100%" }, 3.4);
+      // exit
+      tl.to("#hk-stack", { y: -70, opacity: 0, duration: 0.2, ease: "power2.in" }, 4.1);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

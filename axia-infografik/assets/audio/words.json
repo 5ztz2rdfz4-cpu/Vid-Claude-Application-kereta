@@ -1,0 +1,596 @@
+[
+{
+"text": "Ramai",
+"start": 0.08,
+"end": 0.34,
+"line": 0
+},
+{
+"text": "yang",
+"start": 0.38,
+"end": 0.5,
+"line": 0
+},
+{
+"text": "ingat",
+"start": 0.52,
+"end": 0.76,
+"line": 0
+},
+{
+"text": "Axia",
+"start": 0.84,
+"end": 1.08,
+"line": 0
+},
+{
+"text": "ni",
+"start": 1.14,
+"end": 1.2,
+"line": 0
+},
+{
+"text": "kereta",
+"start": 1.28,
+"end": 1.46,
+"line": 0
+},
+{
+"text": "murah",
+"start": 1.52,
+"end": 1.76,
+"line": 0
+},
+{
+"text": "yang",
+"start": 1.8,
+"end": 1.9,
+"line": 0
+},
+{
+"text": "biasa",
+"start": 1.92,
+"end": 2.24,
+"line": 0
+},
+{
+"text": "je.",
+"start": 2.4,
+"end": 2.48,
+"line": 0
+},
+{
+"text": "Tapi",
+"start": 2.66,
+"end": 2.861,
+"line": 1
+},
+{
+"text": "kau",
+"start": 2.941,
+"end": 3.081,
+"line": 1
+},
+{
+"text": "tunggu",
+"start": 3.081,
+"end": 3.281,
+"line": 1
+},
+{
+"text": "sampai",
+"start": 3.361,
+"end": 3.601,
+"line": 1
+},
+{
+"text": "poin",
+"start": 3.661,
+"end": 3.801,
+"line": 1
+},
+{
+"text": "nombor",
+"start": 3.841,
+"end": 4.021,
+"line": 1
+},
+{
+"text": "5.",
+"start": 4.061,
+"end": 4.221,
+"line": 1
+},
+{
+"text": "Satu,",
+"start": 4.381,
+"end": 4.661,
+"line": 2
+},
+{
+"text": "Axia",
+"start": 4.961,
+"end": 5.201,
+"line": 2
+},
+{
+"text": "ada",
+"start": 5.281,
+"end": 5.361,
+"line": 2
+},
+{
+"text": "guna",
+"start": 5.441,
+"end": 5.621,
+"line": 2
+},
+{
+"text": "gear",
+"start": 5.681,
+"end": 5.801,
+"line": 2
+},
+{
+"text": "auto",
+"start": 5.881,
+"end": 6.141,
+"line": 2
+},
+{
+"text": "D-CVT,",
+"start": 6.381,
+"end": 7.081,
+"line": 2
+},
+{
+"text": "bukan",
+"start": 7.341,
+"end": 7.721,
+"line": 2
+},
+{
+"text": "4AT.",
+"start": 7.781,
+"end": 8.161,
+"line": 2
+},
+{
+"text": "Kedua,",
+"start": 8.362,
+"end": 8.622,
+"line": 3
+},
+{
+"text": "enjin",
+"start": 8.922,
+"end": 9.202,
+"line": 3
+},
+{
+"text": "dia",
+"start": 9.242,
+"end": 9.322,
+"line": 3
+},
+{
+"text": "pakai",
+"start": 9.382,
+"end": 9.622,
+"line": 3
+},
+{
+"text": "3",
+"start": 9.682,
+"end": 9.882,
+"line": 3
+},
+{
+"text": "silinder,",
+"start": 9.962,
+"end": 10.322,
+"line": 3
+},
+{
+"text": "1.0",
+"start": 10.482,
+"end": 11.162,
+"line": 3
+},
+{
+"text": "liter,",
+"start": 11.182,
+"end": 11.442,
+"line": 3
+},
+{
+"text": "menjanakan",
+"start": 11.642,
+"end": 12.262,
+"line": 3
+},
+{
+"text": "67",
+"start": 12.302,
+"end": 12.942,
+"line": 3
+},
+{
+"text": "HP.",
+"start": 12.982,
+"end": 13.382,
+"line": 3
+},
+{
+"text": "Ketiga,",
+"start": 13.542,
+"end": 13.903,
+"line": 4
+},
+{
+"text": "untuk",
+"start": 14.203,
+"end": 14.503,
+"line": 4
+},
+{
+"text": "varian",
+"start": 14.563,
+"end": 14.823,
+"line": 4
+},
+{
+"text": "SE",
+"start": 14.903,
+"end": 15.183,
+"line": 4
+},
+{
+"text": "dan",
+"start": 15.283,
+"end": 15.383,
+"line": 4
+},
+{
+"text": "AV",
+"start": 15.463,
+"end": 15.683,
+"line": 4
+},
+{
+"text": "dah",
+"start": 15.943,
+"end": 16.083,
+"line": 4
+},
+{
+"text": "ada",
+"start": 16.183,
+"end": 16.343,
+"line": 4
+},
+{
+"text": "eco",
+"start": 16.423,
+"end": 16.583,
+"line": 4
+},
+{
+"text": "idle.",
+"start": 16.683,
+"end": 17.003,
+"line": 4
+},
+{
+"text": "Bila",
+"start": 17.163,
+"end": 17.343,
+"line": 5
+},
+{
+"text": "berhenti",
+"start": 17.403,
+"end": 17.663,
+"line": 5
+},
+{
+"text": "dekat",
+"start": 17.723,
+"end": 17.963,
+"line": 5
+},
+{
+"text": "traffic",
+"start": 17.963,
+"end": 18.203,
+"line": 5
+},
+{
+"text": "light,",
+"start": 18.223,
+"end": 18.403,
+"line": 5
+},
+{
+"text": "enjin",
+"start": 18.603,
+"end": 18.863,
+"line": 5
+},
+{
+"text": "akan",
+"start": 18.903,
+"end": 19.063,
+"line": 5
+},
+{
+"text": "mati",
+"start": 19.083,
+"end": 19.284,
+"line": 5
+},
+{
+"text": "sendiri.",
+"start": 19.324,
+"end": 19.584,
+"line": 5
+},
+{
+"text": "Keempat,",
+"start": 19.724,
+"end": 20.164,
+"line": 6
+},
+{
+"text": "mengikut",
+"start": 20.304,
+"end": 20.664,
+"line": 6
+},
+{
+"text": "angka",
+"start": 20.704,
+"end": 20.884,
+"line": 6
+},
+{
+"text": "rasmi",
+"start": 20.964,
+"end": 21.164,
+"line": 6
+},
+{
+"text": "Perodua,",
+"start": 21.224,
+"end": 21.524,
+"line": 6
+},
+{
+"text": "untuk",
+"start": 21.684,
+"end": 21.944,
+"line": 7
+},
+{
+"text": "fuel",
+"start": 21.984,
+"end": 22.084,
+"line": 7
+},
+{
+"text": "consumption",
+"start": 22.144,
+"end": 22.644,
+"line": 7
+},
+{
+"text": "boleh",
+"start": 22.744,
+"end": 22.944,
+"line": 7
+},
+{
+"text": "sampai",
+"start": 22.984,
+"end": 23.364,
+"line": 7
+},
+{
+"text": "27.4",
+"start": 23.464,
+"end": 24.625,
+"line": 7
+},
+{
+"text": "km",
+"start": 24.685,
+"end": 25.105,
+"line": 7
+},
+{
+"text": "seliter.",
+"start": 25.185,
+"end": 25.605,
+"line": 7
+},
+{
+"text": "Yang",
+"start": 25.745,
+"end": 25.905,
+"line": 8
+},
+{
+"text": "nombor",
+"start": 25.945,
+"end": 26.205,
+"line": 8
+},
+{
+"text": "5,",
+"start": 26.225,
+"end": 26.425,
+"line": 8
+},
+{
+"text": "sehingga",
+"start": 26.665,
+"end": 27.025,
+"line": 8
+},
+{
+"text": "Oktober,",
+"start": 27.085,
+"end": 27.485,
+"line": 8
+},
+{
+"text": "Axia",
+"start": 27.645,
+"end": 27.925,
+"line": 9
+},
+{
+"text": "adalah",
+"start": 28.065,
+"end": 28.365,
+"line": 9
+},
+{
+"text": "kereta",
+"start": 28.445,
+"end": 28.785,
+"line": 9
+},
+{
+"text": "ketiga",
+"start": 28.925,
+"end": 29.265,
+"line": 9
+},
+{
+"text": "paling",
+"start": 29.405,
+"end": 29.745,
+"line": 9
+},
+{
+"text": "laris",
+"start": 29.785,
+"end": 30.025,
+"line": 9
+},
+{
+"text": "di",
+"start": 30.065,
+"end": 30.126,
+"line": 9
+},
+{
+"text": "Malaysia",
+"start": 30.186,
+"end": 30.526,
+"line": 9
+},
+{
+"text": "untuk",
+"start": 30.686,
+"end": 30.886,
+"line": 9
+},
+{
+"text": "tahun",
+"start": 30.946,
+"end": 31.146,
+"line": 9
+},
+{
+"text": "ni.",
+"start": 31.146,
+"end": 31.206,
+"line": 9
+},
+{
+"text": "Korang",
+"start": 31.386,
+"end": 31.586,
+"line": 10
+},
+{
+"text": "cuba",
+"start": 31.586,
+"end": 31.766,
+"line": 10
+},
+{
+"text": "teka,",
+"start": 31.826,
+"end": 32.026,
+"line": 10
+},
+{
+"text": "siapa",
+"start": 32.246,
+"end": 32.546,
+"line": 10
+},
+{
+"text": "kereta",
+"start": 32.626,
+"end": 32.806,
+"line": 10
+},
+{
+"text": "jatuh",
+"start": 32.846,
+"end": 33.026,
+"line": 10
+},
+{
+"text": "nombor",
+"start": 33.066,
+"end": 33.226,
+"line": 10
+},
+{
+"text": "1?",
+"start": 33.246,
+"end": 33.466,
+"line": 10
+},
+{
+"text": "Comment",
+"start": 33.626,
+"end": 33.866,
+"line": 11
+},
+{
+"text": "kat",
+"start": 33.906,
+"end": 34.006,
+"line": 11
+},
+{
+"text": "bawah,",
+"start": 34.026,
+"end": 34.306,
+"line": 11
+},
+{
+"text": "esok",
+"start": 34.426,
+"end": 34.666,
+"line": 11
+},
+{
+"text": "aku",
+"start": 34.686,
+"end": 34.806,
+"line": 11
+},
+{
+"text": "jawab.",
+"start": 34.846,
+"end": 35.086,
+"line": 11
+}
+]
