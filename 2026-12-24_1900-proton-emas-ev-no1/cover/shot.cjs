@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1088,height:1446}});
+await p.goto('file:///home/user/Vid-Claude-Application-kereta/2026-12-24_1900-proton-emas-ev-no1/cover/cover.html');await p.waitForFunction(()=>document.body.dataset.ok);await p.waitForTimeout(400);await p.screenshot({path:'/home/user/Vid-Claude-Application-kereta/2026-12-24_1900-proton-emas-ev-no1/cover/raw.png'});await b.close();})();
