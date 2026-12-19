@@ -451,7 +451,7 @@ open(os.path.join(P, "compositions/captions.html"), "w").write(open(os.path.join
 
 # ---------- audio ----------
 A = os.path.join(P, "assets/audio")
-if not os.path.exists(os.path.join(A, "voice.wav")) or "--audio" in sys.argv:
+if not os.path.exists(os.path.join(A, "voice.wav")) or not os.path.exists(os.path.join(A, "bgm.wav")) or "--audio" in sys.argv:
     run(f'ffmpeg -nostdin -loglevel error -y -i "{P}/voice.mp3" -ar 48000 -ac 1 "{A}/v_raw.wav"')
     import numpy as np, soundfile as sf
     x, sr = sf.read(f"{A}/v_raw.wav"); parts = []; last = 0

@@ -6,7 +6,11 @@ tempo, beats = librosa.beat.beat_track(y=y, sr=sr, units="samples")
 bt = beats.astype(int)
 a_i = 2; b_i = a_i + 32
 while b_i >= len(bt): b_i -= 16
-A, B = bt[a_i], bt[b_i]
+A, B = (bt[a_i], bt[b_i]) if 0 <= b_i < len(bt) and b_i > a_i else (0, 0)
+if B - A < 6 * sr:  # beat tracking failed: loop the whole bed minus edges
+    h = sr // 2; r = np.array([np.sqrt(np.mean(y[i:i + h] ** 2)) for i in range(0, len(y) - h, h)])
+    good = np.where(r > 0.6 * np.median(r))[0]
+    A, B = int(1.0 * sr), int(good[-1] * h)  # stop before the bed's own fade-out
 print("tempo", tempo, "loop", A / sr, "->", B / sr)
 xf = int(0.08 * sr)
 need = int(total * sr)
