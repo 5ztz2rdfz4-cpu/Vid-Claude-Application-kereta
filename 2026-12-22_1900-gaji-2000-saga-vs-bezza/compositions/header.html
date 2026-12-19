@@ -1,0 +1,21 @@
+<template>
+  <style>#ov-root{position:absolute;inset:0;pointer-events:none}.r-text{color:#ff5a6e}</style>
+  <div id="ov-root" data-composition-id="header" data-width="1080" data-height="1920">
+<div id="hd-wrap" style="position:absolute;left:110px;top:228px;display:flex;align-items:center;gap:18px;opacity:0"><img src="assets/logo/mark_ondark.png" style="height:46px;width:auto" alt="" />
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:25px;font-weight:800;letter-spacing:.3em;color:#fff">SALAM</div><div style="font-size:13px;font-weight:600;letter-spacing:.42em;color:#d4a856">AUTOMOBILE</div></div></div><div id="ov-part" class="chip" style="position:absolute;right:110px;top:226px;font-size:22px;padding:8px 20px;opacity:0">PART 1/4</div><div id="ov-fol" style="position:absolute;left:0;top:1350px;width:1080px;display:flex;justify-content:center;opacity:0"><div style="display:flex;align-items:center;gap:18px;padding:16px 30px 16px 18px;border-radius:999px;background:rgba(20,20,24,.92);border:2px solid rgba(212,168,86,.7);box-shadow:0 14px 40px rgba(0,0,0,.5)"><div style="width:62px;height:62px;border-radius:31px;background:#ff3b5c;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;color:#fff;line-height:1">+</div><div style="font-size:32px;font-weight:800;color:#fff">Follow, ada Part seterusnya</div></div></div><div id="ov-c0" style="position:absolute;left:0;top:1350px;width:1080px;display:flex;justify-content:center;opacity:0"><div class="chip" style="font-size:26px;letter-spacing:.08em;text-transform:none;background:rgba(20,20,24,.92)">Kira gaji kau: link kat bio</div></div><div id="ov-note" style="position:absolute;left:110px;top:1455px;width:860px;text-align:center;font-size:22px;font-weight:600;line-height:1.35;color:#8f8f98;opacity:0">Saga 1.5 Executive vs Bezza 1.3 X Premium. Anggaran kalkulator Salam: deposit 10%, 9 tahun, kadar 3.00% (Proton) / 3.30% (Perodua), insurans tahun 1 tanpa NCD, roadtax Semenanjung. Ikut bank &amp; profil.</div><div id="ov-fl0" style="position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 40%,rgba(255,226,150,.55),rgba(212,168,86,.0) 70%);opacity:0"></div><div id="ov-fl1" style="position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 40%,rgba(255,226,150,.55),rgba(212,168,86,.0) 70%);opacity:0"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hd-wrap",{opacity:0,y:-24},{opacity:1,y:0,duration:.6,ease:"power3.out"},3.960);
+      tl.to("#hd-wrap",{opacity:0,duration:.2},33.922);
+      tl.fromTo("#ov-part",{opacity:0},{opacity:1,duration:.4},4.060);tl.to("#ov-part",{opacity:0,duration:.2},33.922);
+      tl.fromTo("#ov-fol",{opacity:0,y:40,scale:.8},{opacity:1,y:0,scale:1,duration:.35,ease:"back.out(2)"},11.558);tl.to("#ov-fol",{opacity:0,y:20,duration:.25},14.158);
+      tl.fromTo("#ov-c0",{opacity:0,y:20},{opacity:1,y:0,duration:.3,ease:"power3.out"},15.155);tl.to("#ov-c0",{opacity:0,duration:.25},17.555);
+      tl.fromTo("#ov-note",{opacity:0},{opacity:1,duration:.4},3.980);tl.to("#ov-note",{opacity:0,duration:.2},26.713);
+      tl.fromTo("#ov-fl0",{opacity:0},{opacity:1,duration:.08},18.737);tl.to("#ov-fl0",{opacity:0,duration:.35},18.837);
+      tl.fromTo("#ov-fl1",{opacity:0},{opacity:1,duration:.08},25.073);tl.to("#ov-fl1",{opacity:0,duration:.35},25.173);
+      window.__timelines["header"] = tl;
+    })();
+  </script>
+</template>
