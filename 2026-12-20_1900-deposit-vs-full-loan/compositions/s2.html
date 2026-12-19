@@ -1,0 +1,28 @@
+<template>
+  <style>#s2-root{position:absolute;inset:0}
+.r-text{color:#ff5a6e}.gr-text{color:#5fd38a}
+.sc-head{position:absolute;left:110px;top:318px;width:860px;}
+.sc-head.center{left:0;width:1080px;text-align:center}
+.sc-title{margin-top:10px;font-size:68px;font-weight:900;line-height:1.02;letter-spacing:-0.015em}
+.numbox{width:110px;height:110px;border-radius:26px;background:linear-gradient(180deg,#f7e2ad 0%,#dcb064 55%,#b9883d 100%);box-shadow:0 0 0 1px rgba(255,240,200,.5) inset,0 14px 40px rgba(212,168,86,.35);display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:900;color:#1b1407;flex:0 0 auto}
+.stamp{position:absolute;padding:10px 26px;border:6px solid #ff5a6e;color:#ff5a6e;font-size:58px;font-weight:900;letter-spacing:.06em;border-radius:14px;transform:rotate(-10deg);background:rgba(20,8,10,.55)}
+.badge{position:absolute;padding:14px 30px;border-radius:18px;background:linear-gradient(180deg,#f7e2ad 0%,#dcb064 55%,#b9883d 100%);color:#1b1407;font-size:46px;font-weight:900;letter-spacing:.02em;box-shadow:0 14px 40px rgba(212,168,86,.45);transform:rotate(-6deg);white-space:nowrap}
+.photo-card{position:absolute;overflow:hidden;border-radius:28px;border:2px solid rgba(212,168,86,.6);box-shadow:0 0 0 1px rgba(212,168,86,.15),0 26px 60px rgba(0,0,0,.5);background:#111}
+.photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.studio img.fit{position:absolute;left:6%;top:8%;width:88%;height:80%;object-fit:contain;z-index:1}
+.lbl{font-size:22px;font-weight:800;letter-spacing:.24em;color:#d4a856;text-transform:uppercase}
+</style>
+  <div id="s2-root" data-composition-id="s2" data-width="1080" data-height="1920">
+<div class="sc-head" id="s2-hd"><div class="kicker">Pilih ikut keadaan kau</div><div class="sc-title">Pilih <span class="g-text">yang mana?</span></div></div><div class="card card-gold" id="s2-r0" style="position:absolute;left:110px;top:540px;width:860px;height:170px;display:flex;align-items:center;gap:24px;padding:0 26px;"><div class="icon-box"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="12" cy="12" r="3" /></svg></div><div style="max-width:700px"><div class="lbl" style="font-size:20px">Ada simpanan</div><div style="margin-top:4px;font-size:44px;font-weight:900;line-height:1.05">Letak <span class="g-text">deposit</span></div></div></div><div class="card card-gold" id="s2-r1" style="position:absolute;left:110px;top:728px;width:860px;height:170px;display:flex;align-items:center;gap:24px;padding:0 26px;"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg></div><div style="max-width:700px"><div class="lbl" style="font-size:20px">Simpanan untuk kecemasan</div><div style="margin-top:4px;font-size:44px;font-weight:900;line-height:1.05"><span class="g-text">Bincang</span> dulu</div></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s2-hd > *",{opacity:0,y:26},{opacity:1,y:0,duration:.35,ease:"power3.out",stagger:.08},.02);
+      tl.fromTo("#s2-r0",{opacity:0,x:70},{opacity:1,x:0,duration:.3,ease:"power3.out"},0.07);
+      tl.fromTo("#s2-r1",{opacity:0,x:70},{opacity:1,x:0,duration:.3,ease:"power3.out"},2.133);
+      tl.to("#s2-root > *",{opacity:0,y:-40,duration:.2,ease:"power2.in",stagger:.02},3.249);
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>
