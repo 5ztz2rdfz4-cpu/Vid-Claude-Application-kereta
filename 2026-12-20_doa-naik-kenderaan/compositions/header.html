@@ -1,0 +1,15 @@
+<template>
+  <style>#ov-root{position:absolute;inset:0;pointer-events:none}.r-text{color:#ff5a6e}</style>
+  <div id="ov-root" data-composition-id="header" data-width="1080" data-height="1920">
+<div id="hd-wrap" style="position:absolute;left:110px;top:228px;display:flex;align-items:center;gap:18px;opacity:0"><img src="assets/logo/mark_ondark.png" style="height:46px;width:auto" alt="" />
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:25px;font-weight:800;letter-spacing:.3em;color:#fff">SALAM</div><div style="font-size:13px;font-weight:600;letter-spacing:.42em;color:#d4a856">AUTOMOBILE</div></div></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hd-wrap",{opacity:0,y:-24},{opacity:1,y:0,duration:.6,ease:"power3.out"},5.340);
+      tl.to("#hd-wrap",{opacity:0,duration:.2},31.380);
+      window.__timelines["header"] = tl;
+    })();
+  </script>
+</template>

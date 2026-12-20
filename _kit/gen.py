@@ -45,8 +45,8 @@ for d in ["assets/logo", "assets/sfx"]:
 # ---------- timing ----------
 SC = SP["SCENES"]
 starts = [0.0] + [max(0.0, T(s["at"]) - 0.12) for s in SC[1:]]
-CTA_END = round(VEND + 0.45, 3)
-OUTRO = 4.0
+CTA_END = round(VEND + SP.get("CTA_TAIL", 0.45), 3)
+OUTRO = SP.get("OUTRO_D", 4.0)
 TOTAL = round(CTA_END + OUTRO, 3)
 assert TOTAL <= 40.0, f"too long: {TOTAL}"
 ends = starts[1:] + [CTA_END]
@@ -138,10 +138,12 @@ def pop_extras(sc, o, base_y):
 # ---------- scene builders ----------
 def s_hook(sc, o):
     chip = f'<div class="chip" style="font-size:24px;padding:10px 22px">{mk(o["chip"])}</div>' if o.get("chip") else ""
-    hh = f'<div class="sc-head center" id="{sc.id}-hd" style="top:300px">{chip}<div style="margin-top:22px;font-size:{o.get("size",92)}px;font-weight:900;line-height:1.02;letter-spacing:-0.02em">{mk(o["title"])}</div></div>'
+    hh = f'<div class="sc-head center" id="{sc.id}-hd" style="top:{o.get("ty",300)}px">{chip}<div style="margin-top:22px;font-size:{o.get("size",92)}px;font-weight:900;line-height:1.02;letter-spacing:-0.02em">{mk(o["title"])}</div></div>'
     sc.add(f'tl.fromTo("#{sc.id}-hd > *",{{opacity:0,y:30,scale:1.08}},{{opacity:1,y:0,scale:1,duration:.35,ease:"power3.out",stagger:.1}},0);')
     vy = o.get("vy", 700); vh = o.get("vh", 430)
     body = hh
+    if not (o.get("visuals") or o.get("visual")):
+        sc.add(f'tl.fromTo("#{sc.id}-hd",{{scale:1}},{{scale:1.05,duration:{max(1.0, sc.s1-sc.s0-.8):.2f},ease:"sine.inOut",immediateRender:false}},.45);')
     vs = o.get("visuals") or ([o["visual"]] if o.get("visual") else [])
     n = len(vs); gap = 30; w = (860 - gap * (n - 1)) // max(n, 1)
     for j, v in enumerate(vs):
@@ -334,7 +336,60 @@ def s_cta_komen(sc, o):
     sc.fx("whoosh", 0, .36); sc.fx("impact-bass-1", t, .3); sc.fx("pop", t + .5, .34); sc.fx("sparkle", t + .05, .15)
     return body
 
-BUILD = {"hook": s_hook, "steps": s_steps, "list": s_list, "compare": s_compare, "table": s_table, "big": s_big, "cta_bio": s_cta_bio, "cta_komen": s_cta_komen}
+AR_CSS = """
+.ar{font-family:'Amiri',serif;direction:rtl;unicode-bidi:isolate}
+.dw{display:inline-block;margin:0 .14em;color:rgba(255,255,255,.28)}
+.doa-card{position:absolute;left:90px;width:900px;padding:46px 40px 40px;border-radius:34px;background:linear-gradient(180deg,rgba(30,28,24,.92),rgba(16,16,19,.94));border:2px solid rgba(212,168,86,.55);box-shadow:0 0 0 1px rgba(212,168,86,.12),0 30px 80px rgba(0,0,0,.55),0 0 90px rgba(212,168,86,.12)}
+.doa-ln{text-align:center}.doa-ln+.doa-ln{margin-top:34px}
+.doa-ar{font-size:76px;font-weight:700;line-height:1.5}
+.doa-rm{margin-top:12px;font-size:30px;font-weight:600;font-style:italic;letter-spacing:.01em;color:#b89a62}
+.mn-wrap{position:absolute;left:110px;width:860px;display:flex;flex-direction:column;gap:22px}.mn-card{position:relative;width:860px;padding:24px 34px 26px;border-radius:28px}
+.mn-ar{font-size:40px;font-weight:700;line-height:1.45;color:#e8c77f;text-align:right}
+.mn-ms{margin-top:4px;font-size:42px;font-weight:900;line-height:1.1}
+"""
+def s_doa(sc, o):
+    """Arabic doa: lines of Arabic words light up gold as they are recited; rumi under each line"""
+    chip = f'<div class="chip" style="font-size:24px;padding:10px 24px">{mk(o.get("chip","DOA NAIK KENDERAAN"))}</div>'
+    body = (f'<div class="sc-head center" id="{sc.id}-hd" style="top:{o.get("hy",330)}px">{chip}'
+            f'<div style="margin-top:16px;font-size:30px;font-weight:700;letter-spacing:.14em;color:#8f8f98">{mk(o.get("src",""))}</div></div>')
+    sc.add(f'tl.fromTo("#{sc.id}-hd > *",{{opacity:0,y:24}},{{opacity:1,y:0,duration:.35,ease:"power3.out",stagger:.1}},.02);')
+    lines = ""; k = 0
+    for li, ln in enumerate(o["lines"]):
+        ws = ""
+        for w in ln["ar"].split():
+            wid = f"{sc.id}-w{k}"; ws += f'<span class="dw" id="{wid}">{H.escape(w)}</span>'
+            i = o["w0"] + k; t0 = round(max(0.02, T(i) - sc.s0 - 0.04), 3); d = max(0.12, W[i]["end"] - W[i]["start"])
+            sc.add(f'tl.fromTo("#{wid}",{{color:"rgba(255,255,255,.28)",textShadow:"0 0 0 rgba(0,0,0,0)"}},{{color:"#f3dca4",textShadow:"0 0 26px rgba(212,168,86,.55)",duration:{min(.25,d):.2f},ease:"power2.out",immediateRender:false}},{t0});')
+            sc.add(f'tl.fromTo("#{wid}",{{y:0}},{{y:-8,duration:{d/2:.2f},yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false}},{t0});')
+            k += 1
+        lid = f"{sc.id}-ln{li}"
+        lines += f'<div class="doa-ln" id="{lid}"><div class="doa-ar ar">{ws}</div><div class="doa-rm">{mk(ln["rm"])}</div></div>'
+        t_line = round(max(0.02, T(o["w0"] + ln["first"]) - sc.s0 - 0.04), 3)
+        sc.add(f'tl.fromTo("#{lid} .doa-rm",{{color:"#6f6450"}},{{color:"#e3c27f",duration:.3,immediateRender:false}},{t_line});')
+    body += f'<div class="doa-card" id="{sc.id}-card" style="top:{o.get("cy",500)}px">{lines}</div>'
+    sc.add(f'tl.fromTo("#{sc.id}-card",{{opacity:0,y:60,scale:.95}},{{opacity:1,y:0,scale:1,duration:.5,ease:"power3.out"}},.1);')
+    sc.add(f'tl.fromTo("#{sc.id}-card",{{boxShadow:"0 0 0 1px rgba(212,168,86,.12),0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(212,168,86,.10)"}},{{boxShadow:"0 0 0 1px rgba(212,168,86,.30),0 30px 80px rgba(0,0,0,.55),0 0 140px rgba(212,168,86,.30)",duration:{max(1.0,(sc.s1-sc.s0)/2-.3):.2f},yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false}},.6);')
+    # no SFX over the recitation (and gen leaves music to the spec: see BGM_MUTE)
+    return body
+
+def s_meaning(sc, o):
+    """MAKSUDNYA: stacked cards, Arabic fragment (gold, rtl) over its Malay meaning, each on its cue"""
+    body = head(sc, o, center=True)
+    N = len(o["items"]); body += f'<div class="mn-wrap" style="top:{o.get("y0", 500)}px">'
+    for j, it in enumerate(o["items"]):
+        cid = f"{sc.id}-m{j}"; t = sc.L(it["at"])
+        body += (f'<div class="card mn-card" id="{cid}">'
+                 f'<div class="mn-ar ar">{H.escape(it["ar"])}</div><div class="mn-ms">{mk(it["ms"])}</div></div>')
+        sc.add(f'tl.fromTo("#{cid}",{{opacity:0,x:80}},{{opacity:1,x:0,duration:.34,ease:"power3.out"}},{t});')
+        sc.add(f'tl.fromTo("#{cid}",{{borderColor:"rgba(255,255,255,.09)"}},{{borderColor:"rgba(212,168,86,.85)",duration:.25,immediateRender:false}},{t});')
+        if j + 1 < N:
+            tn = sc.L(o["items"][j + 1]["at"])
+            sc.add(f'tl.to("#{cid}",{{borderColor:"rgba(255,255,255,.09)",opacity:.55,duration:.3}},{tn});')
+        sc.fx("whoosh-short", t - .04, .2); sc.fx("pop", t + .02, .3)
+    body += "</div>" + pop_extras(sc, o, 600)
+    return body
+
+BUILD = {"hook": s_hook, "steps": s_steps, "list": s_list, "compare": s_compare, "table": s_table, "big": s_big, "cta_bio": s_cta_bio, "cta_komen": s_cta_komen, "doa": s_doa, "meaning": s_meaning}
 CTA_CSS = """
 .ct-phone{position:absolute;left:130px;top:590px;width:420px;height:600px;border-radius:52px;background:#0d0d10;border:3px solid rgba(212,168,86,.7);box-shadow:0 0 0 8px #1b1b20,0 30px 70px rgba(0,0,0,.6),0 0 50px rgba(212,168,86,.2);overflow:hidden}
 .ct-notch{position:absolute;left:150px;top:14px;width:120px;height:26px;border-radius:14px;background:#1b1b20}
@@ -355,7 +410,7 @@ for i, (o, s0, s1) in enumerate(zip(SC, starts, ends)):
     D = round(s1 - s0, 3)
     if o["type"] not in ("cta_bio", "cta_komen"):
         sc.add(f'tl.to("#{sid}-root > *",{{opacity:0,y:-40,duration:.2,ease:"power2.in",stagger:.02}},{max(.3, D-.24):.3f});')
-    css = CSS_COMMON + (CTA_CSS if o["type"] == "cta_bio" else "")
+    css = CSS_COMMON + (CTA_CSS if o["type"] == "cta_bio" else "") + (AR_CSS if o["type"] in ("doa", "meaning") else "")
     comp = f'''<template>
   <style>#{sid}-root{{position:absolute;inset:0}}{css}</style>
   <div id="{sid}-root" data-composition-id="{sid}" data-width="1080" data-height="1920">
@@ -428,8 +483,12 @@ SFX += [("whoosh-cinematic", CTA_END - .01, .3, {"fo": .4}), ("impact-bass-1", C
 # ---------- captions ----------
 GOLD = {x.lower() for x in SP.get("GOLD", [])}; RED = {x.lower() for x in SP.get("RED", [])}
 def key(t): return t.lower().strip(".,?!:;\"'")
+NOCAP = [(T(a), T(b)) for a, b in SP.get("NOCAP", [])]
 groups = []; cur = []
 for i, w in enumerate(W):
+    if any(a - .01 <= w["start"] <= b + .01 for a, b in NOCAP):
+        if cur: groups.append(cur); cur = []
+        continue
     cur.append(w)
     endp = w["text"][-1] in ".?!"; comma = w["text"][-1] in ",:;"
     nxt_gap = W[i + 1]["start"] - w["end"] if i + 1 < len(W) else 9
@@ -451,6 +510,8 @@ open(os.path.join(P, "compositions/captions.html"), "w").write(open(os.path.join
 
 # ---------- audio ----------
 A = os.path.join(P, "assets/audio")
+MUTE = [(T(a) - .1, W[b]["end"] + .25) for a, b in SP.get("BGM_MUTE", [])]
+SFX = [x for x in SFX if not any(a - .2 <= x[1] <= b for a, b in MUTE)]
 if not os.path.exists(os.path.join(A, "voice.wav")) or not os.path.exists(os.path.join(A, "bgm.wav")) or "--audio" in sys.argv:
     run(f'ffmpeg -nostdin -loglevel error -y -i "{P}/voice.mp3" -ar 48000 -ac 1 "{A}/v_raw.wav"')
     import numpy as np, soundfile as sf
@@ -465,6 +526,12 @@ if not os.path.exists(os.path.join(A, "voice.wav")) or not os.path.exists(os.pat
     run(f'ffmpeg -nostdin -loglevel error -y -i "{A}/bgm_loop.wav" -af "loudnorm=I=-20:TP=-2" -ar 48000 -ac 2 "{A}/bgm_n.wav"')
     run(f'python3 "{KIT}/tools/duck.py" "{A}/bgm_n.wav" "{A}/voice.wav" "{A}/bgm.wav" {SP.get("BGM_DB",-2.5)}')
     for f in ("bgm_loop.wav", "bgm_n.wav"): os.remove(os.path.join(A, f))
+    if MUTE:  # silence the music bed (with short fades) over e.g. a Quran/doa recitation
+        x, sr = sf.read(f"{A}/bgm.wav"); g = np.ones(len(x))
+        for a, b in MUTE:
+            i0, i1, i2, i3 = (int(max(0, v) * sr) for v in (a - .45, a, b, b + .6))
+            g[i0:i1] = np.minimum(g[i0:i1], np.linspace(1, 0, i1 - i0)); g[i1:i2] = 0; g[i2:i3] = np.minimum(g[i2:i3], np.linspace(0, 1, i3 - i2))
+        sf.write(f"{A}/bgm.wav", x * (g[:, None] if x.ndim == 2 else g), sr)
 VD = dur(os.path.join(A, "voice.wav"))
 sfx_d = {}
 def sd(n):
