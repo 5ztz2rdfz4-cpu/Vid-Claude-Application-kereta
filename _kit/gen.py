@@ -128,9 +128,14 @@ def pop_extras(sc, o, base_y):
     out = ""
     for j, b in enumerate(o.get("badges", [])):  # {"text","at","x","y","kind":"badge"|"stamp"}
         cls = b.get("kind", "badge"); bid = f"{sc.id}-b{j}"
-        out += f'<div class="{cls}" id="{bid}" style="left:{b.get("x",600)}px;top:{b.get("y",base_y)}px">{mk(b["text"])}</div>'
+        rot = b.get("rot", -10 if cls == "stamp" else -6)
+        if b.get("center"):
+            out += (f'<div style="position:absolute;left:0;top:{b.get("y",base_y)}px;width:1080px;display:flex;justify-content:center">'
+                    f'<div class="{cls}" id="{bid}" style="position:relative;transform:rotate({rot}deg)">{mk(b["text"])}</div></div>')
+        else:
+            out += f'<div class="{cls}" id="{bid}" style="left:{b.get("x",600)}px;top:{b.get("y",base_y)}px;transform:rotate({rot}deg)">{mk(b["text"])}</div>'
         t = sc.L(b["at"])
-        sc.add(f'tl.fromTo("#{bid}",{{opacity:0,scale:2.2}},{{opacity:1,scale:1,duration:.28,ease:"back.out(1.8)"}},{t});')
+        sc.add(f'tl.fromTo("#{bid}",{{opacity:0,scale:2.2,rotation:{rot}}},{{opacity:1,scale:1,rotation:{rot},duration:.28,ease:"back.out(1.8)"}},{t});')
         sc.fx("impact-bass-1" if cls == "stamp" else "pop", t, .32 if cls == "stamp" else .4)
         if cls == "badge": sc.fx("sparkle", t, .15)
     return out
@@ -389,7 +394,30 @@ def s_meaning(sc, o):
     body += "</div>" + pop_extras(sc, o, 600)
     return body
 
-BUILD = {"hook": s_hook, "steps": s_steps, "list": s_list, "compare": s_compare, "table": s_table, "big": s_big, "cta_bio": s_cta_bio, "cta_komen": s_cta_komen, "doa": s_doa, "meaning": s_meaning}
+def s_bless(sc, o):
+    """closing wish: kicker + big lines revealed on their cue words, floating cut-out image below (no card)"""
+    y = o.get("y0", 330)
+    body = f'<div id="{sc.id}-k" style="position:absolute;left:0;top:{y}px;width:1080px;text-align:center"><span class="kicker">{mk(o.get("kicker",""))}</span></div>'
+    sc.add(f'tl.fromTo("#{sc.id}-k",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.35,ease:"power3.out"}},.03);')
+    y += 64
+    for j, ln in enumerate(o["lines"]):
+        lid = f"{sc.id}-l{j}"; t = sc.L(ln["at"]); sz = ln.get("size", 72)
+        body += f'<div id="{lid}" style="position:absolute;left:0;top:{y}px;width:1080px;text-align:center;font-size:{sz}px;font-weight:900;line-height:1.05;letter-spacing:-.01em"><span class="{ln.get("cls","")}">{mk(ln["t"])}</span></div>'
+        sc.add(f'tl.fromTo("#{lid}",{{opacity:0,y:30,scale:1.12}},{{opacity:1,y:0,scale:1,duration:.32,ease:"back.out(1.6)"}},{t});')
+        sc.fx(ln.get("sfx", "pop"), t, .3)
+        y += int(sz * 1.08) + ln.get("gap", 10)
+    if o.get("img"):
+        vy = o.get("vy", y + 40); vh = o.get("vh", 1360 - vy)
+        body += (f'<div id="{sc.id}-v" style="position:absolute;left:0;top:{vy}px;width:1080px;height:{vh}px;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)">'
+                 f'<div style="position:absolute;left:50%;top:40%;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,86,.30),rgba(212,168,86,0) 65%)"></div>'
+                 f'<img src="{img(o["img"])}" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;object-position:50% 0%" /></div>')
+        sc.add(f'tl.fromTo("#{sc.id}-v",{{opacity:0,y:80}},{{opacity:1,y:0,duration:.6,ease:"power3.out"}},.1);')
+        sc.add(f'tl.fromTo("#{sc.id}-v",{{y:0}},{{y:-24,duration:{max(1.0, sc.s1-sc.s0-.8):.2f},ease:"sine.inOut",immediateRender:false}},.7);')
+    sc.fx("whoosh-short", 0, .24)
+    if o.get("sparkle_at") is not None: sc.fx("sparkle", sc.L(o["sparkle_at"]), .22)
+    return body
+
+BUILD = {"hook": s_hook, "steps": s_steps, "list": s_list, "compare": s_compare, "table": s_table, "big": s_big, "cta_bio": s_cta_bio, "cta_komen": s_cta_komen, "doa": s_doa, "meaning": s_meaning, "bless": s_bless}
 CTA_CSS = """
 .ct-phone{position:absolute;left:130px;top:590px;width:420px;height:600px;border-radius:52px;background:#0d0d10;border:3px solid rgba(212,168,86,.7);box-shadow:0 0 0 8px #1b1b20,0 30px 70px rgba(0,0,0,.6),0 0 50px rgba(212,168,86,.2);overflow:hidden}
 .ct-notch{position:absolute;left:150px;top:14px;width:120px;height:26px;border-radius:14px;background:#1b1b20}
@@ -499,7 +527,7 @@ out = []; js = []
 for gi, g in enumerate(groups):
     st = max(0.0, g[0]["start"] - 0.08)
     nx = groups[gi + 1][0]["start"] - 0.08 if gi + 1 < len(groups) else CTA_END
-    en = min(nx, g[-1]["end"] + 0.9)
+    en = min([nx, g[-1]["end"] + 0.9] + [a - .1 for a, b in NOCAP if a > g[-1]["end"]])
     spans = []
     for wi, w in enumerate(g):
         k = key(w["text"]); cls = "cw" + (" kg" if k in GOLD else "") + (" kr" if k in RED else "")

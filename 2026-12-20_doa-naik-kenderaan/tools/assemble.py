@@ -7,10 +7,12 @@ SR = 44100
 def load(n):
     subprocess.run(f'ffmpeg -nostdin -loglevel error -y -i "{S}/{n}.mp3" -ar {SR} -ac 1 "{S}/{n}.wav"', shell=True, check=True)
     return sf.read(f"{S}/{n}.wav")[0]
-X = {n: load(n) for n in ("a2", "b", "c")}
+X = {n: load(n) for n in ("a2", "b", "c", "d")}
 # (clip, t0, t1, silence_after)
-PLAN = [("a2", 0.0, 5.04, 0.30), ("b", 0.0, 9.76, 0.30),
-        ("c", 1.18, 5.45, 0.30), ("c", 5.78, 13.45, 0.30), ("c", 13.68, 17.04, 0.0)]
+PLAN = [("a2", 0.0, 4.98, 0.30), ("b", 0.0, 9.56, 0.30),
+        ("c", 1.18, 5.45, 0.30), ("c", 5.78, 8.50, 0.30), ("c", 8.85, 12.02, 0.30),
+        ("d", 0.0, 5.19, 0.30),                     # added line: Semoga perjalanan kita dipermudahkan...
+        ("c", 12.46, 13.40, 0.30), ("c", 13.68, 16.92, 0.0)]
 out = []; times = []; words = []; t = 0.0; F = int(0.012 * SR)
 for clip, a, b, gap in PLAN:
     seg = X[clip][int(a * SR):int(b * SR)].copy()

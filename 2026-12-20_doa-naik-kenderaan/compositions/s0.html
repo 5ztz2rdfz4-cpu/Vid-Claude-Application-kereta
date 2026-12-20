@@ -13,16 +13,16 @@
 .lbl{font-size:22px;font-weight:800;letter-spacing:.24em;color:#d4a856;text-transform:uppercase}
 </style>
   <div id="s0-root" data-composition-id="s0" data-width="1080" data-height="1920">
-<div class="sc-head center" id="s0-hd" style="top:640px"><div class="chip" style="font-size:24px;padding:10px 22px">PERINGATAN</div><div style="margin-top:22px;font-size:100px;font-weight:900;line-height:1.02;letter-spacing:-0.02em">MASUK KERETA,<br />TERUS <span class="g-text">JALAN?</span></div></div><div class="stamp" id="s0-b0" style="left:255px;top:960px">JANGAN LUPA!</div><div class="badge" id="s0-b1" style="left:215px;top:1095px">DOA NAIK KENDERAAN</div>
+<div class="sc-head center" id="s0-hd" style="top:640px"><div class="chip" style="font-size:24px;padding:10px 22px">PERINGATAN</div><div style="margin-top:22px;font-size:100px;font-weight:900;line-height:1.02;letter-spacing:-0.02em">MASUK KERETA,<br />TERUS <span class="g-text">JALAN?</span></div></div><div style="position:absolute;left:0;top:960px;width:1080px;display:flex;justify-content:center"><div class="stamp" id="s0-b0" style="position:relative;transform:rotate(-10deg)">JANGAN LUPA!</div></div><div style="position:absolute;left:0;top:1100px;width:1080px;display:flex;justify-content:center"><div class="badge" id="s0-b1" style="position:relative;transform:rotate(0deg)">DOA NAIK KENDERAAN</div></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#s0-hd > *",{opacity:0,y:30,scale:1.08},{opacity:1,y:0,scale:1,duration:.35,ease:"power3.out",stagger:.1},0);
-      tl.fromTo("#s0-hd",{scale:1},{scale:1.05,duration:4.44,ease:"sine.inOut",immediateRender:false},.45);
-      tl.fromTo("#s0-b0",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.28,ease:"back.out(1.8)"},2.29);
-      tl.fromTo("#s0-b1",{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.28,ease:"back.out(1.8)"},3.41);
-      tl.to("#s0-root > *",{opacity:0,y:-40,duration:.2,ease:"power2.in",stagger:.02},5.000);
+      tl.fromTo("#s0-hd",{scale:1},{scale:1.05,duration:4.38,ease:"sine.inOut",immediateRender:false},.45);
+      tl.fromTo("#s0-b0",{opacity:0,scale:2.2,rotation:-10},{opacity:1,scale:1,rotation:-10,duration:.28,ease:"back.out(1.8)"},2.29);
+      tl.fromTo("#s0-b1",{opacity:0,scale:2.2,rotation:0},{opacity:1,scale:1,rotation:0,duration:.28,ease:"back.out(1.8)"},3.41);
+      tl.to("#s0-root > *",{opacity:0,y:-40,duration:.2,ease:"power2.in",stagger:.02},4.940);
       window.__timelines["s0"] = tl;
     })();
   </script>
