@@ -78,7 +78,11 @@ put(rev(BEAT*3.9,[(0,1800),(.7,5200),(.82,3300),(1.55,6000),(1.68,4000),(2.35,67
 put(F['impact-bass-1'],28,.95); put(slam(1.),28,.9); put(slam(.88),0,.85,at=v(29)+.12); put(slam(.74,1.2),0,.95,at=v(28)+1.168+.16); put(sub(1.8,130,30,.2),0,.55,at=v(28)+1.168+.16); put(F['sparkle'],0,.28,at=v(28)+1.168+.6)
 X=X[:NS]
 # ---- lagu: b-17 -> b28, sambung ke 3 hentaman akhir lagu
-song=load('song.wav'); s0=19.685-17*BEAT; cut=int(28*BEAT*SR+17*BEAT*SR); M=np.zeros((NS,2)); i0=int(s0*SR); xf=int(.012*SR); M[:cut]=song[i0:i0+cut]; e=int(58.866*SR); tail=song[e-xf:e-xf+NS-cut+xf]; w=np.linspace(0,1,xf)[:,None]; M[cut-xf:cut]=M[cut-xf:cut]*(1-w)+tail[:xf]*w; n=len(tail)-xf; M[cut:cut+n]=tail[xf:]
+song=load('song.wav')[:int(59.90*SR)]      # selepas 59.92 s = bunyi closing TikTok, JANGAN guna
+s0=19.685-17*BEAT; cut=int(45*BEAT*SR); M=np.zeros((NS,2)); i0=int(s0*SR); xf=int(.012*SR); M[:cut]=song[i0:i0+cut]
+e=int(19.682*SR); n=int((4*BEAT+.16)*SR); tail=song[e-xf:e+n].copy(); q=int(.07*SR); tail[-q:]*=np.linspace(1,0,q)[:,None]     # penutup: 1 bar drop sebenar + hentaman, lepas tu gema
+w=np.linspace(0,1,xf)[:,None]; M[cut-xf:cut]=M[cut-xf:cut]*(1-w)+tail[:xf]*w; M[cut:cut+n]=tail[xf:]
+z=tail[-int(.9*SR):]; wet=verb(z,1.8,.42)[:]; wet[:len(z)]-=z; p=cut+n-len(z); k=min(len(wet),NS-p); r=np.clip(np.arange(k)/len(z),0,1)[:,None]**3; M[p:p+k]+=wet[:k]*r
 M[:int(.05*SR)]*=np.linspace(0,1,int(.05*SR))[:,None]
 fo=int(.5*SR); 
 g=np.ones(NS); t=np.arange(NS)/SR
@@ -90,5 +94,5 @@ def lim(x,c=.86,rel=.07):
     for i in range(m): y=min(d[i],1-(1-y)*k); g[i]=y
     g=np.minimum(g,np.r_[g[1:],1]); e=np.interp(np.arange(len(x)),(np.arange(m)+.5)*B,g); e=uniform_filter1d(np.minimum(e,1),w); return np.clip(x*e[:,None],-.89,.89)
 def save(x,f): x=x.copy(); x[-fo:]*=np.linspace(1,0,fo)[:,None]**1.5; subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-',f],input=x.astype(np.float32).tobytes(),check=True)
-mus=M/np.abs(M).max()*.74; fx=X*.54
+mus=M/1.0000*.74; fx=X*.54
 save(lim(mus*g[:,None]+fx),'mix.wav'); save(lim(fx*1.25),'sfx.wav'); r=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); print('RMS lagu',round(r(mus),1),'SFX',round(r(fx),1),'puncak jumlah',round(np.abs(mus*g[:,None]+fx).max(),2))

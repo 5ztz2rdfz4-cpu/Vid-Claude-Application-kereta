@@ -31,4 +31,6 @@ Kereta personal: **tiada logo, bar atau CTA Salam Automobile**. No plate sengaja
 
 Mask bonet 5508 dibaiki dari mask bingkai 12 + tracking `car08` (bonet memantul langit, model tersilap).
 
+Fail lagu diambil dari video TikTok: lagu habis pada 59.92 s, selepas itu bunyi closing TikTok (jangan guna). Penutup guna semula drop pada 19.68 s.
+
 Klip mentah dan fail lagu tidak disimpan dalam repo (saiz dan hak cipta lagu).
