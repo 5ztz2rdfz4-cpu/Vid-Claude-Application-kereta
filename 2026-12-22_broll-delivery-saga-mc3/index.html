@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>B-Roll Delivery · Proton Saga MC3 1.5 Executive · Salam Automobile</title>
+<script src="lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Anton";src:url(assets/anton-latin-400-normal.woff2)}
+@font-face{font-family:"Montserrat";font-weight:600;src:url(assets/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:"Montserrat";font-weight:700;src:url(assets/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:"Montserrat";font-weight:800;src:url(assets/montserrat-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0d}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0b0d;font-family:"Montserrat",sans-serif}
+#footage{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,12,.42) 0%,rgba(8,8,12,.22) 34%,rgba(8,8,12,0) 52%)}
+#cream{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 36%,#fffaf1 0%,#f4ede1 48%,#e2d5bf 100%);opacity:0}
+#gl{position:absolute;inset:0;width:1080px;height:1920px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.42))}
+#bar{position:absolute;left:60px;top:1330px;width:840px;height:150px;border-radius:22px;background:rgba(13,13,17,.86);border:1.5px solid rgba(255,255,255,.10);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#bar .edge{position:absolute;left:24px;top:26px;width:7px;height:98px;border-radius:4px;background:linear-gradient(180deg,#f8e6b4,#d4a856 50%,#9e7434)}
+#bar .kick{position:absolute;left:54px;top:26px;font-weight:700;font-size:23px;letter-spacing:.14em;color:#e0bd78;white-space:nowrap}
+#bar .slot{position:absolute;left:54px;top:62px;width:760px;height:66px;overflow:hidden}
+#bar .ln{position:absolute;left:0;top:0;height:66px;line-height:66px;font-family:"Anton";font-size:50px;letter-spacing:.02em;color:#fff;white-space:nowrap}
+#bar .ln i{font-style:normal;color:#f0b93a;padding:0 14px}
+#cta{position:absolute;left:0;top:1170px;width:1080px;display:flex;flex-direction:column;align-items:center;gap:30px}
+#link{display:flex;align-items:center;gap:24px;height:136px;padding:0 54px;border-radius:68px;background:linear-gradient(180deg,#24252d,#121317);box-shadow:0 22px 44px rgba(60,40,10,.32),inset 0 2px 0 rgba(255,255,255,.14);font-family:"Anton";font-size:66px;letter-spacing:.03em;color:#fff}
+#link svg{width:58px;height:58px;stroke:#f0b93a;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#follow{font-weight:800;font-size:38px;letter-spacing:.05em;color:#1b1c22}
+#follow b{color:#8a5a12}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="33.6" data-width="1080" data-height="1920">
+  <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="27.2" data-track-index="0" muted playsinline></video>
+  <div id="shade"></div>
+  <div id="cream"></div>
+  <div id="bar"><div class="edge"></div><div class="kick">SALAM AUTOMOBILE</div><div class="slot">
+    <div class="ln" id="l0">PROTON SAGA MC3</div>
+    <div class="ln" id="l1">SAGA MC3<i>•</i>1.5 EXECUTIVE</div>
+    <div class="ln" id="l2">READY STOCK<i>•</i>KLIK LINK DI BIO</div>
+  </div></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="cta">
+    <div id="link"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.700 1.700"/><path d="M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></svg><span>KLIK LINK DI BIO</span></div>
+    <div id="follow">FOLLOW <b>SALAM AUTOMOBILE</b></div>
+  </div>
+  <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="33.6" data-track-index="10" data-volume="1"></audio>
+  <audio id="sfx1" class="clip" src="assets/impact-bass-1.mp3" data-start="26.846" data-duration="2.1" data-track-index="11" data-volume="0.5"></audio>
+  <audio id="sfx2" class="clip" src="assets/sparkle.mp3" data-start="28.93" data-duration="1.4" data-track-index="12" data-volume="0.22"></audio>
+</div>
+<script type="module">
+import { create, B } from "./text3d.js";
+const tl = gsap.timeline({ paused: true });
+const END = B(48);
+// bar maklumat
+tl.fromTo("#bar", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }, B(0) + 0.15);
+const seq = [["#l0", B(0)], ["#l1", B(16)], ["#l2", B(28)]];
+seq.forEach(([id, t], i) => {
+  if (i) tl.fromTo(id, { yPercent: 110 }, { yPercent: 0, duration: 0.3, ease: "power3.out" }, t);
+  if (seq[i + 1]) tl.fromTo(id, { yPercent: 0 }, { yPercent: -110, duration: 0.3, ease: "power3.in", immediateRender: false }, seq[i + 1][1] - 0.12);
+});
+tl.to("#bar", { opacity: 0, y: 40, duration: 0.16, ease: "power2.in" }, B(40) - 0.16);
+// gelap di atas hanya bila ada teks 3D
+[[B(3.8), B(7.9)], [B(11.8), B(15.8)], [B(19.8), B(35.8)]].forEach(([a, b]) => { tl.to("#shade", { opacity: 0, duration: 0.2 }, a); tl.to("#shade", { opacity: 1, duration: 0.2 }, b); });
+tl.set("#cream", { opacity: 1 }, END); tl.set("#shade", { opacity: 0 }, END);
+tl.fromTo("#link", { y: 90, scale: 0.6, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.9)" }, B(52));
+tl.fromTo("#follow", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, B(53));
+for (let n = 54; n < 60; n += 1) tl.fromTo("#link", { scale: 1 }, { scale: 1.045, duration: 0.09, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, B(n));
+tl.set({}, {}, 33.6);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let gl = null, last = 0;
+window.__hf.buildReady["text3d"] = create(document.getElementById("gl")).then((g) => { gl = g; gl.render(last); window.ready = 1; window.R = { render: (t) => { tl.time(t); gl.render(t); } }; });
+window.addEventListener("hf-seek", (e) => { last = e.detail.time; if (gl) gl.render(last); });
+</script>
+</body>
+</html>

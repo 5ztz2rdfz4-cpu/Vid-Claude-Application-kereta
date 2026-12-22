@@ -1,0 +1,1 @@
+{"name":"broll-delivery-saga-mc3","private":true,"type":"module","scripts":{"check":"npx --yes hyperframes@0.10.62 check","render":"npx --yes hyperframes@0.10.62 render"}}
