@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Showroom Digital Salam Automobile (BM)</title>
+<script src="lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Montserrat";font-weight:600;src:url(assets/fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:"Montserrat";font-weight:700;src:url(assets/fonts/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:"Montserrat";font-weight:800;src:url(assets/fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:"Montserrat";font-weight:900;src:url(assets/fonts/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0b0b0d}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0b0b0d;font-family:"Montserrat",sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.g{background:linear-gradient(180deg,#f8e6b4 0%,#e0b766 48%,#a87b36 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* latar */
+#glow{position:absolute;inset:-200px;background:radial-gradient(1100px 700px at 18% 14%,rgba(150,108,45,.34),rgba(0,0,0,0) 70%),radial-gradient(1100px 800px at 86% 84%,rgba(150,96,28,.22),rgba(0,0,0,0) 70%),linear-gradient(180deg,#141416,#0b0b0d 55%,#08080a)}
+#songket{position:absolute;left:-120px;top:-120px;width:2160px;height:1440px;opacity:.08}
+.lampu{position:absolute;top:-160px;width:560px;height:1150px;filter:blur(22px)}.lampu i{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,214,130,.36),rgba(255,214,130,0) 85%);clip-path:polygon(42% 0,58% 0,92% 100%,8% 100%)}
+.bk{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(246,222,160,.95) 0%,rgba(212,168,86,0) 70%)}
+#vig{background:radial-gradient(1800px 1100px at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+/* laptop 2D: skrin 1160x725 */
+.sc{visibility:hidden}
+.lp{position:absolute;top:116px;width:1184px;height:749px;border-radius:26px;background:linear-gradient(135deg,#f3d793,#a5772f 30%,#e7c175 55%,#8c6327 80%,#e0b766);box-shadow:0 34px 80px rgba(0,0,0,.6),0 0 90px rgba(212,168,86,.16)}
+.lp .in{position:absolute;inset:3.500px;border-radius:23px;background:#050506}
+.tp{position:absolute;top:864px;height:20px;width:1264px;border-radius:3px 3px 22px 22px;background:linear-gradient(180deg,#ffe9b8 0,#d9ab55 22%,#8c6327 70%,#4d3510);box-shadow:0 22px 40px rgba(0,0,0,.6)}
+.tp i{position:absolute;left:542px;top:0;width:180px;height:8px;border-radius:0 0 9px 9px;background:#5d4216}
+.sk{position:absolute;top:128px;width:1160px;height:725px;border-radius:13px;overflow:hidden}
+.vd{position:absolute;left:0;top:0;width:1160px;height:725px;object-fit:cover}
+.kol{position:absolute;top:116px;width:560px;height:769px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.ttl{margin-bottom:8px}
+.kick{font-size:25px;font-weight:700;letter-spacing:.2em;color:#d4a856;white-space:nowrap}
+.h1{margin-top:12px;font-weight:900;letter-spacing:-.025em;line-height:1.08;white-space:nowrap}.h1 .g{display:inline-block;padding:0 .06em .12em 0;margin-bottom:-.12em}
+/* kad */
+.co{position:relative;padding:22px 28px 24px;border-radius:26px;background:linear-gradient(180deg,#24252b,#131317);border:2px solid rgba(243,220,164,.55);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 50px rgba(212,168,86,.14)}
+.br{display:flex;gap:20px}.br .co{flex:1}
+.co .a{font-size:25px;font-weight:700;color:#c9c9cf;letter-spacing:.01em;white-space:nowrap}
+.co .b{font-size:64px;font-weight:900;letter-spacing:-.02em;line-height:1.14;white-space:nowrap}
+.co .c{font-size:24px;font-weight:600;color:#c9c9cf;white-space:nowrap}
+.sw{display:flex;gap:18px;margin-top:14px}.sw i{width:62px;height:62px;border-radius:50%;border:3px solid rgba(255,255,255,.35)}
+.gold{background:linear-gradient(180deg,#f8e6b4,#e0b766 50%,#b9883d);border:none;color:#1b1407}.gold .a,.gold .c{color:#3d2c0c}
+#fade{left:0;top:880px;height:200px;width:1920px;background:linear-gradient(180deg,rgba(10,10,12,0) 0,rgba(10,10,12,.8) 60px,#0a0a0c 120px)}
+/* kepala */
+#hd{position:absolute;left:0;top:30px;width:1920px;display:flex;justify-content:center;align-items:center;gap:15px}
+#hd img{width:84px;height:auto}#hd b{display:block;font-size:26px;font-weight:900;letter-spacing:.12em;line-height:1}#hd span{display:block;margin-top:5px;font-size:12.200px;font-weight:700;letter-spacing:.345em;color:#d4a856}
+/* sari kata */
+.cp{position:absolute;left:210px;width:1500px;top:910px;text-align:center;font-size:58px;font-weight:800;line-height:1.16;visibility:hidden;text-shadow:0 4px 18px rgba(0,0,0,.65);white-space:nowrap}
+.cp span{display:inline-block;margin:0 .13em;color:rgba(255,255,255,.38)}
+#nota{position:absolute;left:0;width:1920px;top:1002px;text-align:center;font-size:28px;font-weight:600;color:#a3a3ac}
+/* pembukaan */
+#gl{pointer-events:none}
+.kr{position:absolute;filter:drop-shadow(0 26px 22px rgba(0,0,0,.6))}
+#i1,#i2{position:absolute;left:0;top:118px;width:1920px;text-align:center}
+#i2{top:150px}
+.big{font-size:116px;font-weight:900;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+#badge{position:absolute;left:1010px;top:150px;width:680px;display:flex;justify-content:flex-start}
+#badge div{padding:14px 40px 16px;border-radius:26px;font-size:66px;font-weight:900;letter-spacing:-.01em;background:linear-gradient(180deg,#f8e6b4,#e0b766 50%,#b9883d);color:#1b1407;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 80px rgba(255,198,92,.45)}
+/* tirai */
+.tr{position:absolute;top:-20px;width:965px;height:1120px;overflow:hidden}
+.tr .f{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0c0d10 0,#23262c 22px,#3b4049 44px,#2a2e35 58px,#121418 80px,#0c0d10 96.500px)}
+.tr .sh{position:absolute;inset:0}
+.tr .e{position:absolute;top:0;bottom:0;width:9px;background:linear-gradient(90deg,#8c6327,#ffe6a8 45%,#ffc65c 60%,#8c6327);box-shadow:0 0 26px rgba(255,198,92,.55)}
+.tL{left:0;transform-origin:0 50%}.tR{right:0;transform-origin:100% 50%}
+.tL .sh{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 60%,rgba(255,210,130,.14))}.tR .sh{background:linear-gradient(270deg,rgba(0,0,0,.55),rgba(0,0,0,0) 60%,rgba(255,210,130,.14))}
+.tL .e{right:0}.tR .e{left:0}
+#beam{position:absolute;left:760px;top:0;width:400px;height:1080px;background:radial-gradient(50% 60% at 50% 50%,rgba(255,226,160,.95),rgba(255,198,92,.35) 40%,rgba(255,198,92,0) 72%)}
+#val{position:absolute;left:0;top:0;width:1920px;height:84px;background:repeating-linear-gradient(90deg,#0c0d10 0,#2b2f36 27px,#3f454f 54px,#14161a 100px,#0c0d10 108px);border-bottom:6px solid #e0b766;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+#hook{text-align:center}
+#hook img{position:absolute;left:840px;top:112px;width:240px;height:auto}
+#hook .w{position:absolute;left:0;width:1920px;font-weight:900;letter-spacing:-.035em;line-height:1;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+#hook .w.g{text-shadow:none;filter:drop-shadow(0 8px 20px rgba(0,0,0,.75))}
+/* transisi */
+#garis{position:absolute;top:0;left:-9px;width:18px;height:1080px;background:linear-gradient(90deg,#a87b36,#fff0c4 50%,#a87b36);box-shadow:0 0 60px 14px rgba(255,198,92,.55);visibility:hidden}
+#garis i{position:absolute;left:-41px;top:440px;width:100px;height:100px;border-radius:50%;background:#ffc65c;box-shadow:0 10px 40px rgba(0,0,0,.5);display:grid;place-items:center}
+.bl{position:absolute;left:-400px;width:2720px;height:330px;transform:rotate(-14deg);background:linear-gradient(180deg,#f8e6b4,#e0b766 45%,#a87b36)}
+.bl.k{background:linear-gradient(180deg,#30353d,#16181c)}
+/* cta */
+#url{display:flex}
+#url div{display:flex;align-items:center;gap:14px;padding:15px 30px;border-radius:50px;background:rgba(20,20,24,.94);border:2px solid rgba(243,220,164,.5);font-size:32px;font-weight:700;white-space:nowrap}
+#pil{display:flex}
+#pil div{display:flex;align-items:center;gap:20px;padding:26px 40px 28px;border-radius:80px;font-size:48px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;color:#1b1407;background:linear-gradient(180deg,#f8e6b4,#e0b766 50%,#b9883d);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 90px rgba(255,198,92,.4)}
+#jari{position:absolute;left:430px;top:70px;width:72px;height:92px}
+/* penutup */
+#ou{background:radial-gradient(1200px 900px at 50% 42%,#fdfaf3 0%,#f4ede1 55%,#e9dfcc 100%);clip-path:circle(0% at 50% 50%)}
+#ou-logo{position:absolute;left:605px;top:84px;width:710px;height:478px}#ou-logo img,#ou-shine{position:absolute;left:0;top:0;width:710px;height:478px}
+#ou-shine{-webkit-mask-image:url(assets/logo/full_onlight.png);mask-image:url(assets/logo/full_onlight.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,250,230,.95) 50%,rgba(255,255,255,0) 60%) 100% 0/300% 100%}
+#ou-line{position:absolute;left:0;top:634px;width:1920px;text-align:center;font-size:34px;font-weight:600;color:#3a3328}
+#ou-az{position:absolute;left:0;top:682px;width:1920px;display:flex;justify-content:center;align-items:baseline;gap:22px;font-weight:900;color:#1d1b18}#ou-az .l{font-size:76px;color:#9a6b22}#ou-az .s{font-size:50px}
+#ou-r{position:absolute;left:0;top:822px;width:1920px;text-align:center}#ou-r .t1{font-size:30px;font-weight:800;letter-spacing:.24em;color:#a77a35}#ou-r svg{display:block;margin:18px auto 0;width:360px;height:24px}#ou-r .t2{margin-top:10px;font-size:28px;font-weight:600;letter-spacing:.06em;color:#6d6455}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="38.8" data-width="1920" data-height="1080">
+  <div class="full" data-layout-ignore><div id="glow"></div>
+    <svg id="songket" viewBox="0 0 2160 1440"><defs><pattern id="sk" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M60 4 L116 60 L60 116 L4 60 Z" fill="none" stroke="#e3bd70" stroke-width="2"/><path d="M60 30 L90 60 L60 90 L30 60 Z" fill="none" stroke="#e3bd70" stroke-width="1.5"/><circle cx="60" cy="60" r="5" fill="#e3bd70"/><circle cx="0" cy="0" r="3" fill="#e3bd70"/><circle cx="120" cy="120" r="3" fill="#e3bd70"/></pattern><linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="sm"><rect width="2160" height="1440" fill="url(#sf)"/></mask></defs><rect width="2160" height="1440" fill="url(#sk)" mask="url(#sm)"/></svg>
+    <div class="lampu" id="l1" style="left:120px"><i></i></div><div class="lampu" id="l2" style="left:1240px"><i></i></div><div id="dots"></div><div class="full" id="vig"></div></div>
+
+  <!-- pembukaan 3D -->
+  <div class="full" id="intro">
+    <canvas id="gl" class="full" width="1920" height="1080"></canvas>
+    <img class="kr" id="kL" src="assets/car/saga.webp" alt="" style="left:24px;top:600px;width:530px"/><img class="kr" id="kR" src="assets/car/x50.webp" alt="" style="left:1366px;top:600px;width:530px"/>
+    <div id="i1"><div class="kick">SELAMAT DATANG KE</div><div class="big" style="margin-top:10px"><span id="i1a" style="display:inline-block">Showroom</span>&nbsp;<span id="i1b" class="g" style="display:inline-block;padding:0 .06em .14em 0">Digital</span></div></div>
+    <div id="i2"><div class="big">Website Baru</div></div><div id="badge"><div>MAJOR UPDATE</div></div>
+  </div>
+
+  <div class="full sc" id="pusing">
+    <div class="full z"><div class="lp" style="left:684px" data-layout-ignore><div class="in"></div></div><div class="sk" style="left:696px"><div class="zz" style="position:absolute;inset:0"><video id="v-pusing" class="clip vd" src="assets/pusing.mp4" data-start="9.12" data-duration="4.2" data-track-index="0" muted playsinline></video></div></div><div class="tp" style="left:644px" data-layout-ignore><i></i></div></div>
+    <div class="kol" style="left:60px"><div class="ttl"><div class="kick">PAMERAN KERETA</div><div class="h1" style="font-size:74px">Pusing.<br/><span class='g'>Tukar Warna.</span></div></div>
+    <div class="co" id="p-sw"><div class="a">Tukar warna</div><div class="sw"><i style="background:#a3161c"></i><i style="background:#1d4e9b"></i><i style="background:#5b6070"></i><i style="background:#c9ccd1"></i><i style="background:#f6f6f6"></i></div></div><div class="co gold" id="p-hr"><div class="a">Proton Saga · harga dari</div><div class="b" style="font-size:84px">RM38,990</div></div></div>
+  </div>
+  <div class="full sc" id="banding">
+    <div class="full z"><div class="lp" style="left:52px" data-layout-ignore><div class="in"></div></div><div class="sk" style="left:64px"><div class="zz" style="position:absolute;inset:0"><video id="v-banding" class="clip vd" src="assets/banding.mp4" data-start="12.86" data-duration="4.62" data-track-index="1" muted playsinline></video></div></div><div class="tp" style="left:12px" data-layout-ignore><i></i></div></div>
+    <div class="kol" style="left:1300px"><div class="ttl"><div class="kick">KELIRU PILIH VARIAN?</div><div class="h1" style="font-size:92px">Tarik &amp;<br/><span class='g'>Banding</span></div></div>
+    <div class="br"><div class="co" id="b-l"><div class="a">Myvi 1.3 G</div><div class="b" style="font-size:58px">RM541</div><div class="c">sebulan</div></div><div class="co" id="b-r"><div class="a">Myvi 1.5 AV</div><div class="b g" style="font-size:58px">RM690</div><div class="c">sebulan</div></div></div><div class="co gold" id="b-b"><div class="a">Beza sebulan</div><div class="b" style="font-size:104px">RM149</div></div></div>
+  </div>
+  <div class="full sc" id="kira">
+    <div class="full z"><div class="lp" style="left:684px" data-layout-ignore><div class="in"></div></div><div class="sk" style="left:696px"><div class="zz" style="position:absolute;inset:0"><video id="v-kira" class="clip vd" src="assets/kira.mp4" data-start="17.02" data-duration="4.6" data-track-index="2" muted playsinline></video></div></div><div class="tp" style="left:644px" data-layout-ignore><i></i></div></div>
+    <div class="kol" style="left:60px"><div class="ttl"><div class="kick">KALKULATOR ANSURAN</div><div class="h1" style="font-size:100px">Kira<br/><span class='g'>Bulanan</span></div></div>
+    <div class="co" id="k-c"><div class="a">Deposit</div><div class="b" id="k-d">10%</div><div style="height:2px;background:rgba(243,220,164,.3);margin:16px 0 18px"></div><div class="a">Ansuran</div><div class="b g" style="font-size:118px" id="k-kb">RM436</div><div class="c">sebulan</div></div></div>
+  </div>
+  <div class="full sc" id="gaji">
+    <div class="full z"><div class="lp" style="left:52px" data-layout-ignore><div class="in"></div></div><div class="sk" style="left:64px"><div class="zz" style="position:absolute;inset:0"><video id="v-gaji" class="clip vd" src="assets/gaji.mp4" data-start="21.16" data-duration="3.92" data-track-index="3" muted playsinline></video></div></div><div class="tp" style="left:12px" data-layout-ignore><i></i></div></div>
+    <div class="kol" style="left:1300px"><div class="ttl"><div class="kick">CARI IKUT BAJET</div><div class="h1" style="font-size:88px">Ikut<br/><span class='g'>Gaji Anda</span></div></div>
+    <div class="br"><div class="co" id="g-1" style="padding-right:10px"><div class="a">Gaji bersih</div><div class="b" style="font-size:50px">RM3,000</div></div><div class="co" id="g-2" style="padding-right:10px"><div class="a" style="font-size:24px">Bajet sehingga</div><div class="b g" style="font-size:50px">RM900</div><div class="c">sebulan</div></div></div><div class="co gold" id="g-3"><div class="b" style="font-size:88px">11 Model</div><div class="a" style="font-size:30px">dalam bajet anda</div></div></div>
+  </div>
+  <div class="full sc" id="semak">
+    <div class="full z"><div class="lp" style="left:684px" data-layout-ignore><div class="in"></div></div><div class="sk" style="left:696px"><div class="zz" style="position:absolute;inset:0"><video id="v-semak" class="clip vd" src="assets/semak.mp4" data-start="24.62" data-duration="5.46" data-track-index="4" muted playsinline></video></div></div><div class="tp" style="left:644px" data-layout-ignore><i></i></div></div>
+    <div class="kol" style="left:60px"><div class="ttl"><div class="kick">ISI BORANG ONLINE</div><div class="h1" style="font-size:88px">Semak<br/><span class='g'>Kelayakan</span></div></div>
+    <div style="display:flex;margin-top:16px"><div class="co gold" id="s-p" style="padding:18px 38px 20px"><div class="b" style="font-size:80px">PERCUMA</div></div></div><div class="co" id="s-h" style="display:flex;align-items:center;gap:26px"><svg width="92" height="92" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e0b766"/><path d="M6.500 12.500l3.700 3.700 7.300-8" fill="none" stroke="#1b1407" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="a">Kami akan</div><div class="b" style="font-size:50px">hubungi anda</div></div></div></div>
+  </div>
+  <div class="full sc" id="cta">
+    <div class="full z"><div class="lp" style="left:52px" data-layout-ignore><div class="in"></div></div><div class="sk" style="left:64px"><div class="zz" style="position:absolute;inset:0"><video id="v-cta" class="clip vd" src="assets/cta.mp4" data-start="29.62" data-duration="3.82" data-track-index="5" muted playsinline></video></div></div><div class="tp" style="left:12px" data-layout-ignore><i></i></div></div><img class="kr" id="c1" src="assets/car/myvi.webp" alt="" style="left:10px;top:618px;width:440px"/><img class="kr" id="c2" src="assets/car/s70.webp" alt="" style="left:800px;top:606px;width:470px"/>
+    <div class="kol" style="left:1300px"><div class="ttl"><div class="kick">SHOWROOM DIGITAL</div><div class="h1" style="font-size:100px">Jom<br/><span class='g'>Masuk!</span></div></div>
+    <div id="url"><div><svg width="30" height="34" viewBox="0 0 15 17"><rect x="1" y="7" width="13" height="9" rx="2" fill="#e0b766"/><path d="M4 7V5a3.500 3.500 0 0 1 7 0v2" fill="none" stroke="#e0b766" stroke-width="2"/></svg>salamautomobile.github.io</div></div><div style="position:relative"><div id="pil"><div><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#1b1407" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700"/><path d="M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></svg>Klik Link Di Bio</div></div><svg id="jari" data-layout-ignore viewBox="0 0 18 23" style="filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))"><path d="M1.500 1.500v16.500l4.300-4 2.900 6.800 3.100-1.300-2.900-6.700h6z" fill="#fff" stroke="#111" stroke-width="1.400" stroke-linejoin="round"/></svg></div></div>
+  </div>
+
+  <div class="full" id="fade" data-layout-ignore></div>
+  <div id="hd"><img src="assets/logo/mark_ondark.png" alt=""/><div><b>SALAM</b><span>AUTOMOBILE</span></div></div>
+  <div class="cp" id="cp0"><span id="cp0w0">Selamat</span><span id="cp0w1">datang</span><span id="cp0w2">ke</span></div>
+  <div class="cp" id="cp1"><span id="cp1w0">showroom</span><span id="cp1w1">digital</span></div>
+  <div class="cp" id="cp2"><span id="cp2w0">Salam</span><span id="cp2w1">Automobile.</span></div>
+  <div class="cp" id="cp3"><span id="cp3w0">Website</span><span id="cp3w1">baru</span><span id="cp3w2">kami,</span></div>
+  <div class="cp" id="cp4"><span id="cp4w0">dah</span><span id="cp4w1">ada</span><span id="cp4w2">major</span><span id="cp4w3">update!</span></div>
+  <div class="cp" id="cp5"><span id="cp5w0">Pusing</span><span id="cp5w1">kereta,</span></div>
+  <div class="cp" id="cp6"><span id="cp6w0">tukar</span><span id="cp6w1">warna,</span></div>
+  <div class="cp" id="cp7"><span id="cp7w0">terus</span><span id="cp7w1">nampak</span><span id="cp7w2">harga.</span></div>
+  <div class="cp" id="cp8"><span id="cp8w0">Keliru</span><span id="cp8w1">pilih</span><span id="cp8w2">varian?</span></div>
+  <div class="cp" id="cp9"><span id="cp9w0">Tarik</span><span id="cp9w1">garis</span><span id="cp9w2">ni,</span></div>
+  <div class="cp" id="cp10"><span id="cp10w0">terus</span><span id="cp10w1">nampak</span><span id="cp10w2">beza.</span></div>
+  <div class="cp" id="cp11"><span id="cp11w0">Nak</span><span id="cp11w1">tahu</span><span id="cp11w2">bulanan?</span></div>
+  <div class="cp" id="cp12"><span id="cp12w0">Laras</span><span id="cp12w1">deposit,</span></div>
+  <div class="cp" id="cp13"><span id="cp13w0">kiraan</span><span id="cp13w1">terus</span><span id="cp13w2">keluar.</span></div>
+  <div class="cp" id="cp14"><span id="cp14w0">Taip</span><span id="cp14w1">gaji,</span></div>
+  <div class="cp" id="cp15"><span id="cp15w0">jumpa</span><span id="cp15w1">kereta</span></div>
+  <div class="cp" id="cp16"><span id="cp16w0">ikut</span><span id="cp16w1">bajet</span><span id="cp16w2">anda.</span></div>
+  <div class="cp" id="cp17"><span id="cp17w0">Nak</span><span id="cp17w1">semak</span><span id="cp17w2">kelayakan?</span></div>
+  <div class="cp" id="cp18"><span id="cp18w0">Isi</span><span id="cp18w1">form,</span><span id="cp18w2">percuma.</span></div>
+  <div class="cp" id="cp19"><span id="cp19w0">Nanti</span><span id="cp19w1">kami</span><span id="cp19w2">hubungi</span><span id="cp19w3">anda.</span></div>
+  <div class="cp" id="cp20"><span id="cp20w0">Jom</span><span id="cp20w1">masuk</span></div>
+  <div class="cp" id="cp21"><span id="cp21w0">showroom</span><span id="cp21w1">digital</span><span id="cp21w2">kami.</span></div>
+  <div class="cp" id="cp22"><span id="cp22w0">Klik</span><span id="cp22w1">link</span><span id="cp22w2">di</span><span id="cp22w3">bio.</span></div>
+  <div id="nota">Harga dan ansuran anggaran sahaja. Kelulusan tertakluk kepada bank.</div>
+
+  <!-- transisi -->
+  <div id="garis" data-layout-ignore><i><svg width="56" height="40" viewBox="0 0 28 20" fill="none" stroke="#16181c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 10l6 6M19 4l6 6-6 6"/></svg></i></div>
+  <div class="full" id="bilah" data-layout-ignore style="overflow:hidden;visibility:hidden"><div class="bl k" style="top:-360px"></div><div class="bl" style="top:-50px"></div><div class="bl k" style="top:260px"></div><div class="bl" style="top:570px"></div><div class="bl k" style="top:880px"></div><div class="bl" style="top:1190px"></div></div>
+
+  <div class="full" id="buka" data-layout-ignore style="overflow:hidden">
+    <div id="beam"></div>
+    <div class="tr tL"><div class="f"></div><div class="sh"></div><div class="e"></div></div><div class="tr tR"><div class="f"></div><div class="sh"></div><div class="e"></div></div>
+    <div id="val"></div><img id="tlogo" src="assets/logo/mark_ondark.png" alt="" style="position:absolute;left:750px;top:400px;width:420px"/>
+  </div>
+  <div class="full" id="hook"><img src="assets/logo/mark_ondark.png" alt=""/>
+    <div class="w" id="h1" style="top:262px;font-size:176px">Showroom</div><div class="w" id="h2" style="top:452px;font-size:150px">Kini Di</div><div class="w g" id="h3" style="top:614px;font-size:232px;padding-bottom:20px">Skrin Anda</div></div>
+
+  <!-- penutup -->
+  <div class="full" id="ou"><svg class="full" id="ou-p" viewBox="0 0 1920 1080" style="opacity:.08" data-layout-ignore><defs><pattern id="sk2" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M60 4 L116 60 L60 116 L4 60 Z" fill="none" stroke="#b8873c" stroke-width="2"/><path d="M60 30 L90 60 L60 90 L30 60 Z" fill="none" stroke="#b8873c" stroke-width="1.5"/><circle cx="60" cy="60" r="5" fill="#b8873c"/></pattern><radialGradient id="of" cx=".5" cy=".45" r=".6"><stop offset=".35" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="om"><rect width="1920" height="1080" fill="url(#of)"/></mask></defs><rect width="1920" height="1080" fill="url(#sk2)" mask="url(#om)"/></svg>
+    <svg viewBox="0 0 1080 420" preserveAspectRatio="none" data-layout-ignore style="position:absolute;left:0;bottom:-40px;width:1920px;height:420px"><path d="M-40 330 C 260 190, 700 420, 1120 220" fill="none" stroke="rgba(184,135,60,0.35)" stroke-width="2"/><path d="M-40 380 C 300 260, 760 460, 1120 290" fill="none" stroke="rgba(184,135,60,0.2)" stroke-width="2"/></svg>
+    <div id="ou-logo"><img id="ou-gold" src="assets/logo/mark_gold_onlight.png" alt=""/><img id="ou-a" src="assets/logo/mark_letter_onlight.png" alt=""/><img id="ou-salam" src="assets/logo/salam_onlight.png" alt=""/><img id="ou-rules" src="assets/logo/automobile_rules_onlight.png" alt=""/><img id="ou-auto" src="assets/logo/automobile_word_onlight.png" alt=""/><img id="ou-tag" src="assets/logo/tagline_onlight.png" alt=""/><div id="ou-shine" data-layout-ignore></div></div>
+    <div id="ou-line">Kami guide anda dari</div><div id="ou-az"><span class="l" id="ou-A">A</span><span class="s" id="ou-s">sampai</span><span class="l" id="ou-Z">Z</span></div>
+    <div id="ou-r"><div class="t1" id="ou-r1">SHOWROOM DIGITAL</div><svg id="ou-orn" viewBox="0 0 360 24"><path d="M0 12 H150 M210 12 H360" stroke="#c0913f" stroke-width="2"/><path d="M180 2 L190 12 L180 22 L170 12 Z" fill="#c0913f"/><circle cx="158" cy="12" r="3" fill="#c0913f"/><circle cx="202" cy="12" r="3" fill="#c0913f"/></svg><div class="t2" id="ou-r2">#SalamAutomobile</div></div></div>
+
+  <audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="38.8" data-track-index="20" data-volume="1"></audio>
+</div>
+<script type="module">
+import { create } from "./laptop3d.js";
+const T = {"s": {"intro": [0, 9.12], "pusing": [9.12, 12.86], "banding": [12.86, 17.02], "kira": [17.02, 21.16], "gaji": [21.16, 24.62], "semak": [24.62, 29.62], "cta": [29.62, 32.98], "outro": [32.98, 38.8]}, "w": {"warna": 10.76, "harga": 11.4, "garis": 14.88, "beza": 15.96, "keluar": 20.44, "gaji": 21.72, "jumpa": 22.44, "kereta": 22.72, "percuma": 27.04, "hubungi": 28.28, "masuk": 30.24, "klik": 31.76, "link": 32.08, "bio": 32.52, "kami": 34.68, "A": 36.0, "sampai": 36.4, "Z": 36.88}, "open": 2.08, "lag": 0.35, "frames": 192, "badge": 7.8, "h": [0.32, 0.8, 1.44], "i1": 2.68, "i1a": 3.56, "i1b": 4.12, "i2": 5.97, "car": 4.97, "i2x": -430, "caps": [{"i": 0, "s": 2.62, "e": 3.5, "w": [[2.68, 0], [3.0, 0], [3.4, 0]]}, {"i": 1, "s": 3.5, "e": 4.54, "w": [[3.56, 1], [4.12, 1]]}, {"i": 2, "s": 4.54, "e": 5.91, "w": [[4.6, 1], [5.0, 1]]}, {"i": 3, "s": 5.91, "e": 7.18, "w": [[5.97, 0], [6.48, 0], [6.64, 0]]}, {"i": 4, "s": 7.18, "e": 9.36, "w": [[7.24, 0], [7.48, 0], [7.8, 1], [8.28, 1]]}, {"i": 5, "s": 9.36, "e": 10.38, "w": [[9.42, 0], [9.8, 0]]}, {"i": 6, "s": 10.38, "e": 11.34, "w": [[10.44, 0], [10.76, 1]]}, {"i": 7, "s": 11.34, "e": 13.1, "w": [[11.4, 0], [11.76, 0], [12.24, 1]]}, {"i": 8, "s": 13.1, "e": 14.46, "w": [[13.16, 0], [13.48, 0], [13.76, 1]]}, {"i": 9, "s": 14.46, "e": 15.54, "w": [[14.52, 0], [14.88, 0], [15.28, 0]]}, {"i": 10, "s": 15.54, "e": 17.26, "w": [[15.6, 0], [15.96, 0], [16.32, 1]]}, {"i": 11, "s": 17.26, "e": 18.46, "w": [[17.32, 0], [17.48, 0], [17.72, 1]]}, {"i": 12, "s": 18.46, "e": 19.46, "w": [[18.52, 0], [19.08, 1]]}, {"i": 13, "s": 19.46, "e": 21.4, "w": [[19.52, 0], [20.04, 0], [20.44, 0]]}, {"i": 14, "s": 21.4, "e": 22.38, "w": [[21.46, 0], [21.72, 1]]}, {"i": 15, "s": 22.38, "e": 23.14, "w": [[22.44, 0], [22.72, 0]]}, {"i": 16, "s": 23.14, "e": 24.86, "w": [[23.2, 0], [23.6, 1], [24.04, 0]]}, {"i": 17, "s": 24.86, "e": 26.16, "w": [[24.92, 0], [25.08, 0], [25.36, 1]]}, {"i": 18, "s": 26.16, "e": 27.74, "w": [[26.22, 0], [26.52, 0], [27.04, 1]]}, {"i": 19, "s": 27.74, "e": 29.86, "w": [[27.8, 0], [28.28, 0], [28.68, 0], [29.0, 0]]}, {"i": 20, "s": 29.86, "e": 30.5, "w": [[29.92, 0], [30.24, 0]]}, {"i": 21, "s": 30.5, "e": 31.7, "w": [[30.56, 1], [30.96, 1], [31.2, 0]]}, {"i": 22, "s": 31.7, "e": 33.1, "w": [[31.76, 0], [32.08, 1], [32.24, 0], [32.52, 1]]}]}, KIRA = [{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM436 ","d":"10"},{"kb":"RM441 ","d":"9"},{"kb":"RM441 ","d":"9"},{"kb":"RM451 ","d":"7"},{"kb":"RM461 ","d":"5"},{"kb":"RM470 ","d":"3"},{"kb":"RM480 ","d":"1"},{"kb":"RM480 ","d":"1"},{"kb":"RM485 ","d":"0"},{"kb":"RM485 ","d":"0"},{"kb":"RM485 ","d":"0"},{"kb":"RM485 ","d":"0"},{"kb":"RM485 ","d":"0"},{"kb":"RM485 ","d":"0"},{"kb":"RM485 ","d":"0"},{"kb":"RM480 ","d":"1"},{"kb":"RM480 ","d":"1"},{"kb":"RM475 ","d":"2"},{"kb":"RM470 ","d":"3"},{"kb":"RM465 ","d":"4"},{"kb":"RM456 ","d":"6"},{"kb":"RM446 ","d":"8"},{"kb":"RM436 ","d":"10"},{"kb":"RM427 ","d":"12"},{"kb":"RM417 ","d":"14"},{"kb":"RM407 ","d":"16"},{"kb":"RM402 ","d":"17"},{"kb":"RM398 ","d":"18"},{"kb":"RM393 ","d":"19"},{"kb":"RM393 ","d":"19"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"},{"kb":"RM388 ","d":"20"}], SC = T.s, W = T.w;
+const tl = gsap.timeline({ paused: true }), $ = (q) => document.querySelector(q);
+const pop = (q, t, o = {}) => tl.fromTo(q, { scale: .4, opacity: 0, y: 40, rotation: (o.r || 0) - 8, ...o.f }, { scale: 1, opacity: 1, y: 0, rotation: o.r || 0, duration: .42, ease: "back.out(1.9)" }, t);
+// ---------- latar ----------
+{ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647), box = $("#dots"); for (let i = 0; i < 26; i++) { const d = document.createElement("div"), s = (i % 5 ? 7 + rnd() * 12 : 60 + rnd() * 90); d.className = "bk"; d.style.cssText = `width:${s}px;height:${s}px;left:${rnd() * 1900}px;top:${300 + rnd() * 900}px;opacity:${(i % 5 ? .3 + rnd() * .5 : .12).toFixed(2)}`; box.append(d); tl.fromTo(d, { y: 0, x: 0 }, { y: -(120 + rnd() * 260) * 3.4, x: (i % 2 ? 1 : -1) * 50, duration: 38.8, ease: "none" }, 0) } }
+tl.fromTo("#songket", { y: 0 }, { y: -240, duration: 38.8, ease: "none" }, 0); tl.fromTo("#glow", { x: 0, scale: 1 }, { x: 60, scale: 1.1, duration: 38.8, ease: "sine.inOut" }, 0);
+tl.fromTo("#l1", { rotation: -10, transformOrigin: "50% 0%" }, { rotation: 6, duration: 9.7, ease: "sine.inOut", repeat: 3, yoyo: true }, 0); tl.fromTo("#l2", { rotation: 10, transformOrigin: "50% 0%" }, { rotation: -7, duration: 9.7, ease: "sine.inOut", repeat: 3, yoyo: true }, 0);
+// ---------- hook 3 saat: tirai mengintai ikut rentak, kemudian terbuka ----------
+const O = T.open; $("#tlogo").style.opacity = 0;
+tl.fromTo("#hook img", { scale: .9, opacity: .8 }, { scale: 1, opacity: 1, duration: .35, ease: "power2.out" }, 0);
+tl.fromTo("#h1", { scale: 1.12, opacity: .85 }, { scale: 1, opacity: 1, duration: .24, ease: "power3.out" }, 0);
+tl.fromTo("#h2", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: .22, ease: "power3.out" }, T.h[1]); tl.fromTo("#h3", { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 1, duration: .24, ease: "power3.out" }, T.h[2]);
+tl.fromTo("#hook", { scale: 1 }, { scale: 1.05, duration: O, ease: "none" }, 0);
+const intai = [[.02, 26], [T.h[1], 60], [T.h[2], 100]]; tl.set([".tL", ".tR"], { x: 0, scaleX: 1 }, 0);
+for (const [t, d] of intai) { tl.to("#buka .tL", { x: -d, duration: .13, ease: "power2.out" }, t).to("#buka .tL", { x: -d * .25, duration: .3, ease: "sine.inOut" }, t + .13); tl.to("#buka .tR", { x: d, duration: .13, ease: "power2.out" }, t).to("#buka .tR", { x: d * .25, duration: .3, ease: "sine.inOut" }, t + .13) }
+tl.fromTo("#beam", { opacity: .5, scaleX: .5 }, { opacity: 1, scaleX: 1.6, duration: O, ease: "power1.in" }, 0); tl.to("#beam", { scaleX: 6, opacity: 0, duration: .7, ease: "power2.out" }, O);
+tl.to("#buka .tL", { x: -120, scaleX: .1, skewY: 2, duration: .85, ease: "power3.inOut" }, O - .06).to("#buka .tL", { x: -190, skewY: 0, duration: .35, ease: "power2.in" }, O + .72);
+tl.to("#buka .tR", { x: 120, scaleX: .1, skewY: -2, duration: .85, ease: "power3.inOut" }, O - .06).to("#buka .tR", { x: 190, skewY: 0, duration: .35, ease: "power2.in" }, O + .72);
+tl.to("#val", { y: -160, duration: .5, ease: "power2.in" }, O + .35); tl.to("#hook", { scale: 1.9, opacity: 0, filter: "blur(16px)", duration: .32, ease: "power2.in" }, O - .06); tl.set("#hook", { visibility: "hidden" }, O + .3); tl.set("#buka", { visibility: "hidden" }, O + 1.15);
+tl.fromTo("#hd", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: .45, ease: "power3.out" }, O + .45);
+// ---------- pembukaan ----------
+const E0 = SC.pusing[0], B = T.badge;
+tl.fromTo("#i1 .kick", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, T.i1 - .05); tl.fromTo("#i1a", { opacity: 0, y: 70, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: .4, ease: "back.out(1.7)" }, T.i1a); tl.fromTo("#i1b", { opacity: 0, y: 70, rotationX: -70 }, { opacity: 1, y: 0, rotationX: 0, duration: .4, ease: "back.out(1.7)" }, T.i1b);
+tl.to("#i1", { x: -1700, opacity: 0, duration: .32, ease: "power3.in" }, T.i2 - .3); tl.fromTo("#i2", { x: 1500, opacity: 0 }, { x: 0, opacity: 1, duration: .4, ease: "power3.out" }, T.i2 - .03);
+tl.fromTo("#badge", { scale: 3, opacity: 0, rotation: -14 }, { scale: 1, opacity: 1, rotation: -4, duration: .28, ease: "power4.in" }, B - .12); tl.to("#badge", { scale: 1.07, duration: .12, yoyo: true, repeat: 1, ease: "sine.out" }, B + .2);
+tl.fromTo("#intro", { x: 0, y: 0 }, { x: 9, y: -7, duration: .045, repeat: 5, yoyo: true, ease: "none" }, B + .16);
+tl.fromTo("#kL", { x: -760, opacity: 0 }, { x: 0, opacity: 1, duration: .75, ease: "power3.out" }, T.car); tl.fromTo("#kR", { x: 760, opacity: 0 }, { x: 0, opacity: 1, duration: .75, ease: "power3.out" }, T.car + .14);
+tl.fromTo(["#kL", "#kR"], { y: 0 }, { y: -10, duration: 1.4, repeat: 1, yoyo: true, ease: "sine.inOut" }, T.car + .9);
+tl.to("#kL", { x: -800, duration: .5, ease: "power3.in" }, E0 - .75).to("#kR", { x: 800, duration: .5, ease: "power3.in" }, E0 - .75); tl.to(["#i2", "#badge"], { y: -120, opacity: 0, duration: .3, ease: "power2.in" }, E0 - .42);
+tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: .5, ease: "power2.out" }, O + .4); tl.to("#gl", { opacity: 0, duration: .16, ease: "none" }, E0 + .04); tl.set("#intro", { visibility: "hidden" }, E0 + .3);
+tl.to("#i2", { x: T.i2x, duration: .3, ease: "power3.inOut" }, B - .32);
+// ---------- babak ----------
+const on = (id, a, b) => { tl.set("#" + id, { visibility: "visible" }, a); tl.set("#" + id, { visibility: "hidden" }, b) };
+const judul = (id, t) => { tl.fromTo(`#${id} .kick`, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, t + .06); tl.fromTo(`#${id} .h1`, { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: .38, ease: "back.out(1.6)" }, t + .12) };
+const [p0, p1] = SC.pusing, [b0, b1] = SC.banding, [k0, k1] = SC.kira, [g0, g1] = SC.gaji, [s0, s1] = SC.semak, [c0, c1] = SC.cta, o0 = SC.outro[0];
+for (const id of ["pusing", "banding", "kira", "gaji", "semak"]) judul(id, SC[id][0] + (id === "pusing" ? .1 : .12));
+on("pusing", p0, b0 + .4); // zum lembut di dalam skrin ke tempat yang diterangkan
+const zum = (id, s, ox, oy, a, d) => tl.fromTo(`#${id} .zz`, { scale: 1 }, { scale: s, transformOrigin: `${ox}% ${oy}%`, duration: d, ease: "power2.inOut" }, a);
+zum("banding", 1.63, 4, 100, W.garis - .75, .7); zum("kira", 1.9, 100, 34, W.keluar - .5, .8); zum("semak", 1.78, 100, 54, s0 + .5, .8); tl.fromTo("#semak .zz", { y: 0 }, { y: -118, duration: .6, ease: "power2.inOut", immediateRender: false }, W.percuma - .15);
+pop("#p-sw", W.warna - .1); tl.fromTo("#p-sw i", { scale: 0 }, { scale: 1, duration: .3, stagger: .06, ease: "back.out(2.5)" }, W.warna); pop("#p-hr", W.harga - .12);
+// 1) whip pan
+on("banding", b0, k0 + .5); tl.to("#pusing", { x: -2100, duration: .36, ease: "power3.in" }, b0 - .02).fromTo("#banding", { x: 2100 }, { x: 0, duration: .42, ease: "power3.out" }, b0 + .1);
+tl.to("#pusing", { filter: "blur(16px)", duration: .3, ease: "power2.in" }, b0).fromTo("#banding", { filter: "blur(16px)" }, { filter: "blur(0px)", duration: .4, ease: "power2.out" }, b0 + .12);
+pop("#b-l", W.garis - .45, { f: { x: -80 } }); pop("#b-r", W.garis - .3, { f: { x: 80 } }); tl.to(["#b-l", "#b-r"], { x: 0, duration: .3 }, W.garis - .3); pop("#b-b", W.beza - .1);
+// 2) garis emas menyapu (macam garis banding di laman)
+on("kira", k0, g0 + .5); tl.set("#garis", { visibility: "visible" }, k0 - .02).fromTo("#garis", { x: 1970 }, { x: -60, duration: .5, ease: "power2.inOut" }, k0 - .02).set("#garis", { visibility: "hidden" }, k0 + .5);
+tl.fromTo("#banding", { clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: "inset(0px 1980px 0px 0px)", duration: .5, ease: "power2.inOut" }, k0 - .02).fromTo("#kira", { clipPath: "inset(0px 0px 0px 1970px)" }, { clipPath: "inset(0px 0px 0px -60px)", duration: .5, ease: "power2.inOut" }, k0 - .02);
+pop("#k-c", k0 + .75, { f: { x: 60 } }); tl.to("#k-c", { x: 0, duration: .3 }, k0 + .8); tl.to("#k-c", { scale: 1.1, duration: .16, yoyo: true, repeat: 1, ease: "sine.out" }, W.keluar);
+// 3) tolak ke atas
+on("gaji", g0, s0 + .4); tl.to("#kira", { y: -1120, duration: .5, ease: "power3.inOut" }, g0 - .04).fromTo("#gaji", { y: 1120 }, { y: 0, duration: .5, ease: "power3.inOut" }, g0 - .04);
+pop("#g-1", W.gaji - .05); pop("#g-2", W.jumpa - .05); pop("#g-3", W.kereta + .15);
+// 4) bilah emas
+on("semak", s0 + .07, c0 + .45); tl.set("#bilah", { visibility: "visible" }, s0 - .3).set("#bilah", { visibility: "hidden" }, s0 + .62);
+document.querySelectorAll(".bl").forEach((e, i) => { const d = i % 2 ? -1 : 1; tl.fromTo(e, { x: -3100 * d, rotation: -14 }, { x: 0, duration: .32, ease: "power3.out" }, s0 - .28 + i * .015).to(e, { x: 3100 * d, duration: .34, ease: "power3.in" }, s0 + .06 + i * .02) });
+pop("#s-p", W.percuma - .08, { r: 7, f: { scale: 2.4, y: 0 } }); pop("#s-h", W.hubungi - .1);
+// 5) tirai tutup dan buka
+on("cta", c0 + .02, o0 + .6); tl.set("#buka", { visibility: "visible" }, c0 - .34).set("#beam", { opacity: 0 }, c0 - .34).set("#val", { y: -160 }, c0 - .34).set("#buka .tL", { x: -190, scaleX: .1, skewY: 0 }, c0 - .34).set("#buka .tR", { x: 190, scaleX: .1, skewY: 0 }, c0 - .34);
+tl.to("#buka .tL", { x: 0, scaleX: 1, duration: .32, ease: "power3.in" }, c0 - .32).to("#buka .tR", { x: 0, scaleX: 1, duration: .32, ease: "power3.in" }, c0 - .32); tl.fromTo("#tlogo", { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .14, ease: "power2.out", immediateRender: false }, c0 - .04).to("#tlogo", { opacity: 0, scale: 1.4, duration: .16, ease: "power2.in" }, c0 + .2);
+tl.to("#buka .tL", { x: -190, scaleX: .1, duration: .55, ease: "power3.inOut" }, c0 + .16).to("#buka .tR", { x: 190, scaleX: .1, duration: .55, ease: "power3.inOut" }, c0 + .16).set("#buka", { visibility: "hidden" }, c0 + .74);
+tl.fromTo("#cta .z", { scale: .9, transformOrigin: "52px 420px" }, { scale: .93, duration: c1 - c0, ease: "sine.out" }, c0);
+["#c1", "#c2"].forEach((q, i) => tl.fromTo(q, { x: i ? 900 : -1100 }, { x: 0, duration: .7, ease: "power3.out" }, c0 + .5 + i * .1)); judul("cta", c0 + .4);
+tl.set("#fade", { opacity: 0 }, c0); tl.fromTo("#url", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, ease: "power3.out" }, W.masuk + .25); pop("#pil", W.klik - .12); tl.fromTo("#jari", { opacity: 0, x: 120, y: 160 }, { opacity: 1, x: 0, y: 0, duration: .32, ease: "power2.out" }, W.klik + .12).to("#jari", { scale: .72, duration: .09, yoyo: true, repeat: 1 }, W.link).to("#pil", { scale: .93, duration: .09, yoyo: true, repeat: 1 }, W.link).to("#jari", { scale: .72, duration: .09, yoyo: true, repeat: 1 }, W.bio + .1).to("#pil", { scale: .93, duration: .09, yoyo: true, repeat: 1 }, W.bio + .1);
+tl.fromTo("#nota", { opacity: 0 }, { opacity: 1, duration: .3 }, O + 2.4).to("#nota", { opacity: 0, duration: .2 }, c0 - .3);
+// ---------- sari kata ----------
+for (const g of T.caps) { const id = "#cp" + g.i; tl.set(id, { visibility: "visible" }, g.s).fromTo(id, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .14, ease: "power2.out" }, g.s); g.w.forEach(([t, k], n) => { tl.fromTo(`${id}w${n}`, { color: "rgba(255,255,255,0.38)" }, { color: k ? "#f0cf8a" : "#ffffff", duration: .12 }, t).fromTo(`${id}w${n}`, { scale: 1 }, { scale: 1.06, duration: .09, yoyo: true, repeat: 1, immediateRender: false }, t) }); tl.set(id, { visibility: "hidden" }, g.e) }
+// ---------- penutup ----------
+tl.fromTo("#ou", { clipPath: "circle(0% at 50% 52%)" }, { clipPath: "circle(125% at 50% 52%)", duration: .55, ease: "power3.inOut" }, o0 - .05); tl.fromTo("#ou-p", { y: 0 }, { y: -40, duration: 5.6, ease: "none" }, o0);
+const q = o0 + .12; tl.fromTo("#ou-gold", { clipPath: "inset(0% 100% 0% 0%)", x: -30 }, { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: .55, ease: "power3.out" }, q + .15).fromTo("#ou-a", { opacity: 0, y: 40, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .42, ease: "back.out(1.6)", transformOrigin: "60% 40%" }, q + .32).fromTo("#ou-salam", { clipPath: "inset(0% 50% 0% 50%)", opacity: 0 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: .45, ease: "power3.out" }, q + .5).fromTo("#ou-rules", { clipPath: "inset(0% 50% 0% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: .45, ease: "power3.out" }, q + .7).fromTo("#ou-auto", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .38, ease: "power3.out" }, q + .75).fromTo("#ou-tag", { opacity: 0 }, { opacity: 1, duration: .4 }, q + .95);
+tl.fromTo("#ou-line", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, W.kami - .05); [["#ou-A", W.A], ["#ou-s", W.sampai], ["#ou-Z", W.Z]].forEach(([e, t]) => tl.fromTo(e, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .3, ease: "back.out(2.4)" }, t - .06));
+tl.fromTo("#ou-r", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .4, ease: "power3.out" }, W.kami + .35); tl.fromTo("#ou-shine", { backgroundPosition: "100% 0" }, { backgroundPosition: "-50% 0", duration: .9, ease: "power2.inOut" }, W.Z + .1); tl.fromTo("#ou-logo", { y: 0 }, { y: -8, duration: 2.4, ease: "sine.inOut" }, o0 + 1.6);
+tl.set({}, {}, 38.8); window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+// ---------- 3D + kiraan segerak ----------
+const kb = $("#k-kb"), kd = $("#k-d"); const teks = (t) => { const f = Math.max(0, Math.min(KIRA.length - 1, Math.round((t - k0) * 30))); kb.textContent = KIRA[f].kb; kd.textContent = KIRA[f].d + "%" };
+let gl = null, last = 0; window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+window.__hf.buildReady["laptop"] = document.fonts.load("700 20px Montserrat").then(() => create($("#gl"), { open: O, badge: B, end: E0, frames: T.frames, lag: T.lag })).then((g) => { gl = g; return gl.render(last) });
+window.addEventListener("hf-seek", (e) => { last = e.detail.time; teks(last); if (gl) gl.render(last, (p) => e.detail.waitUntil && e.detail.waitUntil(p)) });
+teks(0);
+</script>
+</body>
+</html>

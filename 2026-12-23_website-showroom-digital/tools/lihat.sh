@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.." ; O=$PWD/work/s_$3; (cd $1; npx --yes hyperframes@0.9.10
 python3 - $O $PWD/work/$3.jpg "$2" <<'P'
 import sys; from PIL import Image, ImageDraw
 O,out,ts=sys.argv[1:]; im=[]
-for t in ts.split(","): 
-    i=Image.open(f"{O}/at-{float(t):g}s.png").convert("RGB").resize((432,768),Image.LANCZOS); ImageDraw.Draw(i).text((8,4),t,fill=(0,255,120)); im.append(i)
-c=min(6,len(im)); r=-(-len(im)//c); s=Image.new("RGB",(c*436,r*772)); [s.paste(i,((k%c)*436,(k//c)*772)) for k,i in enumerate(im)]; s.save(out,quality=88)
+for t in ts.split(","):
+    i=Image.open(f"{O}/at-{float(t):g}s.png").convert("RGB"); W,H,C=(432,768,6) if i.height>i.width else (800,450,3); i=i.resize((W,H),Image.LANCZOS); ImageDraw.Draw(i).text((8,4),t,fill=(0,255,120)); im.append(i)
+c=min(C,len(im)); r=-(-len(im)//c); s=Image.new("RGB",(c*(W+4),r*(H+4))); [s.paste(i,((k%c)*(W+4),(k//c)*(H+4))) for k,i in enumerate(im)]; s.save(out,quality=88)
 P
