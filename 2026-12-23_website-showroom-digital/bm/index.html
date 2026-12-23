@@ -125,7 +125,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0d}
   </div>
   <div class="full sc" id="semak">
     <div class="ttl"><div class="kick">ISI BORANG ONLINE</div><div class="h1">Semak <span class='g'>Kelayakan</span></div></div>
-    <div class="full z"><div class="full" style="left:0px"><div class="hp" data-layout-ignore><div class="in"></div><div class="bar">10:00<i></i><b></b></div></div><video id="v-semak" class="clip vd" src="assets/semak.mp4" data-start="24.62" data-duration="5.46" data-track-index="4" muted playsinline></video></div></div>
+    <div class="full z"><div class="full" style="left:0px"><div class="hp" data-layout-ignore><div class="in"></div><div class="bar">10:00<i></i><b></b></div></div><video id="v-semak" class="clip vd" src="assets/semak.mp4" data-start="24.62" data-duration="5.06" data-track-index="4" muted playsinline></video></div></div>
     <div class="co gold" id="s-p" style="left:716px;top:620px;padding:18px 28px"><div class="b" style="font-size:52px">PERCUMA</div></div><div class="co" id="s-h" style="left:36px;top:1010px;display:flex;align-items:center;gap:22px"><svg width="74" height="74" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e0b766"/><path d="M6.500 12.500l3.700 3.700 7.300-8" fill="none" stroke="#1b1407" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="a">Kami akan</div><div class="b" style="font-size:38px">hubungi anda</div></div></div>
   </div>
   <div class="full sc" id="cta">
@@ -233,7 +233,7 @@ pop("#k-c", k0 + .75, { f: { x: 60 } }); tl.to("#k-c", { x: 0, duration: .3 }, k
 on("gaji", g0, s0 + .4); tl.to("#kira", { y: -1980, duration: .5, ease: "power3.inOut" }, g0 - .04).fromTo("#gaji", { y: 1980 }, { y: 0, duration: .5, ease: "power3.inOut" }, g0 - .04);
 pop("#g-1", W.gaji - .05); pop("#g-2", W.jumpa - .05); pop("#g-3", W.kereta + .15);
 // 4) bilah emas
-on("semak", s0 + .07, c0 + .45); tl.set("#bilah", { visibility: "visible" }, s0 - .3).set("#bilah", { visibility: "hidden" }, s0 + .62);
+on("semak", s0 + .07, c0 + .06); tl.set("#bilah", { visibility: "visible" }, s0 - .3).set("#bilah", { visibility: "hidden" }, s0 + .62);
 document.querySelectorAll(".bl").forEach((e, i) => { const d = i % 2 ? -1 : 1; tl.fromTo(e, { x: -2500 * d, rotation: -18 }, { x: 0, duration: .32, ease: "power3.out" }, s0 - .28 + i * .015).to(e, { x: 2500 * d, duration: .34, ease: "power3.in" }, s0 + .06 + i * .02) });
 pop("#s-p", W.percuma - .08, { r: 9, f: { scale: 2.4, y: 0 } }); pop("#s-h", W.hubungi - .1);
 // 5) tirai tutup dan buka
