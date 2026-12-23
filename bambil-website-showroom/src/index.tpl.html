@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"/>
+<title>Showroom Bam Bil Dalam Phone</title>
+<meta name="viewport" content="width=1080, height=1920"/>
+<script src="lib/gsap.min.js"></script>
+<style>
+@font-face{font-family:Anton;src:url(assets/fonts/Anton.ttf);font-display:block}
+@font-face{font-family:MontserratBB;src:url(assets/fonts/Montserrat.ttf);font-weight:100 900;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#10141B;font-family:MontserratBB,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#10141B}
+.sr,.cam{position:absolute;inset:0;transform-origin:50% 45%}.sr{overflow:hidden}.ab{position:absolute}
+.shc *{fill:#000!important;stroke:#000!important}.shc{opacity:.28}.olc *{fill:#fff!important;stroke:#fff!important;stroke-width:24px!important}
+.stk{position:absolute;border-radius:20px}
+.tx{position:absolute;font-family:Anton;text-transform:uppercase;line-height:1.1;white-space:nowrap}.tx .in{display:inline-block;transform-origin:50% 50%}.tx .sk{display:inline-block;transform:skewX(-6deg)}
+.dk .tx .sk{color:#fff;-webkit-text-stroke:14px #10141B;paint-order:stroke fill;text-shadow:7px 9px 0 rgba(0,0,0,.55)}.lt .tx .sk{color:#10141B}
+.dk .hy{color:#FFC629}.lt .hy{color:#fff;-webkit-text-stroke:16px #10141B;paint-order:stroke fill;text-shadow:7px 9px 0 #10141B}
+.hx,.hr{display:inline-block;padding:.02em .16em .04em;border-radius:.1em;-webkit-text-stroke:0;text-shadow:none}.dk .hx{background:#FFC629;color:#10141B}.lt .hx{background:#10141B;color:#FFC629}.hr{background:#F43B30;color:#fff}
+.ring{position:absolute;border:12px solid #FFC629;border-radius:50%}.lt .ring{border-color:#fff}.spk{position:absolute;width:12px;height:46px;border-radius:8px;background:#FFC629}.lt .spk{background:#fff}
+.stp{position:absolute;font-family:Anton;text-transform:uppercase;border:12px solid;border-radius:22px;padding:.04em .3em .08em;background:rgba(255,255,255,.96);white-space:nowrap;line-height:1.1;box-shadow:12px 14px 0 rgba(0,0,0,.3)}
+/* telefon 2D */
+.hp{position:absolute;inset:0;background:#050506;border-radius:78px;box-shadow:0 0 0 9px #fff,20px 24px 0 9px rgba(0,0,0,.3)}
+.bar{position:absolute;left:12px;top:12px;width:576px;height:40px;padding:0 44px 0 52px;display:flex;align-items:center;font-weight:700;font-size:20px;color:#fff}.bar i{position:absolute;left:278px;top:11px;width:20px;height:20px;border-radius:50%;background:#1b1b1f}.bar b{margin-left:auto;width:30px;height:15px;border:2px solid #fff;border-radius:4px;background:linear-gradient(90deg,#fff 70%,transparent 70%)}
+.skr{position:absolute;left:12px;top:52px;width:576px;height:1226px;overflow:hidden;border-radius:0 0 66px 66px;background:#0c0c0d}.skr video,.skr img{position:absolute;left:0;top:0;width:576px;height:1247px}
+/* kad pelekat */
+.kd{background:#fff;color:#10141B;border-radius:26px;padding:14px 12px 18px;text-align:center;box-shadow:0 0 0 7px #10141B,0 0 0 13px #fff,14px 18px 0 10px rgba(0,0,0,.3)}.kd.kn{background:#FFC629}.kd.ht{background:#10141B;color:#fff}.kd .a{font-weight:900;font-size:25px;line-height:1.15;text-transform:uppercase}.kd .b{font-family:Anton;font-size:62px;line-height:1.16;transform:skewX(-6deg);white-space:nowrap}.kd .c{font-weight:800;font-size:24px;line-height:1.2}
+.kd.ht .b{color:#FFC629}
+/* profil TikTok (contoh) */
+.ph{position:absolute;background:#10141B;border:9px solid #fff;border-radius:62px 62px 0 0;border-bottom:0;padding:16px 16px 0;box-shadow:16px 18px 0 rgba(0,0,0,.3)}.ph .scr{position:relative;height:100%;background:#fff;border-radius:44px 44px 0 0;color:#10141B;text-align:center;padding-top:44px;overflow:hidden}.ph .nt{position:absolute;left:50%;top:10px;width:120px;height:22px;margin-left:-60px;border-radius:20px;background:#10141B}
+.ph img{display:block;margin:0 auto}.ph .nm{font-family:Anton;font-size:40px;line-height:1.2;margin-top:10px;text-transform:uppercase}.ph .us{font-weight:800;font-size:25px;color:#6B7484}.ph .bt{display:flex;justify-content:center;gap:12px;margin-top:12px}.ph .bt span{width:165px;padding:9px 0;border-radius:12px;font-weight:900;font-size:25px;background:#E9ECF1}.ph .bt .fo{background:#F43B30;color:#fff}
+.ph .lk{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 14px 0;height:100px;border-radius:20px;background:#1F6BFF;color:#fff;font-weight:900;font-size:29px;white-space:nowrap;box-shadow:0 0 0 6px #FFC629}.ph .gd{display:flex;gap:8px;margin-top:22px}.ph .gd i{flex:1;height:200px;background:#FFC629}.ph .gd i:nth-child(2){background:#10141B}
+/* kapsyen */
+.cg{position:absolute;left:60px;top:1318px;width:960px;text-align:center;font-weight:900;line-height:1.25;white-space:nowrap;visibility:hidden;z-index:44}.wd{position:relative;display:inline-block;margin:0 .1em;padding:0 .13em}.wd .o{color:#fff;-webkit-text-stroke:14px #10141B;paint-order:stroke fill}.wd .v{position:absolute;inset:0;border-radius:.2em;opacity:0;text-align:center}.dk .v{background:#FFC629;color:#10141B}.lt .v{background:#10141B;color:#FFC629}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="%%TOTAL%%" data-width="1080" data-height="1920">
+%%BODY%%
+%%OVER%%
+%%CAPS%%
+<audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="%%TOTAL%%" data-track-index="20" data-volume="1"></audio>
+</div>
+<script type="module">
+import { create } from "./telefon3d.js";
+const D = %%DATA%%, $ = (q) => document.querySelector(q); window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+%%TL%%
+window.__timelines["main"] = tl;
+function teks(t) { const i = Math.max(0, Math.min(D.kira.length - 1, Math.floor((t - D.kira0) * 30 + 0.001))), k = D.kira[i]; $("#k-d").textContent = k[0] + "%"; $("#k-b").textContent = k[1]; }
+let gl = null, last = 0; window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+window.__hf.buildReady["telefon"] = create($("#gl"), D.gl).then((g) => { gl = g; return gl.render(last) });
+window.addEventListener("hf-seek", (e) => { last = e.detail.time; teks(last); if (gl) gl.render(last, (p) => e.detail.waitUntil && e.detail.waitUntil(p)) });
+</script>
+</body>
+</html>
