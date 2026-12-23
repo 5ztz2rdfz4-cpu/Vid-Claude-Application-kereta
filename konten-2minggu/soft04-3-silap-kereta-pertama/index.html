@@ -1,0 +1,352 @@
+<!doctype html>
+<html
+  lang="ms"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Brand","default":"Salam Automobile"},
+    {"id":"gold","type":"color","label":"Gold","default":"#d4a856"},
+    {"id":"ground","type":"color","label":"Background","default":"#0b0b0d"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b0b0d;
+        --card: #151518;
+        --card2: #1c1c21;
+        --line: rgba(255, 255, 255, 0.09);
+        --gold: #d4a856;
+        --gold-hi: #f3dca4;
+        --gold-lo: #9e7434;
+        --ink: #ffffff;
+        --mute: #8f8f98;
+                --cream: #f4ede1;
+        --font: "Montserrat", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      /* ---------- shared brand classes (used inside scene templates) ---------- */
+      .g-text {
+        background: linear-gradient(180deg, #f8e6b4 0%, #e0b766 48%, #a87b36 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .kicker {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .h-xl {
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+      }
+      .h-lg {
+        font-size: 72px;
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+      }
+      .h-md {
+        font-size: 50px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .body-t {
+        font-size: 30px;
+        font-weight: 600;
+        color: #c9c9cf;
+        line-height: 1.3;
+      }
+      .card {
+        background: linear-gradient(180deg, #1b1b20 0%, #131316 100%);
+        border: 1.5px solid var(--line);
+        border-radius: 28px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+      .card-gold {
+        border-color: rgba(212, 168, 86, 0.55);
+        box-shadow: 0 0 0 1px rgba(212, 168, 86, 0.15), 0 24px 60px rgba(212, 168, 86, 0.18);
+      }
+      .icon-box {
+        width: 84px;
+        height: 84px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%);
+        border: 1.5px solid rgba(212, 168, 86, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+      }
+      .icon-box svg {
+        width: 46px;
+        height: 46px;
+        stroke: var(--gold-hi);
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(212, 168, 86, 0.6);
+        background: rgba(212, 168, 86, 0.1);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold-hi);
+      }
+      /* light showroom card that holds a car photo or cutout */
+      .studio {
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        border: 2px solid rgba(212, 168, 86, 0.6);
+        background: radial-gradient(120% 90% at 50% 30%, #ffffff 0%, #f1ede5 50%, #d9d1c2 100%);
+        box-shadow: 0 0 0 1px rgba(212, 168, 86, 0.15), 0 26px 60px rgba(0, 0, 0, 0.5);
+      }
+      .studio::after {
+        content: "";
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        bottom: 9%;
+        height: 9%;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0));
+      }
+      .studio img.cut {
+        position: absolute;
+        left: 7%;
+        width: 86%;
+        bottom: 11%;
+        height: auto;
+        z-index: 1;
+      }
+      .studio img.photo {
+        position: absolute;
+        left: -12%;
+        top: -8%;
+        width: 124%;
+        height: 124%;
+        object-fit: cover;
+        object-position: 46% 70%;
+        z-index: 1;
+      }
+      .check {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #f1d59a, #c3913f);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 24px rgba(212, 168, 86, 0.55);
+      }
+      .check svg {
+        width: 32px;
+        height: 32px;
+        stroke: #1a1307;
+        stroke-width: 4;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      /* numbered fact header (01-05) */
+      .fx-head {
+        position: absolute;
+        left: 110px;
+        top: 318px;
+        width: 860px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .fx-num {
+        width: 116px;
+        height: 116px;
+        border-radius: 28px;
+        background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+        box-shadow: 0 0 0 1px rgba(255, 240, 200, 0.5) inset, 0 14px 40px rgba(212, 168, 86, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 56px;
+        font-weight: 900;
+        color: #1b1407;
+        flex: 0 0 auto;
+      }
+      .fx-title {
+        margin-top: 6px;
+        font-size: 70px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.015em;
+      }
+/* ---------- AD ENGINE (hard sell) shared classes: same house theme, stronger motion ---------- */
+.r-text{color:#ff5a6e}.gr-text{color:#5fd38a}.w-text{color:#fff}
+.sr{position:absolute;inset:0;overflow:hidden}.cam{position:absolute;inset:0;transform-origin:50% 15.5%}.drf{position:absolute;inset:0;transform-origin:50% 15.5%}
+.floor{position:absolute;left:-200px;width:1480px;height:900px;background:radial-gradient(740px 300px at 50% 0%,rgba(226,178,92,.42),rgba(150,100,38,.16) 45%,rgba(0,0,0,0) 75%),linear-gradient(180deg,rgba(40,28,14,.55),rgba(8,8,10,0) 60%)}
+.floor.red{background:radial-gradient(740px 300px at 50% 0%,rgba(230,60,80,.38),rgba(120,20,35,.18) 45%,rgba(0,0,0,0) 75%),linear-gradient(180deg,rgba(48,12,18,.6),rgba(8,8,10,0) 60%)}
+.hz{position:absolute;left:0;width:1080px;height:3px;background:linear-gradient(90deg,rgba(212,168,86,0),rgba(247,226,173,.75) 30%,rgba(247,226,173,.75) 70%,rgba(212,168,86,0))}
+.halo{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(236,190,104,.52),rgba(190,130,50,.2) 52%,rgba(0,0,0,0))}
+.halo.red{background:radial-gradient(closest-side,rgba(240,70,90,.45),rgba(150,30,50,.2) 52%,rgba(0,0,0,0))}
+.rays{position:absolute;width:1700px;height:1700px}
+.back{position:absolute;left:-200px;width:1480px;text-align:center;font-weight:900;line-height:.9;letter-spacing:-.03em;background:linear-gradient(180deg,rgba(236,196,116,.34),rgba(212,168,86,.04));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.carw{position:absolute}.carw img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
+.sweep{position:absolute;left:0;top:0;width:100%;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(105deg,rgba(255,255,255,0) 44%,rgba(255,248,225,.85) 50%,rgba(255,255,255,0) 56%);background-size:320% 100%;background-position:130% 0}
+.tx{position:absolute;white-space:nowrap;font-weight:900;line-height:1.04;letter-spacing:-.02em}
+.tx .in{display:inline-block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55))}
+.tx.box .in{padding:.1em .34em;border-radius:.24em;background:linear-gradient(180deg,#f7e2ad 0%,#dcb064 55%,#b9883d 100%);color:#1b1407;box-shadow:0 0 0 2px rgba(255,240,200,.55) inset,0 16px 44px rgba(212,168,86,.4);filter:none}
+.tx.rbox .in{padding:.1em .34em;border-radius:.24em;background:linear-gradient(180deg,#ff5468 0%,#d3233c 60%,#a01228 100%);color:#fff;box-shadow:0 0 0 2px rgba(255,200,205,.35) inset,0 16px 44px rgba(214,40,60,.45);filter:none}
+.tx.dbox .in{padding:.16em .5em;border-radius:.4em;background:linear-gradient(180deg,rgba(34,28,18,.96),rgba(18,16,12,.96));border:2px solid rgba(212,168,86,.65);color:#fff;filter:none;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tx.msk{overflow:hidden;padding:.06em 0}.tx.msk .in{filter:none}
+.odo{position:absolute;display:flex;align-items:flex-end;justify-content:center;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.odo .in{display:flex;align-items:flex-end;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+.odo .pre{font-size:.46em;margin-right:.12em;margin-bottom:.16em}.odo .suf{font-size:.3em;margin-left:.2em;margin-bottom:.26em;color:#fff;white-space:nowrap}
+.odo .dg{display:block;height:1.12em;overflow:hidden;width:.665em}.odo .dg.one{width:.5em}.odo .sp{display:block;height:1.12em;line-height:1.12em}
+.odo .st{display:block}.odo .st span{display:block;height:1.12em;line-height:1.12em;text-align:center}
+.ringx{position:absolute;border-radius:50%;border:5px solid rgba(247,226,173,.95)}
+.spark{position:absolute;width:10px;height:44px;border-radius:6px;background:linear-gradient(180deg,#fff3cf,#e0b766)}
+.pcard{position:absolute;overflow:hidden;border-radius:34px;border:3px solid rgba(226,184,104,.85);box-shadow:0 0 0 1px rgba(212,168,86,.2),0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(212,168,86,.16);background:#111}
+.pcard img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.pcard .bar{position:absolute;left:0;right:0;bottom:0;padding:120px 38px 34px;background:linear-gradient(180deg,rgba(8,8,10,0),rgba(8,8,10,.94) 58%);display:flex;align-items:center;gap:26px}
+.pcard .bar .t{font-size:62px;font-weight:900;line-height:1.02;letter-spacing:-.015em}.pcard .bar .s{margin-top:8px;font-size:30px;font-weight:700;color:#e3c58a;letter-spacing:.04em}
+.ic{flex:0 0 auto;border-radius:26px;background:linear-gradient(180deg,#f7e2ad 0%,#dcb064 55%,#b9883d 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(212,168,86,.35)}
+.ic svg{width:62%;height:62%;stroke:#1b1407;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.pill{position:absolute;display:flex;align-items:center;gap:18px;padding:12px 30px 12px 12px;border-radius:26px;background:linear-gradient(180deg,rgba(32,27,18,.97),rgba(17,15,11,.97));border:2px solid rgba(212,168,86,.6);box-shadow:0 16px 38px rgba(0,0,0,.55);font-size:36px;font-weight:800;white-space:nowrap}
+.pill .ic{width:66px;height:66px;border-radius:18px;box-shadow:none}
+.star{position:absolute}.star svg{position:absolute;inset:0;width:100%;height:100%}.star .tt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;line-height:1;transform:rotate(-8deg)}
+.strike{position:absolute;font-weight:900;color:#a9a9b2;white-space:nowrap;line-height:1}.strike .ln{position:absolute;left:-4%;top:44%;width:108%;height:.13em;border-radius:.1em;background:#ff3b52;transform-origin:0 50%}
+.stampx{position:absolute;padding:.1em .34em;border:.1em solid #ff3b52;color:#ff3b52;font-weight:900;letter-spacing:.04em;border-radius:.2em;background:rgba(24,6,10,.72);white-space:nowrap;line-height:1.05}
+.streak{position:absolute;height:4px;border-radius:4px;background:linear-gradient(90deg,rgba(255,236,190,0),rgba(255,236,190,.85))}
+.panel{position:absolute;border-radius:34px;background:linear-gradient(180deg,#1b1b20 0%,#121215 100%);border:2px solid rgba(212,168,86,.5);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 50px rgba(212,168,86,.12)}
+.rcp{position:absolute;background:linear-gradient(180deg,#fbf8f0,#efe8d8);color:#1c1a17;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.phn{position:absolute;border-radius:54px;background:#0d0d10;border:4px solid rgba(226,184,104,.9);box-shadow:0 0 0 9px #1b1b20,0 34px 80px rgba(0,0,0,.7),0 0 70px rgba(212,168,86,.28);overflow:hidden}
+.phn .nt{position:absolute;left:50%;margin-left:-58px;top:14px;width:116px;height:26px;border-radius:14px;background:#1f1f25}
+.phn .fm{position:absolute;left:28px;right:28px;top:62px}.phn .ft{font-size:18px;font-weight:800;letter-spacing:.2em;color:#d4a856}
+.phn .fh{margin-top:6px;font-size:37px;font-weight:900;line-height:1.05}
+.phn .f{margin-top:15px;height:72px;border-radius:16px;background:#18181c;border:1.5px solid rgba(255,255,255,.14);padding:9px 16px}
+.phn .f .l{font-size:15px;font-weight:700;letter-spacing:.12em;color:#8f8f98}.phn .f .v{margin-top:3px;font-size:25px;font-weight:800;color:#fff;white-space:nowrap}
+.phn .sd{margin-top:18px;height:74px;border-radius:18px;background:linear-gradient(180deg,#f7e2ad 0%,#dcb064 55%,#b9883d 100%);color:#1b1407;font-size:27px;font-weight:900;letter-spacing:.04em;display:flex;align-items:center;justify-content:center}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;gap:22px;border-radius:34px;background:linear-gradient(180deg,#fbe9b9 0%,#e3b968 52%,#bb8a3e 100%);color:#1b1407;font-weight:900;letter-spacing:-.005em;box-shadow:0 0 0 3px rgba(255,242,208,.7) inset,0 22px 60px rgba(212,168,86,.5);overflow:hidden;white-space:nowrap}
+.btn .sh{position:absolute;top:0;bottom:0;width:180px;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));transform:skewX(-18deg)}
+.hz.red{background:linear-gradient(90deg,rgba(240,70,90,0),rgba(255,140,150,.75) 30%,rgba(255,140,150,.75) 70%,rgba(240,70,90,0))}
+.fgrid{position:absolute;left:0;width:1080px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 88%);mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.55) 45%,rgba(0,0,0,0) 88%)}.fl{position:absolute;left:0;top:0;width:1080px;height:3px}
+.pcard:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,214,140,.16),rgba(0,0,0,0) 45%);pointer-events:none}
+.pp{position:absolute}.pp i{position:absolute;left:50%;display:block}.pol{position:absolute;background:#f6f0e2;padding:14px 14px 58px;box-shadow:0 22px 50px rgba(0,0,0,.6)}.pol img{display:block;width:100%;height:100%;object-fit:cover}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0.000" data-duration="33.497" data-width="1080" data-height="1920">
+      <div id="bg" data-composition-id="bg" data-composition-src="compositions/bg.html" data-start="0.000" data-duration="30.597" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="a0" data-composition-id="a0" data-composition-src="compositions/a0.html" data-start="0.000" data-duration="3.891" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="a1" data-composition-id="a1" data-composition-src="compositions/a1.html" data-start="3.891" data-duration="6.957" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="a2" data-composition-id="a2" data-composition-src="compositions/a2.html" data-start="10.848" data-duration="5.814" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="a3" data-composition-id="a3" data-composition-src="compositions/a3.html" data-start="16.662" data-duration="5.209" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="a4" data-composition-id="a4" data-composition-src="compositions/a4.html" data-start="21.871" data-duration="4.300" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="a5" data-composition-id="a5" data-composition-src="compositions/a5.html" data-start="26.171" data-duration="3.926" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="30.097" data-duration="3.400" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:6"></div>
+      <div id="header" data-composition-id="header" data-composition-src="compositions/header.html" data-start="0.000" data-duration="30.097" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0.000" data-duration="30.097" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <audio id="voice" class="clip" src="assets/audio/voice.wav" data-start="0.000" data-duration="29.647" data-track-index="10" data-volume="1"></audio>
+      <audio id="bgm" class="clip" src="assets/audio/bgm.wav" data-start="0.000" data-duration="33.497" data-track-index="11" data-volume="1" data-timeline-role="music"></audio>
+      <audio id="sfx-000-car-pass" class="clip" src="assets/sfx/car-pass.mp3" data-start="0.000" data-duration="1.411" data-track-index="12" data-volume="0.42"></audio>
+      <audio id="sfx-001-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0.470" data-duration="2.116" data-track-index="13" data-volume="0.34"></audio>
+      <audio id="sfx-002-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="1.898" data-duration="2.116" data-track-index="12" data-volume="0.34"></audio>
+      <audio id="sfx-003-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="2.607" data-duration="2.116" data-track-index="13" data-volume="0.34"></audio>
+      <audio id="sfx-004-wrong" class="clip" src="assets/sfx/wrong.mp3" data-start="2.795" data-duration="0.731" data-track-index="14" data-volume="0.35"></audio>
+      <audio id="sfx-005-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.751" data-duration="0.575" data-track-index="14" data-volume="0.42"></audio>
+      <audio id="sfx-006-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="3.991" data-duration="2.116" data-track-index="15" data-volume="0.4"></audio>
+      <audio id="sfx-007-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.991" data-duration="0.575" data-track-index="16" data-volume="0.3"></audio>
+      <audio id="sfx-008-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="4.091" data-duration="2.116" data-track-index="12" data-volume="0.34"></audio>
+      <audio id="sfx-009-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="5.239" data-duration="2.116" data-track-index="13" data-volume="0.34"></audio>
+      <audio id="sfx-010-pop" class="clip" src="assets/sfx/pop.mp3" data-start="6.741" data-duration="0.720" data-track-index="12" data-volume="0.34"></audio>
+      <audio id="sfx-011-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="6.851" data-duration="2.116" data-track-index="14" data-volume="0.34"></audio>
+      <audio id="sfx-012-pop" class="clip" src="assets/sfx/pop.mp3" data-start="6.911" data-duration="0.720" data-track-index="15" data-volume="0.34"></audio>
+      <audio id="sfx-013-pop" class="clip" src="assets/sfx/pop.mp3" data-start="7.081" data-duration="0.720" data-track-index="16" data-volume="0.34"></audio>
+      <audio id="sfx-014-pop" class="clip" src="assets/sfx/pop.mp3" data-start="7.251" data-duration="0.720" data-track-index="17" data-volume="0.34"></audio>
+      <audio id="sfx-015-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="8.748" data-duration="2.116" data-track-index="12" data-volume="0.34"></audio>
+      <audio id="sfx-017-wrong" class="clip" src="assets/sfx/wrong.mp3" data-start="9.578" data-duration="0.731" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="sfx-018-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="10.708" data-duration="0.575" data-track-index="13" data-volume="0.42"></audio>
+      <audio id="sfx-019-pop" class="clip" src="assets/sfx/pop.mp3" data-start="10.948" data-duration="0.720" data-track-index="12" data-volume="0.34"></audio>
+      <audio id="sfx-020-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="11.048" data-duration="2.116" data-track-index="14" data-volume="0.34"></audio>
+      <audio id="sfx-021-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="12.196" data-duration="2.116" data-track-index="12" data-volume="0.34"></audio>
+      <audio id="sfx-022-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="13.611" data-duration="2.116" data-track-index="13" data-volume="0.34"></audio>
+      <audio id="sfx-023-wrong" class="clip" src="assets/sfx/wrong.mp3" data-start="14.024" data-duration="0.731" data-track-index="14" data-volume="0.22"></audio>
+      <audio id="sfx-024-wrong" class="clip" src="assets/sfx/wrong.mp3" data-start="14.732" data-duration="0.731" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="sfx-025-wrong" class="clip" src="assets/sfx/wrong.mp3" data-start="15.394" data-duration="0.731" data-track-index="14" data-volume="0.22"></audio>
+      <audio id="sfx-026-wrong" class="clip" src="assets/sfx/wrong.mp3" data-start="15.835" data-duration="0.731" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="sfx-027-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="16.462" data-duration="0.575" data-track-index="13" data-volume="0.42"></audio>
+      <audio id="sfx-028-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="16.862" data-duration="2.116" data-track-index="12" data-volume="0.34"></audio>
+      <audio id="sfx-029-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="17.002" data-duration="0.575" data-track-index="14" data-volume="0.34"></audio>
+      <audio id="sfx-030-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="17.801" data-duration="0.575" data-track-index="13" data-volume="0.34"></audio>
+      <audio id="sfx-031-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="17.861" data-duration="2.116" data-track-index="14" data-volume="0.34"></audio>
+      <audio id="sfx-032-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="19.682" data-duration="2.116" data-track-index="12" data-volume="0.34"></audio>
+      <audio id="sfx-033-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="20.346" data-duration="0.575" data-track-index="13" data-volume="0.34"></audio>
+      <audio id="sfx-034-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="20.506" data-duration="2.116" data-track-index="14" data-volume="0.34"></audio>
+      <audio id="sfx-035-wrong" class="clip" src="assets/sfx/wrong.mp3" data-start="21.310" data-duration="0.731" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="sfx-036-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="21.450" data-duration="2.116" data-track-index="15" data-volume="0.4"></audio>
+      <audio id="sfx-037-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="21.771" data-duration="0.575" data-track-index="16" data-volume="0.32"></audio>
+      <audio id="sfx-038-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="21.871" data-duration="2.116" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx-039-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="22.071" data-duration="2.116" data-track-index="13" data-volume="0.34"></audio>
+      <audio id="sfx-040-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="22.158" data-duration="0.575" data-track-index="17" data-volume="0.34"></audio>
+      <audio id="sfx-041-ping" class="clip" src="assets/sfx/ping.mp3" data-start="22.158" data-duration="1.320" data-track-index="18" data-volume="0.3"></audio>
+      <audio id="sfx-042-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="23.633" data-duration="0.575" data-track-index="14" data-volume="0.34"></audio>
+      <audio id="sfx-043-ping" class="clip" src="assets/sfx/ping.mp3" data-start="23.883" data-duration="1.320" data-track-index="15" data-volume="0.3"></audio>
+      <audio id="sfx-044-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="24.827" data-duration="0.575" data-track-index="12" data-volume="0.34"></audio>
+      <audio id="sfx-045-ping" class="clip" src="assets/sfx/ping.mp3" data-start="25.077" data-duration="1.320" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="sfx-046-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="25.971" data-duration="0.575" data-track-index="12" data-volume="0.42"></audio>
+      <audio id="sfx-047-car-pass" class="clip" src="assets/sfx/car-pass.mp3" data-start="26.171" data-duration="1.411" data-track-index="14" data-volume="0.42"></audio>
+      <audio id="sfx-048-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="26.351" data-duration="0.575" data-track-index="15" data-volume="0.3"></audio>
+      <audio id="sfx-049-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="26.371" data-duration="2.116" data-track-index="16" data-volume="0.34"></audio>
+      <audio id="sfx-050-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="26.882" data-duration="2.116" data-track-index="12" data-volume="0.34"></audio>
+      <audio id="sfx-051-pop" class="clip" src="assets/sfx/pop.mp3" data-start="27.479" data-duration="0.720" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="sfx-052-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="28.209" data-duration="0.366" data-track-index="13" data-volume="0.8"></audio>
+      <audio id="sfx-053-cash" class="clip" src="assets/sfx/cash.mp3" data-start="28.740" data-duration="1.228" data-track-index="13" data-volume="0.36"></audio>
+      <audio id="sfx-054-whoosh-cinematic" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="30.087" data-duration="3.000" data-track-index="12" data-volume="0.3" data-fade-out="0.4"></audio>
+      <audio id="sfx-055-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="30.467" data-duration="2.116" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="sfx-056-pop" class="clip" src="assets/sfx/pop.mp3" data-start="30.897" data-duration="0.720" data-track-index="14" data-volume="0.28"></audio>
+      <audio id="sfx-057-pop" class="clip" src="assets/sfx/pop.mp3" data-start="31.197" data-duration="0.720" data-track-index="15" data-volume="0.28"></audio>
+      <audio id="sfx-058-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="32.047" data-duration="1.300" data-track-index="14" data-volume="0.22"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

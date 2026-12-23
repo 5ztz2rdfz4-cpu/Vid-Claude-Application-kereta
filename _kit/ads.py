@@ -202,16 +202,17 @@ class Scene:
         i = s.nid(); t = s.L(at); s.h.append(f'<div id="{i}" style="position:absolute;inset:0;background:radial-gradient(900px 1000px at 50% 40%,rgba(255,244,214,.95),rgba(236,190,104,.25) 70%,rgba(0,0,0,0));opacity:0;z-index:30"></div>')
         s.add(f'tl.fromTo("#{i}",{{opacity:{a}}},{{opacity:0,duration:.32,ease:"power2.out",immediateRender:false}},{t});')
     # ---- closing call to action ----
-    def cta(s, car, w_klik, w_link, w_now, w_semak, w_free, kicker="NAK TAHU LAYAK KE TAK?", form="Semak kelayakan", f=(("GAJI BULANAN", "RM 2,___"), ("MODEL IDAMAN", "Axia / Bezza / Saga"), ("NO. WHATSAPP", "01_-___ ____")), btn="SEMAK KELAYAKAN", carw=760):
+    def cta(s, car, w_klik, w_link, w_now, w_semak, w_free, kicker="NAK TAHU LAYAK KE TAK?", form="Semak kelayakan", f=(("GAJI BULANAN", "RM 2,___"), ("MODEL IDAMAN", "Axia / Bezza / Saga"), ("NO. WHATSAPP", "01_-___ ____")), btn="SEMAK KELAYAKAN", carw=760, l2="*SEKARANG*", free="PERCUMA!", shot=None, foot="LINK KAT BIO&nbsp; / &nbsp;BUTANG KAT BAWAH"):
         s.stage(y=985, halo=(400, 800, 980)); s.txt(kicker, 300, 34, .0, "fade", ls=.2, cls="", snd=False)
-        s.txt("KLIK LINK", 346, 138, w_klik); s.txt("*SEKARANG*", 482, 146, w_now, "slam")
+        s.txt("KLIK LINK", 346, 138, w_klik); s.txt(l2, 482, 146, w_now, "slam")
         h = CAR_H[car] / 1200 * carw; s.car(car, 12, int(1040 - h), carw, .12, "left", sweep=1.0)
         p = s.nid(); fs = "".join(f'<div class="f" id="{p}f{j}"><div class="l">{a}</div><div class="v">{b}</div></div>' for j, (a, b) in enumerate(f))
-        s.h.append(f'<div class="phn" id="{p}" style="left:668px;top:640px;width:340px;height:462px;z-index:6"><div class="nt"></div><div class="fm"><div class="ft">SALAM AUTO</div><div class="fh" style="font-size:31px">{mk(form)}</div>{fs}</div></div>')
+        inner = f'<img src="{asset("img", shot)}" alt="" style="position:absolute;left:0;top:0;width:100%;height:auto" />' if shot else f'<div class="nt"></div><div class="fm"><div class="ft">SALAM AUTO</div><div class="fh" style="font-size:31px">{mk(form)}</div>{fs}</div>'
+        s.h.append(f'<div class="phn" id="{p}" style="left:668px;top:640px;width:340px;height:462px;z-index:6">{inner}</div>')
         s.ft("#" + p, "y:760,rotation:18", "y:0,rotation:5", .5, .18, "back.out(1.3)"); s.fx("whoosh", .18, .3)
-        s.add(f'tl.fromTo("#{p} .f",{{opacity:0,x:60}},{{opacity:1,x:0,duration:.22,ease:"power3.out",stagger:.12}},.55);')
+        if not shot: s.add(f'tl.fromTo("#{p} .f",{{opacity:0,x:60}},{{opacity:1,x:0,duration:.22,ease:"power3.out",stagger:.12}},.55);')
         b = s.nid(); ts = s.L(w_semak); tf = s.L(w_free)
-        s.h.append(f'<div class="btn" id="{b}" style="left:90px;top:1106px;width:900px;height:124px;font-size:{min(66, int(800/(.70*len(btn))))}px;z-index:8">{btn}<div class="sh" id="{b}h"></div></div><div class="tx rbox" style="left:560px;top:1050px;width:400px;text-align:center;font-size:52px;z-index:10"><span class="in" id="{b}f">PERCUMA!</span></div>')
+        s.h.append(f'<div class="btn" id="{b}" style="left:90px;top:1106px;width:900px;height:124px;font-size:{min(66, int(800/(.70*len(btn))))}px;z-index:8">{btn}<div class="sh" id="{b}h"></div></div><div class="tx rbox" style="left:560px;top:1050px;width:400px;text-align:center;font-size:52px;z-index:10"><span class="in" id="{b}f">{free}</span></div>')
         s.ft("#" + b, "scale:.4,opacity:0", "scale:1,opacity:1", .3, max(.35, ts - .1), "back.out(1.9)"); s.fx("pop", max(.35, ts - .1), .4)
         s.ft(f"#{b}f", "scale:0,rotation:-24", "scale:1,rotation:6", .28, tf, "back.out(2.4)"); s.fx("cash", tf, .36)
         s.add(f'tl.fromTo("#{b}h",{{x:-260}},{{x:1100,duration:.7,repeat:3,repeatDelay:.25,ease:"power1.inOut"}},{max(.6,ts+.1):.3f});')
@@ -219,7 +220,7 @@ class Scene:
         c = s.nid(); tt = min(s.D - .55, ts + .55)
         s.h.append(f'<svg id="{c}" viewBox="0 0 48 48" style="position:absolute;left:850px;top:1172px;width:104px;height:104px;z-index:9;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))"><path d="M17 5c2 0 3.500 1.500 3.500 3.500V21l1.500-.3c1-.2 2 .2 2.600 1l.4.6 1.600-.4c1.200-.3 2.400.2 3 1.200l.3.6 1.200-.2c2-.3 3.900 1.200 3.900 3.300V33c0 6-4.500 11-10.500 11h-2c-3.500 0-6.700-1.700-8.700-4.600L7.600 30.500c-1-1.500-.5-3.500 1-4.400 1.300-.8 3-.5 4 .6l.9 1V8.500C13.500 6.500 15 5 17 5z" fill="#fff" stroke="#1b1407" stroke-width="1.800"/></svg><div class="ringx" id="{c}r" style="left:798px;top:1088px;width:180px;height:180px;opacity:0;z-index:9"></div>')
         s.ft("#" + c, "x:220,y:320,opacity:0", "x:0,y:0,opacity:1", .4, max(.2, tt - .45), "power3.out"); s.add(f'tl.fromTo("#{c}",{{scale:1}},{{scale:.8,duration:.1,yoyo:true,repeat:1,transformOrigin:"30% 10%",immediateRender:false}},{tt:.3f});'); s.add(f'tl.fromTo("#{c}r",{{scale:.2,opacity:1}},{{scale:1.7,opacity:0,duration:.5,ease:"power2.out",immediateRender:false}},{tt+.08:.3f});'); s.fx("click-soft", tt + .08, .8)
-        v = s.nid(); s.h.append(f'<div id="{v}" style="position:absolute;left:0;top:1340px;width:1080px;text-align:center;font-size:30px;font-weight:800;letter-spacing:.05em;color:#f3dca4">LINK KAT BIO&nbsp; / &nbsp;BUTANG KAT BAWAH</div><svg id="{v}a" viewBox="0 0 60 40" style="position:absolute;left:512px;top:1390px;width:56px;height:36px"><path d="M8 6l22 14L52 6M8 20l22 14 22-14" fill="none" stroke="#f3dca4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+        v = s.nid(); s.h.append(f'<div id="{v}" style="position:absolute;left:0;top:1340px;width:1080px;text-align:center;font-size:30px;font-weight:800;letter-spacing:.05em;color:#f3dca4">{foot}</div><svg id="{v}a" viewBox="0 0 60 40" style="position:absolute;left:512px;top:1390px;width:56px;height:36px"><path d="M8 6l22 14L52 6M8 20l22 14 22-14" fill="none" stroke="#f3dca4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
         s.ft("#" + v, "opacity:0", "opacity:1", .3, s.L(w_link)); s.add(f'tl.fromTo("#{v}a",{{y:-5,opacity:.4}},{{y:7,opacity:1,duration:.32,yoyo:true,repeat:9,ease:"sine.inOut"}},{s.L(w_link)});')
 
 class Ad:

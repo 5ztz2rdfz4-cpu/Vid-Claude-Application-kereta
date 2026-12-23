@@ -1,0 +1,13 @@
+# assets/ & compositions/ dijana semula oleh _kit/ads.py --audio, cover/ oleh _kit/cover.py
+*/assets/
+*/compositions/
+*/cover/
+*/renders/*.log
+*/renders/work-*/
+*/renders/.*
+*/say.txt
+.hyperframes/
+node_modules/
+__pycache__/
+# video saiz penuh tak dikomit; versi kecil ada dalam konten-2minggu/video/
+*/renders/*.mp4
