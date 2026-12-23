@@ -4,7 +4,7 @@ Laman dan alat untuk akaun TikTok Bam Bil Jual Proton. Berasingan sepenuhnya dar
 
 | Folder | Isi |
 |---|---|
-| `website/` | Laman utama. Isi folder ini dimuat naik ke `bambilproton.github.io` |
+| `website/` | Laman utama. Isi folder ini dimuat naik ke repo `bambilproton` |
 | `kalkulator-live/` | Pentas kalkulator loan untuk TikTok Live |
 | `apps-script/` | Kod yang simpan borang ke Google Sheet dan hantar emel |
 
