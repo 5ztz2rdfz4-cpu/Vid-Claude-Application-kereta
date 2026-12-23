@@ -1,4 +1,5 @@
 work/
 */.hyperframes/
 node_modules/
-renders/*.tmp*
+renders/work-*/
+renders/.*
