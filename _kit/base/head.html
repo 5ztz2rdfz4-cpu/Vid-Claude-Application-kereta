@@ -1,0 +1,220 @@
+<!doctype html>
+<html
+  lang="ms"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Brand","default":"Salam Automobile"},
+    {"id":"gold","type":"color","label":"Gold","default":"#d4a856"},
+    {"id":"ground","type":"color","label":"Background","default":"#0b0b0d"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b0b0d;
+        --card: #151518;
+        --card2: #1c1c21;
+        --line: rgba(255, 255, 255, 0.09);
+        --gold: #d4a856;
+        --gold-hi: #f3dca4;
+        --gold-lo: #9e7434;
+        --ink: #ffffff;
+        --mute: #8f8f98;
+                --cream: #f4ede1;
+        --font: "Montserrat", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      /* ---------- shared brand classes (used inside scene templates) ---------- */
+      .g-text {
+        background: linear-gradient(180deg, #f8e6b4 0%, #e0b766 48%, #a87b36 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .kicker {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .h-xl {
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+      }
+      .h-lg {
+        font-size: 72px;
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+      }
+      .h-md {
+        font-size: 50px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .body-t {
+        font-size: 30px;
+        font-weight: 600;
+        color: #c9c9cf;
+        line-height: 1.3;
+      }
+      .card {
+        background: linear-gradient(180deg, #1b1b20 0%, #131316 100%);
+        border: 1.5px solid var(--line);
+        border-radius: 28px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+      .card-gold {
+        border-color: rgba(212, 168, 86, 0.55);
+        box-shadow: 0 0 0 1px rgba(212, 168, 86, 0.15), 0 24px 60px rgba(212, 168, 86, 0.18);
+      }
+      .icon-box {
+        width: 84px;
+        height: 84px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, #2a2418 0%, #1a160f 100%);
+        border: 1.5px solid rgba(212, 168, 86, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+      }
+      .icon-box svg {
+        width: 46px;
+        height: 46px;
+        stroke: var(--gold-hi);
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(212, 168, 86, 0.6);
+        background: rgba(212, 168, 86, 0.1);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold-hi);
+      }
+      /* light showroom card that holds a car photo or cutout */
+      .studio {
+        position: relative;
+        overflow: hidden;
+        border-radius: 28px;
+        border: 2px solid rgba(212, 168, 86, 0.6);
+        background: radial-gradient(120% 90% at 50% 30%, #ffffff 0%, #f1ede5 50%, #d9d1c2 100%);
+        box-shadow: 0 0 0 1px rgba(212, 168, 86, 0.15), 0 26px 60px rgba(0, 0, 0, 0.5);
+      }
+      .studio::after {
+        content: "";
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        bottom: 9%;
+        height: 9%;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0));
+      }
+      .studio img.cut {
+        position: absolute;
+        left: 7%;
+        width: 86%;
+        bottom: 11%;
+        height: auto;
+        z-index: 1;
+      }
+      .studio img.photo {
+        position: absolute;
+        left: -12%;
+        top: -8%;
+        width: 124%;
+        height: 124%;
+        object-fit: cover;
+        object-position: 46% 70%;
+        z-index: 1;
+      }
+      .check {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #f1d59a, #c3913f);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 24px rgba(212, 168, 86, 0.55);
+      }
+      .check svg {
+        width: 32px;
+        height: 32px;
+        stroke: #1a1307;
+        stroke-width: 4;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      /* numbered fact header (01-05) */
+      .fx-head {
+        position: absolute;
+        left: 110px;
+        top: 318px;
+        width: 860px;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .fx-num {
+        width: 116px;
+        height: 116px;
+        border-radius: 28px;
+        background: linear-gradient(180deg, #f7e2ad 0%, #dcb064 55%, #b9883d 100%);
+        box-shadow: 0 0 0 1px rgba(255, 240, 200, 0.5) inset, 0 14px 40px rgba(212, 168, 86, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 56px;
+        font-weight: 900;
+        color: #1b1407;
+        flex: 0 0 auto;
+      }
+      .fx-title {
+        margin-top: 6px;
+        font-size: 70px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.015em;
+      }
+    </style>
+  </head>

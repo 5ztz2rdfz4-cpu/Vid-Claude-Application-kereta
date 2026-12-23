@@ -1,0 +1,12 @@
+# projek iklan: assets/ & compositions/ dijana semula oleh _kit/ads.py --audio, cover/ oleh _kit/cover.py
+assets/
+compositions/
+cover/
+renders/*.log
+renders/work-*/
+renders/.*
+.hyperframes/
+node_modules/
+__pycache__/
+# video saiz penuh (~30 MB) tak dikomit; versi ~6.5 MB ada dalam ads-hardsell/video/
+ads*/renders/*.mp4
