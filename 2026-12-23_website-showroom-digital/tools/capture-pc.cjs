@@ -1,7 +1,7 @@
-/* Rakam laman web versi KOMPUTER (16:9), bingkai demi bingkai. guna: node capture-pc.cjs <bm|en> <babak,...> <folder laman> [semak]
+/* Rakam laman web versi KOMPUTER (16:9), bingkai demi bingkai. guna: node capture-pc.cjs <bm|en|ar> <babak,...> <folder laman> [semak]
    Permintaan ke Google Sheet dipintas: tiada lead sebenar dihantar. Bar pelayar dilukis sekali di atas setiap bingkai. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
-const [, , lang, only, SITE, fast] = process.argv; const ROOT = path.dirname(__dirname), OUT = `${ROOT}/work/${lang}/pc`; fs.mkdirSync(OUT, { recursive: true }); const FPS = 30, W = 1280, BAR = 48, H = 752, en = lang === 'en';
+const [, , lang, only, SITE, fast] = process.argv; const ROOT = path.dirname(__dirname), OUT = `${ROOT}/work/${lang}/pc`; fs.mkdirSync(OUT, { recursive: true }); const FPS = 30, W = 1280, BAR = 48, H = 752, en = lang === 'en', ix = (e, m, a) => lang === 'ar' ? a : en ? e : m;
 const T = JSON.parse(fs.readFileSync(`${ROOT}/work/${lang}/timing.json`)); const S = Object.fromEntries(T.scenes.map(s => [s.id, s])); const at = (id, i) => S[id].words[i][1] - S[id].t0, DUR = id => S[id].t1 - S[id].t0 + .5;
 const cl = x => Math.max(0, Math.min(1, x)), io = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }, lerp = (a, b, x) => a + (b - a) * x;
 const M = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg' };
@@ -11,7 +11,7 @@ async function page(b, hash) {
   await p.route(/script\.google/, r => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'application/json', body: r.request().method() === 'POST' ? '{"ok":true}' : CFG }));
   await p.route('https://salamautomobile.github.io/**', r => { let f = path.join(SITE, decodeURIComponent(new URL(r.request().url()).pathname)); if (f.endsWith('/')) f += 'index.html'; fs.existsSync(f) ? r.fulfill({ status: 200, contentType: M[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }) : r.fulfill({ status: 404, body: '' }) });
   await p.clock.install({ time: new Date('2026-12-23T10:00:00+08:00') });
-  await p.goto(`https://salamautomobile.github.io/?lang=${en ? 'en' : 'ms'}#${hash}`); await p.waitForTimeout(3500);
+  await p.goto(`https://salamautomobile.github.io/?lang=${lang === 'bm' ? 'ms' : 'en'}#${hash}`); await p.waitForTimeout(3500);
   await p.evaluate(async () => {
     await document.fonts.ready; document.documentElement.style.scrollBehavior = 'auto';
     const s = document.createElement('style'); s.textContent = '::-webkit-scrollbar{display:none}*{caret-color:transparent!important}#__j,#__r{position:fixed;left:0;top:0;z-index:99;pointer-events:none;opacity:0}#__j{width:36px;height:46px;transform-origin:0 0}#__r{width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:4px solid #ffc65c;background:rgba(255,198,92,.25)}'; document.head.append(s);
@@ -47,29 +47,29 @@ const SC = {
     await rec(p, 'intro', 6.4, async t => { await d('c', true, () => p.evaluate(() => document.body.insertAdjacentHTML('afterbegin', __tirai))); for (const [i, x] of [2.7, 4.2].entries()) await d('n' + i, t >= x, () => klik(p, '#seterus')) });
   },
   async pusing(b) {
-    const p = await page(b, 'utama'); await klik(p, '[data-k="s70-rs"]'); await p.waitForTimeout(2600); const d = once(), pv = await box(p, '#sebelum'), t1 = .22, t2 = at('pusing', en ? 2 : 1) + .12, c1 = at('pusing', en ? 3 : 2) + .1, c2 = c1 + .55; let w0 = await box(p, '[data-w="0"]'), w1 = await box(p, '[data-w="1"]');
+    const p = await page(b, 'utama'); await klik(p, '[data-k="s70-rs"]'); await p.waitForTimeout(2600); const d = once(), pv = await box(p, '#sebelum'), t1 = .22, t2 = at('pusing', ix(2, 1, 1)) + .12, c1 = at('pusing', ix(3, 2, 2)) + .1, c2 = c1 + .55; let w0 = await box(p, '[data-w="0"]'), w1 = await box(p, '[data-w="1"]');
     await rec(p, 'pusing', DUR('pusing'), async t => {
       await d(1, t >= t1, () => klik(p, '#sebelum')); await d(2, t >= t2, () => klik(p, '#sebelum')); if (t > t2 + .1) { w0 = await box(p, '[data-w="0"]'); w1 = await box(p, '[data-w="1"]') } await d(3, t >= c1, () => klik(p, '[data-w="1"]')); await d(4, t >= c2, () => klik(p, '[data-w="0"]'));
       await tikus(p, t, [[-.2, 170, 470], [t1, pv.x, pv.y, 1], [t2, pv.x + 1, pv.y, 1], [c1, w1.x, w1.y, 1], [c2, w0.x, w0.y, 1], [c2 + .75, 470, 660]]) });
   },
   async banding(b) {
     const p = await page(b, 'perbezaan'); for (const q of ['[data-b=Perodua]', '[data-k=myvi]']) { await p.evaluate(q => document.querySelector('[data-hal=perbezaan] ' + q).click(), q); await p.waitForTimeout(400) } if (await p.evaluate(() => !!document.querySelector('[data-t="kabin"]'))) await klik(p, '[data-t="kabin"]'); await p.waitForTimeout(700); await buka(p);
-    const L = await box(p, '.lawan'), G = await box(p, '#geser'), y0 = L.t - 74, td = at('banding', en ? 4 : 3) - .05; await scr(p, y0);
+    const L = await box(p, '.lawan'), G = await box(p, '#geser'), y0 = L.t - 74, td = at('banding', ix(4, 3, 3)) - .05; await scr(p, y0);
     await rec(p, 'banding', DUR('banding'), async t => { let v = 50; const u = t - td; if (u > 0) v = u < .5 ? lerp(50, 10, io(u / .5)) : u < 1.25 ? lerp(10, 90, io((u - .5) / .75)) : lerp(90, 46, io((u - 1.25) / .6)); await scr(p, y0);
       await p.evaluate(v => { const g = document.getElementById('geser'); g.classList.remove('ajak'); g.style.setProperty('--p', v + '%'); document.getElementById('gs').value = v }, v);
       const m = io((t - td + .55) / .5), X = G.l + G.w * v / 100, Y = G.t + G.h * .5 - y0 + 12; await p.evaluate(a => __tikus(...a), [lerp(G.l + G.w * .75, X, m), lerp(G.t + G.h * .8 - y0, Y, m), 1, u > 0 && u < .4 ? u / .4 : -1]) });
   },
   async kira(b) {
-    const p = await page(b, 'kira'); await buka(p); const D = await box(p, '#kd'), td = at('kira', en ? 5 : 3) - .1;
+    const p = await page(b, 'kira'); await buka(p); const D = await box(p, '#kd'), td = at('kira', ix(5, 3, 3)) - .1;
     await rec(p, 'kira', DUR('kira'), async t => { const u = t - td; let v = 10; if (u > 0) v = u < .4 ? lerp(10, 0, io(u / .4)) : lerp(0, 20, io((u - .4) / .8)); await p.evaluate(v => __set('kd', Math.round(v)), v);
       const m = io((t - td + .5) / .45), e = io((t - td - 1.35) / .5), X = D.l + 10 + (D.w - 20) * v / 50; await p.evaluate(a => __tikus(...a), [lerp(lerp(D.l + D.w * .5, X, m), 900, e), lerp(lerp(D.y + 130, D.y, m), 470, e), 1, u > 0 && u < .4 ? u / .4 : -1]) }, () => ({ kb: document.getElementById('kb').firstChild.data, d: document.getElementById('di').value }));
   },
   async gaji(b) {
-    const p = await page(b, 'gaji'); await p.evaluate(() => __set('gj', '')); await buka(p); const d = once(), t0 = at('gaji', 0) + .02, ts = at('gaji', en ? 4 : 2), K = ['3', '30', '300', '3000'], I = await box(p, '#gj');
+    const p = await page(b, 'gaji'); await p.evaluate(() => __set('gj', '')); await buka(p); const d = once(), t0 = at('gaji', 0) + .02, ts = at('gaji', ix(4, 2, 2)), K = ['3', '30', '300', '3000'], I = await box(p, '#gj');
     await rec(p, 'gaji', DUR('gaji'), async t => { for (const [i, k] of K.entries()) await d(i, t >= t0 + .16 + i * .15, async () => { await p.evaluate(k => __set('gj', k), k); await buka(p) }); const g = await box(p, '#glist'); await scr(p, lerp(0, Math.max(0, g.t - 230), io((t - ts - .1) / .9))); await tikus(p, t, [[-.2, 640, 480], [t0 + .05, I.l + 220, I.y, 1], [ts + .4, 700, 520]]) });
   },
   async semak(b) {
-    const p = await page(b, 'kelayakan'); await buka(p); const N = await box(p, '#fNama'), HT = await box(p, '#hantar'), OK = await box(p, '#fOk'), KJ = await box(p, 'label[for=k1]'), tf = at('semak', en ? 5 : 3) - .55, ts = at('semak', en ? 11 : 6) - .1, F = [['fNama', 'Aiman Hakim'], ['fPhone', '012-345 6789'], ['fLokasi', 'Shah Alam, Selangor']], d = once(), step = .42, tm = tf + step * 3;
+    const p = await page(b, 'kelayakan'); await buka(p); const N = await box(p, '#fNama'), HT = await box(p, '#hantar'), OK = await box(p, '#fOk'), KJ = await box(p, 'label[for=k1]'), tf = at('semak', ix(5, 3, 4)) - .55, ts = at('semak', ix(11, 6, 7)) - .1, F = [['fNama', 'Aiman Hakim'], ['fPhone', '012-345 6789'], ['fLokasi', 'Shah Alam, Selangor']], d = once(), step = .42, tm = tf + step * 3;
     await rec(p, 'semak', DUR('semak'), async t => {
       for (const [i, [id, v]] of F.entries()) { const n = Math.round(cl((t - tf - i * step) / (step * .85)) * v.length); if (t >= tf + i * step) await p.evaluate(([i, v]) => { const e = document.getElementById(i); e.focus({ preventScroll: true }); if (e.value !== v) __set(i, v) }, [id, v.slice(0, n)]) }
       await d('m', t >= tm - .1, () => p.evaluate(() => { const m = document.getElementById('fModel'); m.value = 'Perodua Myvi'; m.dataset.usik = 1; document.activeElement.blur() })); await d('k', t >= tm + .12, () => klik(p, '#k1')); await d('g', t >= tm + .3, () => p.evaluate(() => __set('fGaji', '3000'))); await d('o', t >= tm + .5, () => klik(p, '#fOk')); await d('h', t >= ts, () => klik(p, '#hantar'));

@@ -44,7 +44,7 @@ export async function create(canvas, K) {           // K: {open, badge, end, fra
   const P = new THREE.Group(); stage.add(P); const pc = new THREE.Mesh(new THREE.CylinderGeometry(440, 440, 30, 140), std({ color: 0x17181c, metalness: 0.75, roughness: 0.3 })); pc.position.y = -15; P.add(pc);
   const gm = std({ color: 0xffc65c, metalness: 0.9, roughness: 0.22, emissive: 0x9a6410, emissiveIntensity: 0.9 }); for (const [r, y, q] of [[440, 0, 5], [515, -32, 3]]) { const m = new THREE.Mesh(new THREE.TorusGeometry(r, q, 12, 180), gm); m.rotation.x = PI / 2; m.position.y = y; P.add(m); }
   // ---------- gerakan ----------
-  const o = K.open, b = K.badge, e = K.end, S0 = 0.585, TP = PI * 2, X1 = PC.left + w / 2 - 960, Y1 = 540 - (PC.top + h), FY = 540 - 782, TX = 0.17;
+  const o = K.open, b = K.badge, e = K.end, S0 = 0.585, TP = PI * 2, X1 = (K.left ?? PC.left) + w / 2 - 960, Y1 = 540 - (PC.top + h), FY = 540 - 782, TX = 0.17;
   const keys = [ // t, x, y lantai, skala, condong pentas, ry, bukaan penutup (0 tutup, 1 tegak), out, ease
     [o - 0.1, 0, FY - 40, 0.46, TX, -PI - 0.5, 0.03, 0], [o + 0.35, 0, FY, 0.53, TX, -PI + 0.35, 0.12, 0, "sin"], [o + 1.6, 0, FY, S0, TX, -0.42, 1, 0, "out"], [(o + b) / 2 + 0.2, 0, FY, S0 * 1.02, TX, 0.34, 1, 0, "sin"], [b - 0.45, 0, FY, S0, TX, -0.28, 1, 0, "sin"], [b + 0.62, 0, FY + 6, S0 * 0.97, TX * 0.8, TP - 0.1, 1, 0, "io"], [e - 0.02, X1, Y1, 1, 0, TP, 1, 1, "io"], [e + 1, X1, Y1, 1, 0, TP, 1, 1, "io"]];
   const frames = {}; const get = (i) => frames[i] || (frames[i] = img(`assets/intro/${String(i).padStart(4, "0")}.jpg`).then((im) => (frames[i].im = im)));

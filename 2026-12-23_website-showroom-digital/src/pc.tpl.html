@@ -209,7 +209,7 @@ tl.set({}, {}, 38.8); window.__timelines = window.__timelines || {}; window.__ti
 // ---------- 3D + kiraan segerak ----------
 const kb = $("#k-kb"), kd = $("#k-d"); const teks = (t) => { const f = Math.max(0, Math.min(KIRA.length - 1, Math.round((t - k0) * 30))); kb.textContent = KIRA[f].kb; kd.textContent = KIRA[f].d + "%" };
 let gl = null, last = 0; window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
-window.__hf.buildReady["laptop"] = document.fonts.load("700 20px Montserrat").then(() => create($("#gl"), { open: O, badge: B, end: E0, frames: T.frames, lag: T.lag })).then((g) => { gl = g; return gl.render(last) });
+window.__hf.buildReady["laptop"] = document.fonts.load("700 20px Montserrat").then(() => create($("#gl"), { open: O, badge: B, end: E0, frames: T.frames, lag: T.lag, left: T.left })).then((g) => { gl = g; return gl.render(last) });
 window.addEventListener("hf-seek", (e) => { last = e.detail.time; teks(last); if (gl) gl.render(last, (p) => e.detail.waitUntil && e.detail.waitUntil(p)) });
 teks(0);
 </script>
