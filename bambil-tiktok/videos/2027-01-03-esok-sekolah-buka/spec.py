@@ -1,0 +1,15 @@
+BGM = "warm"
+HOT = ["sekolah", "hujan", "rm400", "saga", "rm436", "sendiri", "kering", "layak", "percuma"]
+NOTE = [("ansuran", "hujan#2", "Anggaran Saga Standard: deposit 10%, tempoh 9 tahun. Tertakluk kepada kadar & kelulusan bank."), ("dua", "ansuran", "Contoh kiraan tambang harian.")]
+def build(A):
+    s = A.scene(tone="w"); s.env("school", sun=None); s.txt("ESOK DAH|!BUKA SEKOLAH!", 250, 185, 0.0, "now", until=("siapa", 0.0)); s.txt("SIAPA HANTAR|*ANAK KAU?*", 250, 185, ("siapa", 0.0), "slam"); s.who("kid", 200, 760, 520, 0.0, "cut", "wave", "down", "smile", "waveL"); s.prop("schoolbag", 560, 880, 300, 0.0, "cut"); s.prop("q", 690, 700, 200, ("siapa", .1), "spin", idle="swing", z=8)
+    s = A.scene("naik", "bars", "n"); s.env("home", sun=None); s.rain(); s.txt("NAIK MOTOR", 256, 200, 0.0, "slam"); s.prop("motor", 200, 700, 620, 0.0, "left", idle="jit"); s.stamp("TAKUT HUJAN", 170, 500, 160, "takut", -5); s.prop("umbrella", 740, 640, 260, ("hujan", 0.0), "pop", idle="swing", z=8)
+    s = A.scene("tumpang", "whip", "y"); s.plain(); s.txt("TUMPANG JIRAN", 256, 180, 0.0, "slam"); s.prop("house", 540, 560, 460, 0.0, "right"); s.who("mum", 130, 620, 590, .1, "left", "down", "think", "sad", "nod"); s.stamp("SEGAN...", 420, 1080, 150, "segan", -5)
+    s = A.scene("naik", "whip", "k"); s.env("city", sun=None); s.txt("NAIK E-HAILING", 256, 180, 0.0, "slam"); s.prop("phone", 90, 560, 560, 0.0, "up", idle=None); s.prop("map", 260, 690, 220, .25, "pop", z=7); s.txt("!HARI-HARI BAYAR!", 1150, 105, ("hari", 0.0), "pop", z=8)
+    for j in range(4): s.prop("cash", 620, 520 + j * 145, 320, ("hari", j * .22), "right", rot=(-8, 6, -4, 8)[j], idle=None)
+    s = A.scene("cuba", "check", "w"); s.plain(); s.txt("CUBA KIRA:", 252, 120, 0.0, "pop", cls="bx kb"); s.txt("RM20 SEHARI", 420, 170, ("dua", 0.0), "left"); s.txt("X 20 HARI", 610, 170, ("dua#2", 0.0), "right"); s.odo("400", 830, 340, "rm400", .7); s.txt("SEBULAN", 1210, 70, "sebulan", "up")
+    s = A.scene("ansuran", "brush", "y"); s.plain(); s.txt("ANSURAN SAGA", 252, 170, 0.0, "slam"); s.car("saga-ruby-red", 110, 440, 860, 0.0, "left"); s.txt("ANGGARAN BERMULA", 890, 74, "anggaran", "up"); s.odo("436", 965, 260, "rm436", .7, suf="SEBULAN")
+    s = A.scene("beza", "zoom", "k"); s.env("road", drive=460, sun=(860, 800, 100)); s.txt("BEZA SIKIT JE", 256, 180, 0.0, "slam"); s.car("saga-ruby-red", 60, 760, 960, 0.0, "left", rumble=True); s.stamp("KERETA SENDIRI", 100, 500, 160, "kereta", -5, col=G)
+    s = A.scene("hujan", "bars", "n"); s.env("school", sun=None); s.rain(); s.txt("HUJAN PUN|SAMPAI *KERING*", 250, 160, 0.0, "slam"); s.car("saga-ruby-red", 330, 880, 700, 0.0, "left"); s.who("kid", 70, 800, 470, ("anak", 0.0), "up", "up", "up", "smile", "jump", z=6)
+    s = A.scene("nak", "whip", "y"); s.plain(); s.txt("KAU `LAYAK` KE TAK?", 256, 175, 0.0, "slam"); s.who("mum", 390, 640, 630, 0.0, "up", "shrug", "shrug", "o", "nod"); s.prop("tick", 90, 700, 240, ("layak", 0.0), idle="swing"); s.prop("x", 750, 700, 240, ("tak", 0.0), idle="swing")
+    A.cta("saga-ruby-red", "percuma")

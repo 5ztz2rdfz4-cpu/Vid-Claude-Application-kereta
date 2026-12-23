@@ -1,0 +1,13 @@
+BGM = "warm"
+HOT = ["grad", "deposit", "graduan", "100%", "saga", "semak", "percuma", "jangan"]
+NOTE = [("padahal", "bank#2", "Skim graduan bergantung kepada bank. Pembiayaan tertakluk kepada syarat & kelulusan bank.")]
+def build(A):
+    s = A.scene(tone="y"); s.plain(); s.txt("BARU `GRAD`|BARU `KERJA`", 256, 200, 0.0, "now", until=("boleh", 0.0)); s.who("grad", 60, 735, 555, 0.0, "cut", "up", "down", "smile", "jump"); s.prop("cert", 330, 760, 260, .1, "pop", until=("boleh", 0.0)); s.car("saga-ruby-red", 380, 880, 670, ("boleh", 0.0), "right"); s.txt("BOLEH AMBIL|!KERETA BARU?!", 256, 185, ("boleh", 0.0), "slam")
+    s = A.scene("ramai", "bars", "n"); s.env("home", sun=None); s.txt("RAMAI TERUS|*MENGALAH*", 256, 180, 0.0, "slam"); s.who("red", 110, 680, 610, 0.0, "left", "down", "down", "sad", "shake"); s.prop("money0", 520, 700, 420, ("sebab", 0.0), "drop", idle="jit"); s.txt("!TAK ADA DEPOSIT!", 1150, 110, ("deposit", 0.0), "slam", x=420, w=620, z=8)
+    s = A.scene("padahal", "zoom", "k"); s.env("bank", sun=None); s.txt("ADA BANK BUKA|_SKIM GRADUAN_", 256, 170, ("ada", 0.0), "slam"); s.who("bank", 190, 690, 600, .1, "up", "hold", "wave", "smile", "waveR"); s.who("grad", 580, 690, 600, .25, "up", "wave", "down", "smile", "waveL")
+    s = A.scene("pembiayaan", "bars", "y"); s.plain(); s.txt("PEMBIAYAAN SAMPAI", 262, 130, 0.0, "slam"); s.odo("100", 440, 430, "100%", .7, pre="", suf="%"); s.txt("KALAU CUKUP SYARAT", 1060, 110, "kalau", "pop", cls="bx kb"); s.prop("bank", 60, 850, 190, .2); s.prop("cash", 830, 850, 190, .3)
+    s = A.scene("bank", "check", "w"); s.plain(); s.txt("BANK TENGOK *3 BENDA*", 256, 150, 0.0, "slam"); ys = [470 + j * 268 for j in range(3)]; s.slots(ys, 220)
+    for j, (q, a, z, b) in enumerate((("satu", "SIJIL", "Diploma atau ijazah", "cert"), ("dua", "SLIP GAJI", "Slip terkini", "slip"), ("tiga#2", "KOMITMEN", "Hutang bulanan kau", "stmt"))): s.row(str(j + 1), a, ys[j], (q, 0.0), z, h=220, size=96, frm="left" if j % 2 == 0 else "right"); s.prop(b, 780, ys[j] - 14, 240, (q, .25), "pop", z=8)
+    s = A.scene("kalau", "brush", "n"); s.env("road", drive=600, sun=(860, 520, 110)); s.txt("KALAU CANTIK...", 262, 190, 0.0, "slam", until=("saga", 0.0)); s.txt("*SAGA* BOLEH JADI|KERETA PERTAMA", 256, 160, ("saga", 0.0), "slam"); s.car("saga-ruby-red", 60, 790, 960, 0.0, "left", rumble=True); s.prop("heart", 760, 600, 200, ("pertama", 0.0), "pop", idle="pulse", z=8)
+    s = A.scene("tapi", "zoom", "r"); s.plain(); s.txt("JANGAN|TEKA SENDIRI", 280, 210, 0.0, "slam"); s.prop("q", 380, 760, 320, .1, "drop", until=("semak", 0.0), idle="jit"); s.txt("_SEMAK DULU!_", 860, 220, "semak", "slam", rot=-4)
+    A.cta("saga-ruby-red", "percuma")

@@ -1,0 +1,11 @@
+# built from spec.py + voice.mp3 by kit/bb.py; finished videos live in Google Drive
+videos/*/index.html
+videos/*/compositions/
+videos/*/assets/
+videos/*/renders/
+videos/*/.hyperframes/
+videos/*/hyperframes.json
+videos/*/meta.json
+videos/*/*.mp4
+jadual-caption.html
+__pycache__/

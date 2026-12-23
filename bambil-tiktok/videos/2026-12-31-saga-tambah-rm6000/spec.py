@@ -1,0 +1,16 @@
+BGM = "punchy"
+HOT = ["executive", "sama", "9", "carplay", "kamera", "sensor", "berbaloi", "teh", "percuma"]
+NOTE = [("saga", "beza", "Standard RM38,990. Executive RM44,990. Harga atas jalan tanpa insurans. Gambar untuk ilustrasi."), ("beza", "berbaloi", "Anggaran beza ansuran: deposit 10%, tempoh 9 tahun. Tertakluk kepada kadar & kelulusan bank.")]
+def build(A):
+    s = A.scene(tone="k"); s.plain(); s.txt("TAMBAH|*RM6,000*", 256, 260, 0.0, "now"); s.prop("cash", 60, 820, 330, 0.0, "cut", rot=-10); s.prop("cash", 690, 820, 330, 0.0, "cut", rot=10); s.prop("gift", 340, 840, 400, ("kau", 0.0), "drop", idle="jit", z=7); s.txt("KAU DAPAT APA?", 1180, 110, ("dapat", 0.0), "pop", cls="bx yb", z=8)
+    s = A.scene("saga", "bars", "y"); s.plain(); s.txt("STANDARD", 262, 120, "standard", "left", x=50, w=470, cls="bx wb"); s.car("saga-snow-white", 30, 420, 560, "standard", "left"); s.txt("RM38,990", 705, 88, ("standard", .15), "pop", x=50, w=520)
+    s.txt("EXECUTIVE", 262, 120, "executive", "right", x=560, w=470, cls="bx kb"); s.car("saga-ruby-red", 490, 420, 560, "executive", "right"); s.txt("RM44,990", 705, 88, ("executive", .15), "pop", x=520, w=520); s.txt("!VS!", 470, 150, ("dengan", 0.0), "slam", x=440, w=200, z=9)
+    s.row('<div style="width:14px"></div>', "ENJIN SAMA", 880, "enjin", h=160, size=90, tick="tick"); s.row('<div style="width:14px"></div>', "GEAR SAMA", 1090, "gear", h=160, size=90, tick="tick", frm="right")
+    s = A.scene("tapi", "zoom", "n"); s.plain(); s.txt("TAPI _EXECUTIVE_ DAPAT", 256, 130, 0.0, "slam"); ys = [430 + j * 212 for j in range(4)]; s.slots(ys, 180)
+    for j, (q, a, b) in enumerate((("skrin", "SKRIN 9 INCI", "screen"), ("carplay", "CARPLAY WAYARLES", "phone"), ("kamera", "KAMERA BELAKANG", "cam"), ("sensor", "SENSOR DEPAN", "sensor"))): s.row(str(j + 1), a, ys[j], (q, 0.0), h=180, size=74, frm="left" if j % 2 == 0 else "right"); s.prop(b, 820, ys[j] - 6, 184, (q, .2), "pop", z=8)
+    s = A.scene("beza", "check", "w"); s.plain(); s.txt("BEZA SEBULAN?", 262, 180, 0.0, "slam"); s.prop("q", 360, 520, 360, .1, "spin", idle="jit", until=("enam", 0.0)); s.odo("60", 500, 420, "enam", .6); s.txt("ANGGARAN", 1040, 100, "anggaran", "pop", cls="bx kb")
+    s = A.scene("maksudnya", "whip", "y"); s.plain(); s.txt("MAKSUDNYA", 256, 110, 0.0, "up"); s.odo("2", 370, 420, .35, .4, suf="SEHARI"); s.prop("teh", 340, 850, 400, ("harga", 0.0), "drop", idle="swing"); s.txt("`TEH TARIK!`", 1165, 105, "teh", "pop", z=8)
+    s = A.scene("berbaloi", "zoom", "r"); s.plain(); s.txt("BERBALOI|_TAK?_", 256, 230, 0.0, "slam"); s.who("mum", 420, 790, 490, 0.0, "up", "think", "down", "o", "nod")
+    s = A.scene("bagi", "bars", "k"); s.env("city", drive=380, sun=(860, 560, 90)); s.txt("GUNA HARI-HARI?", 256, 160, .1, "slam"); s.car("saga-ruby-red", 60, 760, 960, 0.0, "left", rumble=True); s.stamp("BERBALOI!", 230, 500, 170, ("berbaloi", 0.0), -6, col=G)
+    s = A.scene("tapi", "whip", "n"); s.env("home", sun=None); s.txt("KENA IKUT|*GAJI KAU*", 256, 200, ("ikut", -.1), "slam"); s.prop("slip", 560, 720, 420, 0.0, "right"); s.who("dude", 150, 700, 590, 0.0, "left", "hip", "point", "smile", "nod")
+    A.cta("saga-ruby-red", "percuma", form="KIRA ANSURAN", model="Saga Executive")

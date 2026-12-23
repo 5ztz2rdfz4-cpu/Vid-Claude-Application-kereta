@@ -1,0 +1,21 @@
+BGM = "punchy"
+HOT = ["raya", "sekarang", "saga", "kunci", "berebut", "percuma", "tunggu", "layak"]
+NOTE = [(("harga", 0.0), ("nak#2", 0.0), "Harga atas jalan tanpa insurans, varian Standard. Tertakluk kepada harga semasa & kelulusan bank.")]
+def build(A):
+    s = A.scene(tone="k"); s.env("kampung", sun=(840, 560, 150))
+    s.txt("*76*", 262, 440, 0.0, "now", x=40, w=520); s.txt("HARI|LAGI", 330, 190, 0.0, "now", x=560, w=460, align="left"); s.txt("_RAYA!_", 760, 260, 0.0, "now", rot=-4); s.zoom("raya", 1.08, .16); s.burst(540, 900, "raya", 620); s.fx("impact-bass-1", "raya", .45)
+    s.prop("ketupat", 60, 800, 170, .2, "drop", idle="swing"); s.prop("ketupat", 850, 800, 170, .3, "drop", idle="swing"); s.prop("pelita", 130, 1040, 150, .3, "up", idle=None); s.prop("pelita", 800, 1040, 150, .35, "up", idle=None)
+    s = A.scene("kereta", "whip", "y"); s.plain(); s.txt("KERETA KAU", 258, 150, 0.0, "slam"); s.car("saga-ruby-red", 60, 560, 960, 0.0, "left", dark=("confirm", .15)); s.txt("DAH !CONFIRM! KE?", 1090, 140, ("dah", 0.0), "pop"); s.prop("q", 780, 440, 190, ("confirm", .1), "spin", idle="swing", z=8)
+    s = A.scene("ramai", "bars", "n"); s.env("home", sun=(860, 470, 90)); s.who("dude", 80, 640, 620, 0.0, "left", "down", "think", "smile", "nod"); s.bubble("ALAH, MASIH|AWAL LAGI...", 370, 420, 620, ("masih", -.1), 92, .18); s.prop("cal", 690, 760, 270, ("fikir", 0.0), "pop", idle="bob")
+    s = A.scene("tapi", "zoom", "r"); s.plain(); s.txt("CUBA|KIRA NI", 430, 280, ("cuba", 0.0), "slam"); s.prop("excl", 400, 960, 280, ("kira", 0.0), "drop", idle="jit")
+    s = A.scene("hantar", "bars", "y"); s.plain(); s.slots([408 + j * 176 for j in range(5)], 146); s.txt("PROSES DIA", 252, 110, 0.0, "pop", cls="bx kb")
+    for j, (q, a, b) in enumerate((("hantar", "HANTAR DOKUMEN", "docs"), ("tunggu", "TUNGGU BANK LULUS", "bank"), ("tunggu#2", "TUNGGU STOK", "hourglass"), ("pendaftaran", "PENDAFTARAN", "plate"), ("baru", "BARU AMBIL KUNCI", "key"))): s.row(str(j + 1), a, 408 + j * 176, (q, 0.0), h=146, size=66, frm="left" if j % 2 == 0 else "right", tick="tick" if j == 4 else None); s.prop(b, 838, 400 + j * 176, 150, (q, .2), "pop", idle="bob", z=8) if j != 4 else None
+    s = A.scene("kalau", "check", "w"); s.plain(); s.txt("WARNA KAU NAK", 262, 140, 0.0, "slam")
+    s.car("saga-snow-white", 90, 430, 620, .1, "left", until=("tak", 0.0), exit="left"); s.car("saga-marine-blue", 370, 720, 620, .25, "right", until=("tak", 0.0), exit="right"); s.car("saga-ruby-red", 110, 560, 860, ("tak", -.02), "punch", snd=False, sweep=None); s.stamp("TAK ADA!", 250, 860, 160, ("ada", -.1)); s.txt("KENA *TUNGGU LAGI*", 1100, 130, ("kena", 0.0), "pop"); s.prop("hourglass", 800, 440, 180, ("lagi", 0.0), "spin", idle="swing", z=8)
+    s = A.scene("masuk", "bars", "k"); s.env("showroom", sun=None); s.txt("MASUK _BULAN 2_", 262, 170, 0.0, "slam"); s.txt("SEMUA ORANG !BEREBUT!", 480, 130, ("semua", 0.0), "pop")
+    for j, (k, x, a, b, m) in enumerate((("red", 20, "up", "down", "o"), ("mak", 210, "hold", "up", "o"), ("blue", 400, "up", "up", "angry"), ("abah", 590, "down", "up", "talk"), ("girl", 780, "up", "down", "o"))): s.who(k, x, 700 + (j % 2) * 40, 560, ("semua", -.25 + j * .09), "up", a, b, m, "jump")
+    s = A.scene("jadi", "zoom", "y"); s.plain(); s.txt("MULA|`SEKARANG`", 400, 260, ("mula", 0.0), "slam"); s.prop("clock", 390, 950, 300, 0.05, "pop", idle="jit")
+    s = A.scene("proton", "brush", "n"); s.env("road", drive=620, sun=(840, 520, 120)); s.txt("PROTON *SAGA* BARU", 262, 170, 0.0, "slam"); s.car("saga-ruby-red", 60, 690, 960, 0.0, "left", rumble=True); s.prop("engine", 110, 470, 240, ("enjin", 0.0), "pop", z=8); s.txt("ENJIN 1.5L", 520, 130, ("enjin", .1), "right", x=350, w=640, align="left")
+    s = A.scene("harga", "bars", "y"); s.plain(); s.txt("HARGA BERMULA|BAWAH", 262, 140, 0.0, "slam"); s.odo("40,000", 590, 270, ("bawah", 0.0), .8); s.car("saga-marine-blue", 160, 880, 760, .1, "right")
+    s = A.scene("nak", "whip", "n"); s.env("bank", sun=None); s.who("dude", 380, 620, 640, 0.0, "up", "shrug", "shrug", "o", "nod"); s.txt("KAU *LAYAK* KE TAK?", 262, 180, ("kau", 0.0), "slam"); s.prop("tick", 90, 700, 240, ("layak", 0.0), "pop", idle="swing"); s.prop("x", 750, 700, 240, ("tak", 0.0), "pop", idle="swing")
+    A.cta("saga-ruby-red", "percuma")
