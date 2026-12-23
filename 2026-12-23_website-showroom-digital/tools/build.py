@@ -42,7 +42,7 @@ AR_CSS = """
 PRICE = json.load(open(f"{R}/work/harga.json")) if os.path.exists(f"{R}/work/harga.json") else dict(saga="RM38,990", g="RM541", av="RM690", beza="RM149", bajet="RM900")
 def scene(l, k, T):
     d, (kk, h1), t0, t1 = L[l], L[l]["t"][k], T["t0"], T["t1"]; dx = dict(kira=-128, gaji=128).get(k, 0)
-    vid = f'<video id="v-{k}" class="clip vd" src="assets/{k}.mp4" data-start="{t0}" data-duration="{round(t1 - t0 + .46, 3)}" data-track-index="{ORD.index(k)}" muted playsinline></video>'
+    vid = f'<video id="v-{k}" class="clip vd" src="assets/{k}.mp4" data-start="{t0}" data-duration="{round(t1 - t0 + (.06 if k == "semak" else .46), 3)}" data-track-index="{ORD.index(k)}" muted playsinline></video>'
     ph = f'<div class="full z"><div class="full" style="left:{dx}px"><div class="hp" data-layout-ignore><div class="in"></div><div class="bar">10:00<i></i><b></b></div></div>{vid}</div></div>'
     c = dict(
       pusing=f'''<div class="co" id="p-sw" style="left:760px;top:700px"><div class="a">{d["warna"]}</div><div class="sw"><i style="background:#a3161c"></i><i style="background:#1d4e9b"></i><i style="background:#c9ccd1"></i><i style="background:#f6f6f6"></i></div></div><div class="co gold" id="p-hr" style="left:44px;top:1010px"><div class="a">Proton Saga · {d["hdr"].lower()}</div><div class="b">{PRICE["saga"]}</div></div>''',

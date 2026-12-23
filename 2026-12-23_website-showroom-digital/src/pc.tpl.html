@@ -187,7 +187,7 @@ pop("#k-c", k0 + .75, { f: { x: 60 } }); tl.to("#k-c", { x: 0, duration: .3 }, k
 on("gaji", g0, s0 + .4); tl.to("#kira", { y: -1120, duration: .5, ease: "power3.inOut" }, g0 - .04).fromTo("#gaji", { y: 1120 }, { y: 0, duration: .5, ease: "power3.inOut" }, g0 - .04);
 pop("#g-1", W.gaji - .05); pop("#g-2", W.jumpa - .05); pop("#g-3", W.kereta + .15);
 // 4) bilah emas
-on("semak", s0 + .07, c0 + .45); tl.set("#bilah", { visibility: "visible" }, s0 - .3).set("#bilah", { visibility: "hidden" }, s0 + .62);
+on("semak", s0 + .07, c0 + .06); tl.set("#bilah", { visibility: "visible" }, s0 - .3).set("#bilah", { visibility: "hidden" }, s0 + .62);
 document.querySelectorAll(".bl").forEach((e, i) => { const d = i % 2 ? -1 : 1; tl.fromTo(e, { x: -3100 * d, rotation: -14 }, { x: 0, duration: .32, ease: "power3.out" }, s0 - .28 + i * .015).to(e, { x: 3100 * d, duration: .34, ease: "power3.in" }, s0 + .06 + i * .02) });
 pop("#s-p", W.percuma - .08, { r: 7, f: { scale: 2.4, y: 0 } }); pop("#s-h", W.hubungi - .1);
 // 5) tirai tutup dan buka

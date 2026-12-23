@@ -12,7 +12,7 @@ KANAN = ("pusing", "kira", "semak")   # skrin di kanan, teks di kiri; babak lain
 def scene(l, k, S):
     d, (kk, h1), t0, t1 = L[l], L[l]["t"][k], S["t0"], S["t1"]; r = k in (("banding", "gaji") if l == "ar" else KANAN); x = 684 if r else 52; kx = 60 if r else 1300
     h1 = h1.replace(" <span class='g'>", "<br/><span class='g'>").replace("Ikut<br/>", "Ikut<br/>")
-    vid = f'<video id="v-{k}" class="clip vd" src="assets/{k}.mp4" data-start="{t0}" data-duration="{round(t1 - t0 + .46, 3)}" data-track-index="{ORD.index(k)}" muted playsinline></video>'
+    vid = f'<video id="v-{k}" class="clip vd" src="assets/{k}.mp4" data-start="{t0}" data-duration="{round(t1 - t0 + (.06 if k == "semak" else .46), 3)}" data-track-index="{ORD.index(k)}" muted playsinline></video>'
     lp = f'<div class="full z"><div class="lp" style="left:{x}px" data-layout-ignore><div class="in"></div></div><div class="sk" style="left:{x + 12}px"><div class="zz" style="position:absolute;inset:0">{vid}</div></div><div class="tp" style="left:{x - 40}px" data-layout-ignore><i></i></div></div>'
     c = dict(
       pusing=f'''<div class="co" id="p-sw"><div class="a">{d["warna"]}</div><div class="sw"><i style="background:#a3161c"></i><i style="background:#1d4e9b"></i><i style="background:#5b6070"></i><i style="background:#c9ccd1"></i><i style="background:#f6f6f6"></i></div></div><div class="co gold" id="p-hr"><div class="a">Proton Saga · {d["hdr"].lower()}</div><div class="b" style="font-size:84px">{PRICE["saga"]}</div></div>''',

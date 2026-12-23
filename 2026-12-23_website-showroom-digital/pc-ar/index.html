@@ -140,7 +140,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#0b0b0d}
     <div class="br"><div class="co" id="g-1" style="padding-right:10px"><div class="a">صافي الراتب</div><div class="b" style="font-size:50px">RM3,000</div></div><div class="co" id="g-2" style="padding-right:10px"><div class="a" style="font-size:24px">الميزانية حتى</div><div class="b g" style="font-size:50px">RM900</div><div class="c">شهرياً</div></div></div><div class="co gold" id="g-3"><div class="b" style="font-size:88px">11 موديلاً</div><div class="a" style="font-size:30px">ضمن ميزانيتك</div></div></div>
   </div>
   <div class="full sc" id="semak">
-    <div class="full z"><div class="lp" style="left:52px" data-layout-ignore><div class="in"></div></div><div class="sk" style="left:64px"><div class="zz" style="position:absolute;inset:0"><video id="v-semak" class="clip vd" src="assets/semak.mp4" data-start="24.3" data-duration="5.697" data-track-index="4" muted playsinline></video></div></div><div class="tp" style="left:12px" data-layout-ignore><i></i></div></div>
+    <div class="full z"><div class="lp" style="left:52px" data-layout-ignore><div class="in"></div></div><div class="sk" style="left:64px"><div class="zz" style="position:absolute;inset:0"><video id="v-semak" class="clip vd" src="assets/semak.mp4" data-start="24.3" data-duration="5.297" data-track-index="4" muted playsinline></video></div></div><div class="tp" style="left:12px" data-layout-ignore><i></i></div></div>
     <div class="kol" style="left:1300px"><div class="ttl"><div class="kick">نموذج إلكتروني</div><div class="h1" style="font-size:104px">تحقق من<br/><span class='g'>أهليتك</span></div></div>
     <div style="display:flex;margin-top:16px"><div class="co gold" id="s-p" style="padding:18px 38px 20px"><div class="b" style="font-size:80px">مجاناً</div></div></div><div class="co" id="s-h" style="display:flex;align-items:center;gap:26px"><svg width="92" height="92" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#e0b766"/><path d="M6.500 12.500l3.700 3.700 7.300-8" fill="none" stroke="#1b1407" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="a">سوف</div><div class="b" style="font-size:50px">نتواصل معك</div></div></div></div>
   </div>
@@ -253,7 +253,7 @@ pop("#k-c", k0 + .75, { f: { x: 60 } }); tl.to("#k-c", { x: 0, duration: .3 }, k
 on("gaji", g0, s0 + .4); tl.to("#kira", { y: -1120, duration: .5, ease: "power3.inOut" }, g0 - .04).fromTo("#gaji", { y: 1120 }, { y: 0, duration: .5, ease: "power3.inOut" }, g0 - .04);
 pop("#g-1", W.gaji - .05); pop("#g-2", W.jumpa - .05); pop("#g-3", W.kereta + .15);
 // 4) bilah emas
-on("semak", s0 + .07, c0 + .45); tl.set("#bilah", { visibility: "visible" }, s0 - .3).set("#bilah", { visibility: "hidden" }, s0 + .62);
+on("semak", s0 + .07, c0 + .06); tl.set("#bilah", { visibility: "visible" }, s0 - .3).set("#bilah", { visibility: "hidden" }, s0 + .62);
 document.querySelectorAll(".bl").forEach((e, i) => { const d = i % 2 ? -1 : 1; tl.fromTo(e, { x: -3100 * d, rotation: -14 }, { x: 0, duration: .32, ease: "power3.out" }, s0 - .28 + i * .015).to(e, { x: 3100 * d, duration: .34, ease: "power3.in" }, s0 + .06 + i * .02) });
 pop("#s-p", W.percuma - .08, { r: 7, f: { scale: 2.4, y: 0 } }); pop("#s-h", W.hubungi - .1);
 // 5) tirai tutup dan buka
