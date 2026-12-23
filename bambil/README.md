@@ -16,7 +16,9 @@ Laman dan alat untuk akaun TikTok Bam Bil Jual Proton. Berasingan sepenuhnya dar
 4. Tekan Deploy, New deployment, Web app. Execute as: Me. Who has access: Anyone.
 5. Salin pautan `/exec` ke `api` dalam `website/assets/js/tetapan.js`.
 
-Selagi `api` kosong, borang membuka WhatsApp dengan butiran yang sudah diisi.
+Sudah dipasang dan diuji pada 24 Dis 2026: lead masuk ke Sheet, tab Live dan emel. Jika `api` kosong atau talian gagal, borang membuka WhatsApp dengan butiran yang sudah diisi.
+
+Jika `Code.gs` diubah: tampal semula, kemudian Deploy, Manage deployments, Edit, New version. Pautan `/exec` kekal sama.
 
 ## Tukar harga
 
