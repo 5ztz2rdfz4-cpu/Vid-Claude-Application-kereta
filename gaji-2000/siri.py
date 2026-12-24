@@ -33,8 +33,9 @@ def row(s, y, h, t, a, b, ca, cb, at, hi=None, tone=""):   # satu baris jadual: 
         out.append(s.el(f'<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:{vs_}px;font-weight:900;letter-spacing:-.02em;color:{col}">RM{v}</div>', x, y, CW, h, c, "pop", z=6, snd="pop"))
     if hi is not None: ring(s, (COLA, COLB)["ab".index(hi)] + 14, y + 7, CW - 28, h - 14, (cb if hi == "b" else ca, .02) if not isinstance(cb if hi == "b" else ca, tuple) else (cb if hi == "b" else ca), c="#ff5a6e", r=18, z=7)
     return r, out
-def total(s, D, at0, ca, cb, cbaki):   # JUMLAH KOS SEBULAN besar + baki gaji
-    s.stage(y=1170, halo=(540, 760, 1250), tone="", speed=1.6); s.txt("JUMLAH KOS *SEBULAN*", 288, 82, at0, "slam")
+def total(s, D, at0, ca, cb, cbaki, win=None):   # JUMLAH KOS SEBULAN besar + baki gaji ; win = (cue, "AXIA JIMAT *RM40*")
+    s.stage(y=1170, halo=(540, 760, 1250), tone="", speed=1.6); s.txt("JUMLAH KOS *SEBULAN*", 288, 82, at0, "slam", until=win[0] if win else None)
+    if win: s.txt(win[1], 280, 96, win[0], "slam")
     for k, (w, c) in enumerate((("a", ca), ("b", cb))):
         d = D[w]; x = 70 + k * 480; w_ = 460
         s.el("", x, 412, w_, 800, .06 + k * .12, "up", cls="panel", snd="whoosh-short", z=3)
@@ -55,3 +56,11 @@ def pilih(s, D, title, at0, items, until=None):   # items = [(side, icon, "TEKS 
         s.pill(t, 100, y + 28, c, ic, size=42); s.el(lab(sm, 28, "#cfcfd6", 700), 104, y + 134, 420, 40, (c, .2), "fade", z=6, snd=None)
         s.el(lab(d["name"].upper(), 76, "#f7e2ad", 900, "letter-spacing:-.02em") + lab(d["var"], 28, "#e3c58a", 700, "margin-top:6px"), 104, y + 196, 420, 130, cn, "pop", z=6, snd="ping")
         s.car(d["car"], 528, y + 84, 462, cn, "right", z=5, sweep=.45)
+def hook_loan(s, D, n, cn, cj, ca, cb, dark=False):   # LOAN BEZA RMx SEBULAN JE
+    s.stage(y=1130, halo=(540, 640, 1300)); s.txt("LOAN BEZA", 250, 134, 0.0, "in"); s.odo(n, 392, 340, cn, dur_=.6, z=7); s.txt("SEBULAN JE", 778, 110, cj, "slam", cls="box", rot=-2)
+    k = dict(sweep=None) if dark else dict(sweep=.6)
+    s.car(D["a"]["car"], 14, 934, 540, .1 if dark else ca, "left", z=5, dark=ca if dark else None, **k); s.car(D["b"]["car"], 550, 934, 516, .22 if dark else cb, "right", z=4, dark=cb if dark else None, **k)
+def hook_kos(s, D, n, ct, cb, cn):   # TAPI KOS SEBENAR BEZA RMxx!
+    s.stage(y=1130, halo=(540, 660, 1300), tone="red", speed=1.7); s.txt("KOS *SEBENAR*", 292, 112, ct, "slam"); s.txt("BEZA", 424, 92, cb, "slam")
+    s.odo(n, 512, 340, cn, dur_=.55, z=7, cls="r-text"); s.txt("SEBULAN!", 896, 96, (cn, .6), "slam", cls="rbox", rot=-3, z=9)
+    s.car(D["a"]["car"], 30, 1000, 480, .05, "cut", z=4, sweep=None, snd=False); s.car(D["b"]["car"], 570, 1000, 480, .05, "cut", z=4, sweep=None, snd=False)

@@ -1,6 +1,6 @@
 # Siri Gaji RM2,000: Part 2, 3 dan 4
 
-Sambungan Part 1 (`2026-12-22_1900-gaji-2000-saga-vs-bezza`, branch `claude/amazing-sagan-mywqam`). Angka dan andaian dari Bank Content Bahagian J (kalkulator Salam, 19 Dis 2026).
+Sambungan Part 1 (`2026-12-22_1900-gaji-2000-saga-vs-bezza`, branch `claude/amazing-sagan-mywqam`). Harga dan insurans ikut kalkulator laman web Salam pada 24 Dis 2026 (Axia SE RM43,000, Axia AV RM49,000). Bank Content Bahagian J masih guna harga Axia lama, jadi skrip Part 2 dan 4 ditulis semula.
 
 | Folder | Slot | Perbandingan |
 |---|---|---|
