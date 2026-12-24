@@ -1,0 +1,535 @@
+{
+ "parts": [
+  {
+   "id": "hook",
+   "start": 0.12,
+   "dur": 2.95,
+   "subs": [
+    {
+     "start": 0.12,
+     "dur": 2.95,
+     "mstart": 63.02
+    }
+   ]
+  },
+  {
+   "id": "intro",
+   "start": 3.21,
+   "dur": 6.46,
+   "subs": [
+    {
+     "start": 3.21,
+     "dur": 6.46,
+     "mstart": 4.5
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "start": 9.81,
+   "dur": 7.98,
+   "subs": [
+    {
+     "start": 9.81,
+     "dur": 2.36,
+     "mstart": 32.17
+    },
+    {
+     "start": 12.17,
+     "dur": 1.14,
+     "mstart": 34.78
+    },
+    {
+     "start": 13.31,
+     "dur": 1.46,
+     "mstart": 41.16
+    },
+    {
+     "start": 14.77,
+     "dur": 1.85,
+     "mstart": 42.93
+    },
+    {
+     "start": 16.62,
+     "dur": 1.17,
+     "mstart": 45.44
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "start": 17.93,
+   "dur": 5.07,
+   "subs": [
+    {
+     "start": 17.93,
+     "dur": 2.22,
+     "mstart": 56.37
+    },
+    {
+     "start": 20.15,
+     "dur": 2.12,
+     "mstart": 58.92
+    },
+    {
+     "start": 22.27,
+     "dur": 0.73,
+     "mstart": 61.71
+    }
+   ]
+  },
+  {
+   "id": "gov",
+   "start": 23.14,
+   "dur": 3.634,
+   "subs": []
+  },
+  {
+   "id": "cta",
+   "start": 27.029,
+   "dur": 5.492,
+   "subs": []
+  }
+ ],
+ "words": [
+  {
+   "part": "hook",
+   "text": "Sebab",
+   "start": 0.251,
+   "end": 0.471
+  },
+  {
+   "part": "hook",
+   "text": "urusan",
+   "start": 0.511,
+   "end": 0.933
+  },
+  {
+   "part": "hook",
+   "text": "untuk",
+   "start": 0.993,
+   "end": 1.334
+  },
+  {
+   "part": "hook",
+   "text": "berurusan",
+   "start": 1.394,
+   "end": 1.816
+  },
+  {
+   "part": "hook",
+   "text": "semuanya",
+   "start": 1.836,
+   "end": 2.097
+  },
+  {
+   "part": "hook",
+   "text": "memang",
+   "start": 2.137,
+   "end": 2.418
+  },
+  {
+   "part": "hook",
+   "text": "sangat",
+   "start": 2.498,
+   "end": 2.739
+  },
+  {
+   "part": "hook",
+   "text": "mudah.",
+   "start": 2.759,
+   "end": 3.0
+  },
+  {
+   "part": "intro",
+   "text": "Kita",
+   "start": 3.361,
+   "end": 3.561
+  },
+  {
+   "part": "intro",
+   "text": "deliver",
+   "start": 3.621,
+   "end": 3.962
+  },
+  {
+   "part": "intro",
+   "text": "sebuah",
+   "start": 4.043,
+   "end": 4.364
+  },
+  {
+   "part": "intro",
+   "text": "Perodua",
+   "start": 4.765,
+   "end": 5.146
+  },
+  {
+   "part": "intro",
+   "text": "Myvi",
+   "start": 5.266,
+   "end": 5.547
+  },
+  {
+   "part": "intro",
+   "text": "X",
+   "start": 5.688,
+   "end": 5.828
+  },
+  {
+   "part": "intro",
+   "text": "dekat",
+   "start": 5.928,
+   "end": 6.249
+  },
+  {
+   "part": "intro",
+   "text": "customer",
+   "start": 6.37,
+   "end": 6.711
+  },
+  {
+   "part": "intro",
+   "text": "saya",
+   "start": 6.731,
+   "end": 6.931
+  },
+  {
+   "part": "intro",
+   "text": "yang",
+   "start": 6.992,
+   "end": 7.092
+  },
+  {
+   "part": "intro",
+   "text": "merupakan",
+   "start": 7.112,
+   "end": 7.513
+  },
+  {
+   "part": "intro",
+   "text": "cikgu",
+   "start": 7.553,
+   "end": 7.754
+  },
+  {
+   "part": "intro",
+   "text": "saya",
+   "start": 7.794,
+   "end": 7.995
+  },
+  {
+   "part": "intro",
+   "text": "dari",
+   "start": 8.918,
+   "end": 9.098
+  },
+  {
+   "part": "intro",
+   "text": "sekolah",
+   "start": 9.158,
+   "end": 9.379
+  },
+  {
+   "part": "intro",
+   "text": "menengah.",
+   "start": 9.379,
+   "end": 9.64
+  },
+  {
+   "part": "r1",
+   "text": "Bila",
+   "start": 10.301,
+   "end": 10.502
+  },
+  {
+   "part": "r1",
+   "text": "saya",
+   "start": 10.602,
+   "end": 10.762
+  },
+  {
+   "part": "r1",
+   "text": "berurusan",
+   "start": 10.783,
+   "end": 11.143
+  },
+  {
+   "part": "r1",
+   "text": "dengan",
+   "start": 11.184,
+   "end": 11.504
+  },
+  {
+   "part": "r1",
+   "text": "Encik",
+   "start": 11.524,
+   "end": 11.665
+  },
+  {
+   "part": "r1",
+   "text": "Nabil,",
+   "start": 11.685,
+   "end": 12.006
+  },
+  {
+   "part": "r1",
+   "text": "semua",
+   "start": 12.266,
+   "end": 12.567
+  },
+  {
+   "part": "r1",
+   "text": "proses",
+   "start": 12.707,
+   "end": 13.249
+  },
+  {
+   "part": "r1",
+   "text": "sangat",
+   "start": 14.071,
+   "end": 14.351
+  },
+  {
+   "part": "r1",
+   "text": "mudah,",
+   "start": 14.391,
+   "end": 14.692
+  },
+  {
+   "part": "r1",
+   "text": "sangat",
+   "start": 14.873,
+   "end": 15.153
+  },
+  {
+   "part": "r1",
+   "text": "mesra",
+   "start": 15.193,
+   "end": 15.534
+  },
+  {
+   "part": "r1",
+   "text": "dan",
+   "start": 15.815,
+   "end": 16.056
+  },
+  {
+   "part": "r1",
+   "text": "sangat",
+   "start": 16.176,
+   "end": 16.597
+  },
+  {
+   "part": "r1",
+   "text": "menyenangkan.",
+   "start": 17.078,
+   "end": 17.84
+  },
+  {
+   "part": "r2",
+   "text": "Customer",
+   "start": 17.92,
+   "end": 18.321
+  },
+  {
+   "part": "r2",
+   "text": "di",
+   "start": 18.601,
+   "end": 18.641
+  },
+  {
+   "part": "r2",
+   "text": "luar",
+   "start": 18.662,
+   "end": 18.742
+  },
+  {
+   "part": "r2",
+   "text": "sana",
+   "start": 18.762,
+   "end": 18.942
+  },
+  {
+   "part": "r2",
+   "text": "yang",
+   "start": 19.002,
+   "end": 19.243
+  },
+  {
+   "part": "r2",
+   "text": "nak",
+   "start": 19.443,
+   "end": 19.563
+  },
+  {
+   "part": "r2",
+   "text": "cari",
+   "start": 19.663,
+   "end": 19.804
+  },
+  {
+   "part": "r2",
+   "text": "kereta,",
+   "start": 19.844,
+   "end": 20.084
+  },
+  {
+   "part": "r2",
+   "text": "saya",
+   "start": 20.565,
+   "end": 20.746
+  },
+  {
+   "part": "r2",
+   "text": "sangat",
+   "start": 20.826,
+   "end": 21.066
+  },
+  {
+   "part": "r2",
+   "text": "suggestion",
+   "start": 21.126,
+   "end": 21.527
+  },
+  {
+   "part": "r2",
+   "text": "lah,",
+   "start": 21.527,
+   "end": 21.607
+  },
+  {
+   "part": "r2",
+   "text": "pada",
+   "start": 21.687,
+   "end": 21.868
+  },
+  {
+   "part": "r2",
+   "text": "Nabil",
+   "start": 21.948,
+   "end": 22.248
+  },
+  {
+   "part": "r2",
+   "text": "dengan",
+   "start": 22.369,
+   "end": 22.569
+  },
+  {
+   "part": "r2",
+   "text": "team",
+   "start": 22.669,
+   "end": 22.83
+  },
+  {
+   "part": "r2",
+   "text": "dia.",
+   "start": 22.87,
+   "end": 22.95
+  },
+  {
+   "part": "gov",
+   "text": "Kakitangan",
+   "start": 23.14,
+   "end": 23.86
+  },
+  {
+   "part": "gov",
+   "text": "kerajaan,",
+   "start": 23.929,
+   "end": 24.498
+  },
+  {
+   "part": "gov",
+   "text": "proses",
+   "start": 24.556,
+   "end": 25.021
+  },
+  {
+   "part": "gov",
+   "text": "loan",
+   "start": 25.114,
+   "end": 25.323
+  },
+  {
+   "part": "gov",
+   "text": "biasanya",
+   "start": 25.392,
+   "end": 25.88
+  },
+  {
+   "part": "gov",
+   "text": "paling",
+   "start": 25.95,
+   "end": 26.251
+  },
+  {
+   "part": "gov",
+   "text": "senang.",
+   "start": 26.31,
+   "end": 26.774
+  },
+  {
+   "part": "cta",
+   "text": "Komen",
+   "start": 27.029,
+   "end": 27.424
+  },
+  {
+   "part": "cta",
+   "text": "CIKGU,",
+   "start": 27.494,
+   "end": 28.19
+  },
+  {
+   "part": "cta",
+   "text": "aku",
+   "start": 28.237,
+   "end": 28.492
+  },
+  {
+   "part": "cta",
+   "text": "reply",
+   "start": 28.55,
+   "end": 28.945
+  },
+  {
+   "part": "cta",
+   "text": "senarai",
+   "start": 29.061,
+   "end": 29.618
+  },
+  {
+   "part": "cta",
+   "text": "dokumen",
+   "start": 29.676,
+   "end": 30.21
+  },
+  {
+   "part": "cta",
+   "text": "loan",
+   "start": 30.28,
+   "end": 30.443
+  },
+  {
+   "part": "cta",
+   "text": "untuk",
+   "start": 30.559,
+   "end": 30.93
+  },
+  {
+   "part": "cta",
+   "text": "kakitangan",
+   "start": 30.954,
+   "end": 31.592
+  },
+  {
+   "part": "cta",
+   "text": "kerajaan.",
+   "start": 31.662,
+   "end": 32.521
+  }
+ ],
+ "voice": 32.521
+}
