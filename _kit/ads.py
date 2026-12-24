@@ -205,7 +205,7 @@ class Scene:
     def cta(s, car, w_klik, w_link, w_now, w_semak, w_free, kicker="NAK TAHU LAYAK KE TAK?", form="Semak kelayakan", f=(("GAJI BULANAN", "RM 2,___"), ("MODEL IDAMAN", "Axia / Bezza / Saga"), ("NO. WHATSAPP", "01_-___ ____")), btn="SEMAK KELAYAKAN", carw=760, carx=12):
         s.stage(y=985, halo=(400, 800, 980)); s.txt(kicker, 300, 34, .0, "fade", ls=.2, cls="", snd=False)
         s.txt("KLIK LINK", 346, 138, w_klik); s.txt("*SEKARANG*", 482, 146, w_now, "slam")
-        h = CAR_H[car] / 1200 * carw; s.car(car, carx, int(1040 - h), carw, .12, "left", sweep=1.0)
+        if car: h = CAR_H[car] / 1200 * carw; s.car(car, carx, int(1040 - h), carw, .12, "left", sweep=1.0)
         p = s.nid(); fs = "".join(f'<div class="f" id="{p}f{j}"><div class="l">{a}</div><div class="v">{b}</div></div>' for j, (a, b) in enumerate(f))
         s.h.append(f'<div class="phn" id="{p}" style="left:668px;top:640px;width:340px;height:462px;z-index:6"><div class="nt"></div><div class="fm"><div class="ft">SALAM AUTO</div><div class="fh" style="font-size:31px">{mk(form)}</div>{fs}</div></div>')
         s.ft("#" + p, "y:760,rotation:18", "y:0,rotation:5", .5, .18, "back.out(1.3)"); s.fx("whoosh", .18, .3)

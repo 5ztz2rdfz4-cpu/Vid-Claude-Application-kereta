@@ -29,7 +29,7 @@ def hand(kind, sk):
     if kind == "phone": return '<g transform="rotate(8)"><rect x="-26" y="-122" width="50" height="150" rx="12" fill="#1b1b20" stroke="#d4a856" stroke-width="4"/></g>' + hand("fist", sk)
     return path("M-34 -6 Q-40 -58 -18 -64 H22 Q40 -56 34 -8 Q28 12 0 12 Q-28 12 -34 -6z", f) + path("M20 -18 Q-2 -26 -20 -14", "none", f, 17) + line("M-14 -62 Q-10 -48 -14 -36 M2 -63 Q6 -49 2 -36 M18 -60 Q22 -46 18 -34") + line("M20 -9 Q-2 -17 -20 -5")   # fist
 # pose: shoulder->elbow->wrist (right side; mirrored for left), hand kind, hand rotation
-POSE = {"down": ((446, 408), (492, 560), (470, 720), "fist", 180), "hold": ((446, 408), (506, 560), (398, 588), "fist", -78), "one": ((446, 408), (522, 560), (500, 404), "point", 4), "thumb": ((446, 408), (520, 566), (470, 452), "thumb", -6),
+POSE = {"down": ((446, 408), (490, 570), (482, 850), None, 0), "hold": ((446, 408), (506, 560), (398, 588), "fist", -78), "one": ((446, 408), (522, 560), (500, 404), "point", 4), "thumb": ((446, 408), (520, 566), (470, 452), "thumb", -6),
         "wave": ((446, 408), (548, 500), (556, 330), "open", 10), "head": ((446, 404), (548, 296), (418, 176), "open", -62), "point": ((446, 408), (540, 508), (640, 430), "point", 64), "give": ((446, 408), (520, 556), (622, 520), "open", 78),
         "shrug": ((446, 408), (520, 560), (606, 470), "open", 42), "phone": ((446, 408), (540, 540), (424, 300), "phone", -14), "chin": ((446, 408), (500, 560), (352, 372), "fist", -20), "back": ((446, 408), (520, 540), (440, 640), None, 0)}
 def arm(side, pose, sk, cl, long):
@@ -39,7 +39,12 @@ def arm(side, pose, sk, cl, long):
     a = f"M{S[0]} {S[1]} L{E[0]} {E[1]} L{C[0]:.0f} {C[1]:.0f}" if long else f"M{S[0]} {S[1]} L{hs[0]:.0f} {hs[1]:.0f}"; sk_d = f"M{hs[0]:.0f} {hs[1]:.0f} L{E[0]} {E[1]} L{H[0]} {H[1]}"
     o = "" if long else path(sk_d, "none", SKIN[sk][2], 58, 'opacity=".5"') + path(sk_d, "none", "url(#%%skA)", 52)
     if long and hk: o += path(f"M{C[0]:.0f} {C[1]:.0f} L{H[0]} {H[1]}", "none", "url(#%%skA)", 44) + path(f"M{E[0]+(H[0]-E[0])*.78:.0f} {E[1]+(H[1]-E[1])*.78:.0f} L{E[0]+(H[0]-E[0])*.88:.0f} {E[1]+(H[1]-E[1])*.88:.0f}", "none", "#f6f0e2", 62, 'style="stroke-linecap:butt"')
-    o += path(a, "none", cl[2], 86) + path(a, "none", "url(#%%clA)", 78)
+    bt = 'style="stroke-linecap:butt"'
+    if long: o += path(a, "none", cl[2], 84) + path(a, "none", "url(#%%clA)", 78)
+    else:   # short sleeve: flat hem with a soft cuff shadow instead of a pill end
+        ux, uy = hs[0] - S[0], hs[1] - S[1]; n = math.hypot(ux, uy); ux, uy = ux / n, uy / n; hm = lambda d0, d1: f"M{hs[0]+ux*d0:.0f} {hs[1]+uy*d0:.0f} L{hs[0]+ux*d1:.0f} {hs[1]+uy*d1:.0f}"
+        o += path(hm(0, 16), "none", SKIN[sk][2], 56, bt[:-1] + ';opacity:.55"') + path(a, "none", cl[2], 85, bt) + path(a, "none", "url(#%%clA)", 80, bt) + path(hm(-9, -4), "none", cl[2], 80, bt[:-1] + ';opacity:.5"')
+    o += f'<circle cx="{S[0]}" cy="{S[1]}" r="43" fill="url(#%%clA)"/>'   # hides the joint
     h = f'<g transform="translate({H[0]} {H[1]}) rotate({rot})' + (" scale(-1 1)" if side == "L" else "") + f'"><g class="hnd">{hand(hk, sk)}</g></g>' if hk else ""
     return f'<g class="a{side}">{o}{h}</g>'
 def eyes(mood):
@@ -56,8 +61,8 @@ def mouth(mood):
 def figure(kind="sa", L="down", R="down", mood="smile", fade=.86):
     q = KIND[kind]; sk, cl, hd = q["sk"], q["cl"], q["hd"]; a, b, d = SKIN[sk]; long = q["wear"] == "blazer" or hd == "tudung"
     td = q.get("td", ("#fff", "#fff", "#fff")); ti = q.get("tie", ("#fff", "#fff", "#fff"))
-    defs = lg("sk", (a, b, d), .15, 0, .9, 1, st=(0, .6, 1.15)) + lg("skA", (a, b, d), 150, 300, 470, 740, US) + lg("cl", cl, .1, 0, .9, 1) + lg("clA", cl, 120, 360, 520, 760, US) + lg("hr", HAIR + (HAIR[1],), .2, 0, .8, 1) + lg("td", td, .1, 0, .9, 1) + lg("ti", ti) + '<linearGradient id="%%fd" x1="0" y1="0" x2="0" y2="1"><stop offset="' + str(fade) + '" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="%%mk" maskUnits="userSpaceOnUse" x="-300" y="-200" width="1200" height="960"><rect x="-300" y="-200" width="1200" height="960" fill="url(#%%fd)"/></mask>'
-    body = path("M118 470 Q112 372 196 350 L262 330 H338 L404 350 Q488 372 482 470 L462 780 H138z", "url(#%%cl)")
+    defs = lg("sk", (a, b, d), .15, 0, .9, 1, st=(0, .6, 1.15)) + lg("skA", (a, b, d), 150, 300, 470, 740, US) + lg("cl", cl, .1, 0, .9, 1) + lg("clA", cl, 150, 330, 450, 780, US) + lg("hr", HAIR + (HAIR[1],), .2, 0, .8, 1) + lg("td", td, .1, 0, .9, 1) + lg("ti", ti)
+    body = path("M118 470 Q112 372 196 350 L262 330 H338 L404 350 Q488 372 482 470 L462 780 H138z", "url(#%%clA)")
     w = q["wear"]
     if w == "tee": body += path("M250 334 Q300 392 350 334", "none", cl[2], 9) + path("M250 332 Q300 384 350 332 L338 326 H262z", "url(#%%sk)") + path("M176 560 Q196 660 176 776 M424 560 Q404 660 424 776", "none", cl[2], 5, 'opacity=".4"') + path("M214 452 h172", "none", "#d4a856", 14, 'opacity=".9"') + path("M214 476 h172", "none", "#8f1424", 8, 'opacity=".9"')
     if w == "blazer":
@@ -82,7 +87,7 @@ def figure(kind="sa", L="down", R="down", mood="smile", fade=.86):
     else: hb = ""; head = f'{ears}{face}{shade}{blush}{nose}{H}{ey}{br}{mouth(mood)}{gl}'
     al, ar = arm("L", L, sk, cl, long), arm("R", R, sk, cl, long)
     up = [x for x, pz in ((al, L), (ar, R)) if pz in ("head", "phone", "chin", "one", "thumb", "hold", "wave", "point", "give", "shrug")]; dn = [x for x, pz in ((al, L), (ar, R)) if pz in ("down", "back")]
-    return f'<defs>{defs}</defs><g mask="url(#%%mk)"><g class="bd">{"".join(dn)}{body}{neck}</g><g class="hd">{hb}{head}</g>{"".join(up)}</g>'
+    return f'<defs>{defs}</defs><g><g class="bd">{"".join(dn)}{body}{neck}</g><g class="hd">{hb}{head}</g>{"".join(up)}</g>'
 def svg(inner, w, vb=(600, 760), rim="#f7e2ad", sty=""): return f'<svg viewBox="0 0 {vb[0]} {vb[1]}" width="{w}" height="{w*vb[1]/vb[0]:.0f}" style="overflow:visible;display:block;filter:drop-shadow(4px -3px 0 {rim}) drop-shadow(0 22px 26px rgba(0,0,0,.55));{sty}">{inner}</svg>'
 # ---------- 3D gold icons (viewBox 0 0 200 200) ----------
 GD, LT, DK = ("#fff3cf", "#e0b154", "#94652a"), ("#fffdf6", "#f3e9d2", "#cdbd97"), ("#4c4c57", "#26262d", "#0d0d11")
@@ -98,7 +103,7 @@ ICON = {
  "folder": path("M14 50 Q14 38 26 38 H76 L94 56 H174 Q186 56 186 68 V160 H14z", "#a87430") + path("M40 26 H150 V120 H40z", WH) + _ln(46, 3, 56, 134) + path("M8 84 Q6 72 18 72 H182 Q194 72 192 84 L182 170 Q180 182 168 182 H32 Q20 182 18 170z", G) + _gl("M22 82 H150") + _c(100, 126, 24, KK) + path("M88 126 l9 9 17-19", "none", "#f7e2ad", 8),
  "chat": path("M24 22 H150 Q166 22 166 38 V96 Q166 112 150 112 H84 L48 146 V112 H24 Q8 112 8 96 V38 Q8 22 24 22z", G) + _gl("M26 34 H130") + "".join(_c(54 + k * 33, 68, 10, KK) for k in range(3)) + path("M106 100 H178 Q192 100 192 114 V150 Q192 164 178 164 H172 V188 L146 164 H106 Q92 164 92 150 V114 Q92 100 106 100z", KK) + path("M118 122 H168 M118 142 H150", "none", "#f7e2ad", 8),
  "clock": _c(100, 100, 92, G) + _c(100, 100, 72, "#6b4a1a") + _c(100, 102, 70, WH) + "".join(f'<path d="M100 42 V52" stroke="#94652a" stroke-width="6" stroke-linecap="round" transform="rotate({a} 100 102)"/>' for a in range(0, 360, 30)) + '<g class="hh">' + path("M100 102 V66", "none", "#26262d", 11) + '</g><g class="mm">' + path("M100 102 V52", "none", "#a01228", 7) + "</g>" + _c(100, 102, 9, G) + _gl("M34 66 Q54 26 96 18"),
- "mag": _c(80, 80, 70, G) + _c(80, 80, 52, "rgba(20,18,14,.55)") + _c(80, 80, 52, "rgba(255,246,222,.22)") + path("M46 74 a36 36 0 0 1 30-32", "none", "#fff", 9, 'opacity=".85"') + path("M134 134 L180 180", "none", "#0d0d11", 34) + path("M134 134 L180 180", "none", "url(#%%k)", 28) + path("M126 126 L138 138", "none", "#e0b154", 30),
+ "mag": _c(80, 80, 70, G) + _c(80, 80, 52, "#1d1a15") + _c(80, 80, 52, "rgba(255,246,222,.22)") + path("M46 74 a36 36 0 0 1 30-32", "none", "#fff", 9, 'opacity=".85"') + path("M134 134 L180 180", "none", "#0d0d11", 34) + path("M134 134 L180 180", "none", "url(#%%k)", 28) + path("M126 126 L138 138", "none", "#e0b154", 30),
  "key": path("M54 34 H146 Q166 34 166 54 V96 Q166 150 100 150 Q34 150 34 96 V54 Q34 34 54 34z", KK) + _r(62, 52, 76, 26, G, 9) + _r(62, 86, 34, 26, "#5b5b66", 8) + _r(104, 86, 34, 26, RR, 8) + _gl("M48 48 V90", 5) + '<circle cx="100" cy="172" r="19" fill="none" stroke="url(#%%g)" stroke-width="10"/>',
  "check": _c(100, 100, 92, NN) + _gl("M34 62 Q58 24 100 20", 7) + path("M56 104 L88 136 L146 70", "none", "#fff", 24),
  "alert": path("M100 12 Q110 12 116 22 L190 158 Q198 180 176 182 H24 Q2 180 10 158 L84 22 Q90 12 100 12z", RR) + _gl("M88 40 L34 142", 6) + path("M100 70 V120", "none", "#fff", 20) + _c(100, 150, 12, "#fff"),
@@ -106,9 +111,9 @@ ICON = {
  "phone": _r(46, 6, 108, 188, KK, 22) + _r(56, 22, 88, 154, WH, 10) + _r(66, 36, 68, 30, G, 8) + _ln(86, 3, 70, 130, 20) + _r(66, 146, 68, 20, NN, 8) + _gl("M54 30 V120", 3),
 }
 def attach(Scene):
-    def who(s, kind, x, y, w, at=0.0, L="down", R="down", mood="smile", enter="up", until=None, exit="fade", z=4, rim=None, flip=False, talk=False, snd=True, fade=.86, idle=True, red=False):
+    def who(s, kind, x, y, w, at=0.0, L="down", R="down", mood="smile", enter="up", until=None, exit="fade", z=4, rim=None, flip=False, talk=False, snd=True, fade=.8, cut=1.0, idle=True, red=False):
         i = s.nid(); t = s.L(at); h = w * 760 / 600; rim = rim or ("#ff6a7b" if red else "#f7e2ad")
-        s.h.append(f'<div id="{i}" class="fig" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h:.0f}px;z-index:{z}"><div style="{"transform:scaleX(-1);" if flip else ""}">{svg(figure(kind, L, R, mood, fade), w, rim=rim).replace("%%", i)}</div></div>')
+        s.h.append(f'<div id="{i}" class="fig" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h:.0f}px;z-index:{z}"><div style="margin:-90px -90px 0;padding:90px 90px 0;-webkit-mask-image:linear-gradient(#000 {90+h*fade*cut:.0f}px,transparent {90+h*cut:.0f}px);mask-image:linear-gradient(#000 {90+h*fade*cut:.0f}px,transparent {90+h*cut:.0f}px);{"transform:scaleX(-1);" if flip else ""}">{svg(figure(kind, L, R, mood), w, rim=rim).replace("%%", i)}</div></div>')
         F = {"up": ("y:260,opacity:0,scale:.94", .42, "back.out(1.35)"), "left": ("x:-620,opacity:0,scale:1", .42, "power4.out"), "right": ("x:620,opacity:0,scale:1", .42, "power4.out"), "pop": ("scale:.4,opacity:0,y:60", .36, "back.out(1.8)"), "cut": ("opacity:1", .01, "none")}[enter]
         if enter != "cut": s.ft("#" + i, F[0] + ",transformOrigin:'50% 90%'", "x:0,y:0,scale:1,opacity:1", F[1], t, F[2]); snd and s.fx("whoosh-short", t, .26)
         elif t > 0: s.ft("#" + i, "opacity:0", "opacity:1", .01, t, "none")   # mood swap: hidden until its cue
