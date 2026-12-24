@@ -1,7 +1,7 @@
 import os, sys; sys.path.insert(0, "/home/user/Vid-Claude-Application-kereta/gaji-2000"); import siri as G
 BGM = "ads_punchy.mp3"; PART = "PART 4/4"; OUTRO = ("SIRI GAJI RM2,000: PART 4/4", "#SalamAutomobile")
 GOLD = ["rm3", "rm547", "rm573", "saga", "axia", "rm20", "keperluan", "bio"]; RED = ["rm728", "rm725", "ansuran"]
-NOTE = [(8, 40, "Saga 1.5 Premium vs Axia 1.0 AV CVT, gaji bersih RM2,000. Anggaran: deposit 10%, 9 tahun, kadar 3.00% (Proton) / 3.30% (Perodua), insurans tahun 1 tanpa NCD, roadtax Semenanjung.|Ikut bank & profil.")]
+NOTE = [(8, 40, "Saga 1.5 Premium vs Axia 1.0 AV CVT, gaji bersih RM2,000. Anggaran: deposit 10%, 9 tahun, kadar 3.00% (Proton) / 3.30% (Perodua), insurans tahun 1 tanpa NCD, roadtax Semenanjung.|Nombor dibundarkan. Ikut bank & profil.")]
 POPS = [(13, 2.6, "follow", "Follow untuk tips kereta setiap hari"), (22, 2.4, "link", "Kira gaji kau: link kat bio")]
 D = dict(a=dict(car="saga-snow-white", name="Saga", var="1.5 Premium", dep="5,167", ins="1,774", srv="395", sim="181", loan="547", jum="728", baki="1,272"),
          b=dict(car="axia-coral-blue", name="Axia", var="1.0 AV CVT", dep="5,301", ins="1,335", srv="490", sim="152", loan="573", jum="725", baki="1,275"))
