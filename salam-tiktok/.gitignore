@@ -10,3 +10,10 @@
 */footage.json
 */.gitignore
 */*.mp4
+# media customer: jangan masuk repo (jana semula dengan _kit/clip.py)
+2027-01-11_1900-dari-kuantan/voice.mp3
+2027-01-13_1900-ustaz-customer-aku/voice.mp3
+2027-01-11_1900-dari-kuantan/cover/photo.png
+2027-01-13_1900-ustaz-customer-aku/cover/photo.png
+**/_*.wav
+**/.hyperframes/
