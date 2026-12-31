@@ -7,7 +7,8 @@ import sys, os, json, re, shutil, subprocess, math, html as H
 KIT = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.join(KIT, "base"); ADS = os.path.join(KIT, "ads")
 P = os.path.abspath(sys.argv[1])
 RAW = open(os.path.join(P, "vo.txt")).read().strip(); TIMES0 = json.load(open(os.path.join(P, "times.json")))
-PAUSE = 0.30; OUTRO_D = 3.4
+CLIPS = json.load(open(os.path.join(P, "clips.json"))) if os.path.exists(os.path.join(P, "clips.json")) else []   # customer footage cards made by clip.py
+PAUSE = 0.0 if CLIPS else 0.30; OUTRO_D = 3.4
 SPOKEN = re.sub(r"\{([^|}]+)\|([^}]+)\}", r"\2", RAW).split(); assert len(SPOKEN) == len(TIMES0), (len(SPOKEN), len(TIMES0))
 INSERTS = []; shift = 0.0; T2 = []
 for i, (a, b) in enumerate(TIMES0):
@@ -345,7 +346,7 @@ for k, (n, t, v, kw) in enumerate(sorted(SFX, key=lambda x: x[1])):
     ex = (f' data-media-start="{kw["ms"]}"' if "ms" in kw else "") + (f' data-fade-out="{kw["fo"]}"' if "fo" in kw else ""); aud.append(f'      <audio id="sfx-{k:03d}-{n}" class="clip" src="assets/sfx/{n}.mp3" data-start="{t:.3f}" data-duration="{d:.3f}" data-track-index="{tr}" data-volume="{v}"{ex}></audio>')
 # ---------- index ----------
 def comp(cid, s, d, tr, z, kind="graphics"): return f'      <div id="{cid}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{s:.3f}" data-duration="{d:.3f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
-rows = [comp("bg", 0, CTA_END + .5, 0, 1)] + [comp(s.id, s.s0, s.D, 1, 3) for s in SCN] + [comp("outro", CTA_END, OUTRO_D, 1, 6), comp("header", 0, CTA_END, 2, 4), comp("captions", 0, CTA_END, 3, 5, "captions")]
+rows = [comp("bg", 0, CTA_END + .5, 0, 1)] + [f'      <video id="cl{j}" src="{f}" data-start="{t:.3f}" data-duration="{min(d, CTA_END - t):.3f}" data-media-start="0" data-track-index="{5 + j % 2}" muted playsinline style="position:absolute;left:70px;top:285px;width:940px;height:890px;object-fit:cover;border-radius:34px;border:3px solid rgba(226,184,104,.85);box-shadow:0 30px 70px rgba(0,0,0,.6);z-index:2"></video>' for j, (f, t, d) in enumerate(CLIPS)] + [comp(s.id, s.s0, s.D, 1, 3) for s in SCN] + [comp("outro", CTA_END, OUTRO_D, 1, 6), comp("header", 0, CTA_END, 2, 4), comp("captions", 0, CTA_END, 3, 5, "captions")]
 rows += [f'      <audio id="voice" class="clip" src="assets/audio/voice.wav" data-start="0.000" data-duration="{min(VD, TOTAL):.3f}" data-track-index="10" data-volume="1"></audio>', f'      <audio id="bgm" class="clip" src="assets/audio/bgm.wav" data-start="0.000" data-duration="{TOTAL:.3f}" data-track-index="11" data-volume="1" data-timeline-role="music"></audio>']
 hd = open(os.path.join(BASE, "head.html")).read().replace("    </style>\n  </head>", open(os.path.join(KIT, "ads.css")).read() + "    </style>\n  </head>")
 NL = chr(10)
