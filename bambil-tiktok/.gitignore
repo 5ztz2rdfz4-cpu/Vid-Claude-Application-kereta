@@ -10,3 +10,4 @@ videos/*/*.mp4
 jadual-caption.html
 __pycache__/
 videos/*/footage.json
+videos/*/package.json

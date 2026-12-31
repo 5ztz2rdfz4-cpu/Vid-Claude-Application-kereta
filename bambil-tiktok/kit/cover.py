@@ -1,6 +1,7 @@
 # Uniform Bam Bil covers, 1080x1440 (3:4 profile grid). Usage: python3 bambil/kit/cover.py [slug-part ...]   -> bambil/videos/<slug>/cover.jpg
 import sys, os, re, json, html, subprocess, tempfile
-KIT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, KIT); import art
+KIT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, KIT); import art, tips
+def tile(k, c, z): return f'<div style="position:relative;width:{z}px;height:{z}px">{tips.lamp(k, c, z)}</div>'
 from PIL import Image, ImageFont
 V = os.path.join(os.path.dirname(KIT), "videos"); CH = json.load(open(KIT + "/stk/h.json")); F = ImageFont.truetype(KIT + "/fonts/Anton.ttf", 200); n = [0]
 art.PR["clock6"] = art.PR["clock"].replace('<g class="@@-h">', '<path d="M100 100 V30 A70 70 0 0 1 141.1 43.4 z" fill="#FFC629"/><g transform="rotate(300 100 100)">').replace('<g class="@@-m">', '<g transform="rotate(36 100 100)">')
@@ -21,6 +22,10 @@ C = {  # slug part: (tag, title, objects)
  "2026-12-31": ("SAGA EXECUTIVE", "TAMBAH *RM6,000*|DAPAT APA?", lambda: pr("cash", 50, 700, 420, -14) + pr("cash", 610, 700, 420, 14) + pr("gift", 280, 690, 540, 0, 4)),
  "2027-01-01": ("AZAM 2027", "TAHUN NI|*BELI KERETA!*", lambda: who("dude", 110, 610, 690, "up", "up") + pr("key", 440, 700, 560, -18)),
  "2027-01-02": ("BERITA PROTON", "AMA02|*BERAPA HARGA?*", lambda: car("ama02", 50, 720, 980) + pr("q", 60, 600, 210, -12, 4) + pr("q", 820, 600, 210, 12, 4)),
+ "2027-01-09": ("TIPS KERETA", "LAMPU NI|*BERHENTI ATAU JALAN?*", lambda: ab(60, 640, 440, tile("enjin", tips.YL, 440), -5) + ab(580, 640, 440, tile("suhu", tips.RD, 440), 5)),
+ "2027-01-11": ("TIPS LOAN", "SEBELUM SIGN|*TANYA 1 SOALAN NI*", lambda: who("dude", 90, 610, 690, "down", "think", "o") + pr("docs", 430, 660, 480, 4) + pr("q", 780, 600, 260, 12, 4)),
+ "2027-01-13": ("TIPS KERETA", "TAYAR KAU|*LAHIR TAHUN BILA?*", lambda: ab(0, 640, 1080, tips.tyre("3522", True).replace("%%", "ty"))),
+ "2027-01-14": ("TIPS LOAN", "DOKUMEN LOAN|*KAU KUMPULAN MANA?*", lambda: pr("docs", 320, 600, 440) + "".join(ab(100 + j * 310, 1010, 250, f'<div style="background:#10141B;border:10px solid #fff;border-radius:36px;font-size:170px;line-height:200px;text-align:center;color:#FFC629">{j+1}</div>', (-5, 0, 5)[j], 4) for j in range(3))),
  "2027-01-03": ("KIRA BAJET", "SIAPA HANTAR|*ANAK SEKOLAH?*", lambda: who("kid", 160, 620, 680, "wave", "down") + pr("schoolbag", 540, 740, 440, 6)),
  "2027-01-04": ("KERETA RAYA", "KL KE KELANTAN|*SAGA LARAT KE?*", lambda: pr("map", 330, 570, 430, -4) + car("saga-snow-white", 90, 800, 900) + pr("luggage", 60, 640, 230, -8) + pr("bagraya", 800, 640, 230, 8)),
  "2027-01-05": ("SIMPAN VIDEO NI", "JANGAN AMBIL|!KUNCI DULU!!", lambda: pr("key", 70, 640, 640, -14) + pr("x", 580, 780, 400, 0, 4)),

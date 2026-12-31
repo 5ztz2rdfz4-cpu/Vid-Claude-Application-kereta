@@ -1,0 +1,21 @@
+import sys; KIT = "/home/user/Vid-Claude-Application-kereta/_kit/"; sys.path.insert(0, KIT); import tips_salam as T
+
+BGM = "ads_punchy.mp3"; OUTRO = ("PAM DAH KLIK? BERHENTI.", "#SalamAutomobile")
+GOLD = ["klik.", "klik", "klik,", "cukup.", "arang.", "wap", "bio"]; RED = ["lagi", "berhenti", "rosak.", "menyala,"]
+NOTE = [(21, 51, "Gambar rajah ilustrasi: sistem kawalan wap petrol (EVAP / charcoal canister)."), (65, None, "Ilustrasi sahaja.")]
+def build(A):
+    s = A.scene(0); s.stage(y=1080, halo=(540, 760, 1100), tone="red"); s.txt("PAM DAH *KLIK!*", 300, 118, 0.0, "in"); T.f0(s); n = s.el(T.nozzle(), 230, 440, 620, 560, 0.0, "cut"); T.f0(s); s.fx("click-soft", 0.02, .9); s.shake(.05, 10)
+    s.add(f'tl.fromTo("#{n}",{{rotation:0}},{{rotation:-4,duration:.09,yoyo:true,repeat:5,ease:"sine.inOut",immediateRender:false}},{s.L(4)});'); s.txt("TEKAN LAGI SIKIT?", 1040, 92, 4, "slam", cls="rbox")
+    s = A.scene(7, "whip"); s.stage(y=1080, halo=(540, 760, 1100)); s.txt("NAK *GENAPKAN* RINGGIT", 300, 78, 0.0, "slam"); d = s.el(T.display("RM49.70"), 100, 460, 880, 220, 0.0, "pop", css=T.DCSS)
+    for k in range(4): v = f"RM{49.70+k*.1:.2f}"; s.add(f'tl.set("#{d}v",{{textContent:"{v}"}},{.5+k*max(.2,(s.D-.9)/4):.2f});'); k and s.fx("click-soft", .5 + k * max(.2, (s.D - .9) / 4), .5)
+    s.who("kau", 320, 690, 440, 0.0, "down", "chin", "smile")
+    s = A.scene(12, "flash"); s.stage(y=1080, halo=(540, 760, 1100), tone="red"); s.txt("!BERHENTI!", 480, 170, 0.0, "slam"); s.txt("BUAT", 680, 170, 13, "slam"); 
+    s = A.scene(14, "slash"); s.stage(y=1080, halo=(540, 760, 1100)); s.txt("BUNYI *KLIK*", 300, 116, 0.0, "slam"); s.el(T.tank(.86), 80, 470, 920, 575, 0.05, "pop", snd=None); s.txt("TANGKI DAH CUKUP", 1080, 84, 18, "slam", cls="box")
+    s = A.scene(21, "whip"); s.stage(y=1080, halo=(540, 760, 1100)); s.txt("*BEKAS ARANG*", 300, 116, 26, "slam"); t = s.el(T.tank(.86), 80, 470, 920, 575, 0.0, "fade", snd=None); s.add(f'tl.fromTo("#{t}cn",{{scale:1}},{{scale:1.08,duration:.3,yoyo:true,repeat:5,ease:"sine.inOut",svgOrigin:"790 380",immediateRender:false}},{s.L(26)});')
+    s.add(f'tl.fromTo("#{t}vp circle",{{x:-46,opacity:0}},{{x:26,opacity:1,duration:.7,repeat:{int(s.D/.7)},stagger:.08,ease:"none"}},0);'); s.txt("TUGAS DIA: TANGKAP *WAP*", 1090, 66, 28, "up")
+    s = A.scene(33, "slash"); s.stage(y=1080, halo=(540, 760, 1100), tone="red"); s.txt("KAU !PAKSA! ISI", 300, 110, 0.0, "slam"); t = s.el(T.tank(.99), 80, 470, 920, 575, 0.0, "cut", snd=None); s.add(f'tl.fromTo("#{t}ov",{{strokeDashoffset:100}},{{strokeDashoffset:0,duration:1.1,ease:"power1.in"}},{s.L(37)});tl.set("#{t}vp",{{opacity:0}},0);'); s.txt("MINYAK MASUK SITU", 1085, 80, 40, "slam", cls="rbox")
+    s = A.scene(42, "flash"); s.stage(y=1080, halo=(540, 760, 1100), tone="red"); s.txt("LAMA-LAMA", 290, 84, 0.0, "slam"); s.txt("BOLEH !ROSAK!", 385, 116, 46, "slam"); c = s.el(T.cel(), 165, 590, 340, 340, 47, "pop"); s.add(f'tl.fromTo("#{c}",{{filter:"brightness(1)"}},{{filter:"brightness(.45)",duration:.25,yoyo:true,repeat:7,ease:"none",immediateRender:false}},{s.L(47)+.4});'); s.el(T.cash(), 555, 650, 380, 235, 50, "pop"); s.txt("LAMPU ENJIN", 960, 46, 48, "up", x=100, w=470); s.txt("!DUIT KELUAR!", 960, 46, 51, "up", x=520, w=460)
+    s = A.scene(52, "slash"); s.stage(y=1080, halo=(540, 760, 1100)); s.txt("DENGAR *KLIK*", 330, 112, 0.0, "slam"); s.txt("BERHENTI.", 470, 160, 54, "slam", cls="box"); s.el(T.nozzle(), 300, 740, 460, 415, 0.1, "pop", z=4)
+    s = A.scene(57, "whip"); s.stage(y=1080, halo=(540, 760, 1100)); s.txt("KAU JENIS MANA?", 310, 100, 0.0, "slam"); T.line(s, 480, ICO("money", 120), "Genapkan ringgit", "RM50.00 cukup!", 59, "red", h=220, size=62); T.line(s, 740, ICO("check", 120), "Klik, berhenti", "RM49.70 pun jalan", 63, "green", h=220, size=62); s.txt("*KOMEN!*", 1010, 110, 64, "slam")
+    s = A.scene(65, "zoom"); s.cta("axia-coral-blue", 69, 70, 72, 69, (72, .2), kicker="NAK TANYA PASAL KERETA?", l2="*KAT BIO*", foot="LINK KAT BIO", form="Tanya aku", f=(("MODEL IDAMAN", "Axia / Saga / Bezza"), ("BAJET SEBULAN", "RM ___"), ("NO. WHATSAPP", "01_-___ ____")), btn="TANYA AKU")
+COVER = dict(title="Pam Dah Klik", pill="JANGAN TAMBAH!", sub="Ramai Buat Ni", objs=[dict(img=KIT + "objs/nozzle.png", x=230, y=700, w=640, h=580)])

@@ -1,0 +1,41 @@
+# Extra drawings for tip videos: dashboard lamps, tyre sidewall, frame-0 fix.   spec.py: import tips as T
+RD, YL, GN, BL = "#FF3B30", "#FFC629", "#2ECC71", "#4FA3FF"
+def f0(s): s.tw = [q.replace("{opacity:0", "{opacity:1", 1) if "duration:0.01" in q else q for q in s.tw]   # fx="cut" at 0.0 -> already visible on frame 0
+_p = lambda d, w=11, f="none": f'<path d="{d}" fill="{f}" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+_t = lambda t, x=100, y=118, z=52: f'<text x="{x}" y="{y}" text-anchor="middle" font-family="Anton" font-size="{z}" fill="currentColor">{t}</text>'
+GL = {
+ "suhu": _p("M88 36 a14 14 0 0 1 28 0 V104 a26 26 0 1 1 -28 0z") + _p("M102 70 V122", 13) + _p("M116 52 H142 M116 76 H142") + _p("M30 164 q17 -15 35 0 t35 0 t35 0 t35 0"),
+ "minyak": _p("M52 82 H118 L166 60 L176 72 L136 138 H52z") + _p("M52 92 L24 78 V104 L52 118") + _p("M84 82 V62 M68 60 H100") + _p("M178 100 q12 20 0 26 q-12 -6 0 -26", 5, "currentColor"),
+ "brek": '<circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" stroke-width="12"/>' + _p("M100 72 V106", 14) + '<circle cx="100" cy="127" r="8" fill="currentColor"/>' + _p("M38 54 Q10 100 38 146 M162 54 Q190 100 162 146", 12),
+ "enjin": _p("M44 80 H66 L82 62 H128 L142 80 H158 V96 H178 V138 H158 V150 H76 L56 128 H44z") + _p("M88 62 V44 M70 44 H116 M22 84 V126 M22 104 H44"),
+ "abs": '<circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="11"/>' + _t("ABS", y=116, z=44) + _p("M36 50 Q6 100 36 150 M164 50 Q194 100 164 150", 12),
+ "tayar": _p("M58 40 Q22 92 52 146 H148 Q178 92 142 40") + _p("M58 146 V162 M80 146 V162 M100 146 V162 M120 146 V162 M142 146 V162", 9) + _p("M100 58 V98", 14) + '<circle cx="100" cy="122" r="8" fill="currentColor"/>',
+ "signal": _p("M86 58 L30 100 L86 142 V118 H96 V82 H86z", 9, "currentColor") + _p("M114 58 L170 100 L114 142 V118 H104 V82 H114z", 9, "currentColor"),
+ "tinggi": _p("M104 48 Q178 48 178 100 Q178 152 104 152 Q122 100 104 48z") + _p("M22 56 H82 M22 85 H88 M22 115 H88 M22 144 H82", 12)}
+def lamp(k, col, z=300):  # one lit dashboard lamp in a black tile
+    return f'<div style="position:absolute;inset:0;background:#10141B;border:8px solid #fff;border-radius:{z*.16:.0f}px;box-shadow:0 10px 0 rgba(0,0,0,.45),inset 0 0 {z*.3:.0f}px {col}55"></div><svg style="position:absolute;inset:9%;width:82%;height:82%;color:{col};filter:drop-shadow(0 0 {z*.05:.0f}px {col})" viewBox="0 0 200 200">{GL[k]}</svg>'
+def lamps(s, items, y, w=290, gap=30):  # [(glyph, label, cue)], colour set by s._lc
+    n = len(items); x0 = 540 - (n * w + (n - 1) * gap) / 2
+    for j, (g, lab, c) in enumerate(items):
+        x = x0 + j * (w + gap); s.el(lamp(g, s._lc, w), x, y, w, w, c, "slam", idle="pulse", z=6); s.txt(lab, y + w + 26, 50, c, "pop", x=x - 12, w=w + 24, cls="bx yb", snd=False)
+def blink(s, sel, t0=0.0, p=.32):
+    k = 0; t = t0
+    while t < s.D: s.add(f'tl.set("{sel}",{{opacity:{1 if k % 2 == 0 else .12}}},{t:.3f});'); t += p; k += 1
+def dash(col="#2B3340"):  # dark instrument cluster behind the big lamp
+    tick = lambda cx: "".join(f'<path d="M{cx} 118 V146" stroke="#fff" stroke-width="{9 if a % 60 == 0 else 5}" transform="rotate({a} {cx} 330)"/>' for a in range(-120, 121, 20))
+    g = lambda cx, r: f'<circle cx="{cx}" cy="330" r="236" fill="#0B0E13" stroke="{col}" stroke-width="16"/>' + tick(cx) + f'<path d="M{cx} 330 L{cx} 160" stroke="#F43B30" stroke-width="13" stroke-linecap="round" transform="rotate({r} {cx} 330)"/><circle cx="{cx}" cy="330" r="30" fill="#39424F"/>'
+    return f'<svg viewBox="0 0 1080 660" width="1080" height="660"><path d="M-20 660 V240 Q60 40 540 30 Q1020 40 1100 240 V660z" fill="#171C24" stroke="#39424F" stroke-width="10"/>{g(262,-118)}{g(818,-60)}</svg>'
+def tyre(code="3522", hot=False):  # tyre sidewall, the DOT code runs along the rubber
+    tr = "".join(f'<path d="M540 -28 L560 34 L520 34z" fill="#0A0C10" transform="rotate({a} 540 900)"/>' for a in range(-60, 61, 6))
+    q = f'<tspan fill="{"#FFC629" if hot else "#E8ECF2"}">{code}</tspan>'
+    return (f'<svg viewBox="0 0 1080 760" width="1080" height="760" style="overflow:hidden"><defs><path id="%%c" d="M-190 900 A730 730 0 0 1 1270 900"/><path id="%%d" d="M20 900 A520 520 0 0 1 1060 900"/></defs>'
+            f'<circle cx="540" cy="900" r="912" fill="#1C2129"/>{tr}<circle cx="540" cy="900" r="858" fill="#2A313C"/><circle cx="540" cy="900" r="826" fill="none" stroke="#1A1F27" stroke-width="10"/><circle cx="540" cy="900" r="560" fill="none" stroke="#1A1F27" stroke-width="10"/><circle cx="540" cy="900" r="470" fill="#C9CFD8"/><circle cx="540" cy="900" r="430" fill="#8D96A3"/><circle cx="540" cy="900" r="250" fill="#C9CFD8"/>'
+            f'<text font-family="Anton" font-size="104" letter-spacing="9" fill="#E8ECF2"><textPath href="#%%c" startOffset="50%" text-anchor="middle">DOT XX XXXX {q}</textPath></text></svg>')
+def boxes(s, digits, y, z=225, at=0.0, fx="pop", cols=("#FFC629",) * 4, cues=None):  # four big number tiles
+    x0 = 540 - (4 * z + 3 * 18 + 30) / 2
+    for j, d in enumerate(digits):
+        s.el(f'<div style="position:absolute;inset:0;background:{cols[j]};border:9px solid #10141B;border-radius:28px;box-shadow:0 10px 0 #10141B;font-family:Anton;font-size:{z*.8:.0f}px;line-height:{z*1.12:.0f}px;color:#10141B;text-align:center">{d}</div>', x0 + j * (z + 18) + (30 if j > 1 else 0), y, z, z * 1.2, (at + j * .07) if cues is None else cues[j], fx, z=6)
+def lab(s, text, x, y, w, size, at=0.0, col="#10141B", fx="pop", idle="bob", z=8, until=None):  # plain words on top of a blank prop
+    s.el(f'<div style="font-family:Anton;font-size:{size}px;line-height:1.12;text-align:center;color:{col}">{text}</div>', x, y, w, None, at, fx, until, z=z, snd=None, idle=idle)
+def head(s, n, text, tone="yb"):
+    s.el(f'<div style="position:absolute;inset:0;background:#FFC629;border:9px solid #10141B;border-radius:50%;font-family:Anton;font-size:150px;line-height:188px;text-align:center;color:#10141B">{n}</div>', 70, 236, 210, 210, 0.0, "slam", z=7); s.txt(text, 262, 150, .1, "pop", x=300, w=720, align="left")

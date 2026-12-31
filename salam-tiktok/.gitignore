@@ -1,0 +1,12 @@
+# built by _kit/ads.py, _kit/cover.py and the render
+*/assets/
+*/compositions/
+*/cover/
+*/renders/
+*/index.html
+*/meta.json
+*/hyperframes.json
+*/package.json
+*/footage.json
+*/.gitignore
+*/*.mp4
