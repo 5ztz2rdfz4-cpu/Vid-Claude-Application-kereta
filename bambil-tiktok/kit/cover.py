@@ -30,6 +30,11 @@ C = {  # slug part: (tag, title, objects)
  "2027-01-04": ("KERETA RAYA", "KL KE KELANTAN|*SAGA LARAT KE?*", lambda: pr("map", 330, 570, 430, -4) + car("saga-snow-white", 90, 800, 900) + pr("luggage", 60, 640, 230, -8) + pr("bagraya", 800, 640, 230, 8)),
  "2027-01-05": ("SIMPAN VIDEO NI", "JANGAN AMBIL|!KUNCI DULU!!", lambda: pr("key", 70, 640, 640, -14) + pr("x", 580, 780, 400, 0, 4)),
  "2027-01-06": ("KERETA RAYA", "KERETA RAYA|*IKUT ORANG*", lambda: who("dude", 30, 620, 460) + who("abah", 280, 620, 460) + who("mum", 560, 620, 460) + who("blue", 810, 620, 460) + car("s70-marine-blue", 10, 930, 520, 4) + car("emas5", 560, 890, 500, 4) + car("saga-ruby-red", 270, 1010, 540, 5)),
+ "2027-01-15": ("OWNER X50 & S70 TURBO", "DALAM JEM|*JANGAN BUAT NI*", lambda: car("x50-teal-bayou-green", 30, 880, 560, 4) + car("s70-marine-blue", 500, 800, 560, 3) + ab(330, 600, 420, tips.clutch(True).replace("%%", "cl"), -4, 2)),
+ "2027-01-16": ("SIMPAN VIDEO NI", "KENA LANGGAR|*BUAT 4 BENDA NI*", lambda: car("saga-snow-white", 40, 860, 700) + pr("cam", 640, 620, 380, 8, 4) + pr("warn", 70, 620, 260, -8, 4)),
+ "2027-01-17": ("TIPS LOAN", "BANK A !REJECT!|*BANK B LULUS?*", lambda: pr("bank", 60, 640, 440, -3) + pr("bank", 570, 640, 440, 3) + pr("x", 290, 920, 250, 6, 4) + pr("tick", 800, 920, 250, 6, 4)),
+ "2027-01-19": ("KERETA RAYA", "*50 HARI LAGI*|KIRA UNDUR!", lambda: car("s70-snow-white", 70, 800, 940) + pr("ketupat", 60, 640, 180, -10) + pr("ketupat", 840, 640, 180, 10)),
+ "2027-01-21": ("PROTON SAGA", "SAGA 1985|*VS SEKARANG*", lambda: ab(40, 640, 620, tips.oldsaga().replace("%%", "os"), 0, 3) + car("saga-ruby-red", 380, 930, 680, 4)),
 }
 def title(t):
     ls = t.split("|"); mk = lambda q: re.sub(r"!(.+?)!(?=$|!| )", r'<span class="r">\1</span>', re.sub(r"\*(.+?)\*", r'<span class="y">\1</span>', html.escape(q))).replace("</span>!", "</span>"); o = ""

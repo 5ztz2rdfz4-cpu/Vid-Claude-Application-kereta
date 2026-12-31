@@ -1,0 +1,16 @@
+import tips as T
+BGM = "punchy"
+HOT = ["x50", "s70", "turbo", "dct", "klac", "panas", "jarak", "n", "auto", "hold", "merangkak", "komen"]
+NOTE = [("owner", "gearbox", "X50 dan S70 enjin turbo guna DCT. S70 Lite & Prime guna CVT."), ("gearbox", "berhenti#2", "Rajah ilustrasi sahaja."), ("berhenti#2", "nak", "Nasihat Proton kepada pemilik DCT (2020). Rujuk buku manual kereta kau.")]
+def build(A):
+    s = A.scene(tone="y"); s.plain(); s.txt("OWNER|`X50 & S70 TURBO`", 240, 165, 0.0, "now", x=130, w=820); s.car("s70-marine-blue", 470, 640, 560, 0.0, "cut", sweep=None, snd=False); s.car("x50-teal-bayou-green", 40, 760, 640, 0.0, "cut", sweep=.4, snd=False, z=6); T.f0(s); s.txt("DALAM JEM, MERANGKAK?", 1130, 100, "jem", "slam", cls="bx rb")
+    s = A.scene("gearbox", "bars", "k"); s.plain(); s.txt("GEARBOX KAU|*DCT*", 240, 175, 0.0, "slam"); s.el(T.clutch(), 140, 700, 800, 500, "dalam", "pop", idle="bob"); s.txt("DALAM NI ADA *KLAC*", 1190, 90, "klac", "slam")
+    s = A.scene("gerak", "whip", "n"); s.plain(); s.txt("GERAK...", 250, 150, 0.0, "slam", x=60, w=480); s.txt("!STOP!", 250, 150, "berhenti", "slam", x=540, w=480); s.txt("GERAK LAGI...", 440, 150, "gerak#2", "slam")
+    b = s.car("saga-snow-white", 10, 800, 500, 0.0, "cut", sweep=None, snd=False); c = s.car("x50-teal-bayou-green", 520, 750, 560, 0.0, "cut", sweep=None, snd=False)
+    for t in ("gerak", "gerak#2"): s.add(f'tl.fromTo("#{c}",{{x:{0 if t == "gerak" else -30}}},{{x:{-30 if t == "gerak" else -60},duration:.35,ease:"power2.inOut",immediateRender:false}},{s.L(t)});')
+    s = A.scene("klac#2", "zoom", "k"); s.plain(); s.txt("KLAC TU|_SEPARUH BERCANTUM_", 240, 165, 0.0, "slam"); i = s.el(T.clutch(True), 140, 560, 800, 500, 0.0, "cut", snd=None); s.add(f'tl.fromTo("#{i} [id$=pa]",{{x:0}},{{x:44,duration:.09,yoyo:true,repeat:{int(s.D/.09)-1},ease:"none"}},0);'); s.stamp("PANAS!", 330, 1010, 160, "panas", -5)
+    s = A.scene("cara", "check", "y"); s.plain(); s.txt("CARA|`LAGI BAIK`", 240, 165, 0.0, "slam", until="bagi"); s.txt("BAGI *JARAK* DULU", 260, 140, "bagi", "slam"); s.car("saga-snow-white", 0, 800, 400, 0.0, "cut", sweep=None, snd=False); s.car("x50-teal-bayou-green", 660, 770, 420, 0.0, "cut", sweep=None, snd=False); T.gap(s, 680, "jarak"); s.txt("BARU GERAK JAUH SIKIT", 1110, 105, "baru", "slam", cls="bx gb")
+    s = A.scene("berhenti#2", "bars", "n"); s.plain(); s.txt("BERHENTI LAMA?", 250, 150, 0.0, "slam"); s.row("1", "MASUK N", 480, "masuk", "Proton pernah nasihat", h=190, size=100, tick="tick"); s.row("2", "AUTO HOLD", 710, "auto", "Kaki tak payah tahan brek", h=190, size=100, tick="tick"); s.txt("REHAT KAKI|*REHAT GEARBOX*", 970, 120, "rehat", "slam")
+    s = A.scene("kau#3", "zoom", "k"); s.plain(); s.txt("KAU JENIS MANA?", 240, 150, 0.0, "slam"); s.bubble("MERANGKAK", 60, 490, 640, "merangkak", 110, .2); s.bubble("TUNGGU JARAK", 380, 730, 640, "tunggu", 110, .7); s.txt("JUJUR, *KOMEN!*", 1050, 140, "jujur", "slam")
+    s = A.scene("nak", "bars", "n"); s.plain(); s.txt("ADA|*SOALAN?*", 250, 210, 0.0, "slam"); s.prop("speech", 330, 760, 420, .05, "pop", idle="bob"); T.lab(s, "?", 330, 820, 420, 170, .2)
+    A.cta("x50-snow-white", "bio", tag="TANYA JE!", model="X50", form="TANYA AKU")
