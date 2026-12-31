@@ -1,5 +1,6 @@
-voice.mp3
-assets/
-cover/photo.png
 .hyperframes/
-_*.wav
+renders/*.log
+node_modules/
+renders/work-*/
+renders/.*
+__pycache__/
