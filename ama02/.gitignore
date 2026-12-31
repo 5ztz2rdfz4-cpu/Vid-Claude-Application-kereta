@@ -1,0 +1,11 @@
+# built by ama02/build.sh, _kit/cover.py and the render
+*/assets/
+*/compositions/
+*/cover/
+*/renders/
+*/index.html
+*/meta.json
+*/hyperframes.json
+*/package.json
+*/footage.json
+*/.gitignore
