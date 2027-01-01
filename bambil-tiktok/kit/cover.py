@@ -37,6 +37,8 @@ C = {  # slug part: (tag, title, objects)
  "2027-01-15": ("OWNER X50 & S70 TURBO", "DALAM JEM|*JANGAN BUAT NI*", lambda: car("x50-teal-bayou-green", 30, 880, 560, 4) + car("s70-marine-blue", 500, 800, 560, 3) + ab(330, 600, 420, tips.clutch(True).replace("%%", "cl"), -4, 2)),
  "2027-01-16": ("SIMPAN VIDEO NI", "KENA LANGGAR|*BUAT 4 BENDA NI*", lambda: car("saga-snow-white", 40, 860, 700) + pr("cam", 640, 620, 380, 8, 4) + pr("warn", 70, 620, 260, -8, 4)),
  "2027-01-17": ("TIPS LOAN", "BANK A !REJECT!|*BANK B LULUS?*", lambda: pr("bank", 60, 640, 440, -3) + pr("bank", 570, 640, 440, 3) + pr("x", 290, 920, 250, 6, 4) + pr("tick", 800, 920, 250, 6, 4)),
+ "2027-01-20": ("PROTON X50 BARU", "CAKAP MELAYU|*DIA FAHAM!*", lambda: car("x50-teal-bayou-green", 70, 840, 940) + pr("speech", 600, 570, 400, 8, 4) + ab(640, 640, 320, '<div style="font-family:Anton;font-size:74px;line-height:1.05;color:#10141B;text-align:center">BUKA<br>TINGKAP</div>', 8, 5)),
+ "2027-01-24": ("RAMAI TAK TAHU", "BUTANG NI|*JANGAN TEKAN!*", lambda: ab(300, 680, 480, '<div style="position:relative;width:480px;height:480px">' + tips.escbtn(True, 480) + "</div>", -5, 4) + pr("warn", 60, 940, 280, -8, 5) + pr("x", 740, 940, 280, 6, 5)),
  "2027-01-19": ("KERETA RAYA", "*50 HARI LAGI*|KIRA UNDUR!", lambda: car("s70-snow-white", 70, 800, 940) + pr("ketupat", 60, 640, 180, -10) + pr("ketupat", 840, 640, 180, 10)),
  "2027-01-21": ("PROTON SAGA", "SAGA 1985|*VS SEKARANG*", lambda: ab(40, 640, 620, tips.oldsaga().replace("%%", "os"), 0, 3) + car("saga-ruby-red", 380, 930, 680, 4)),
 }
