@@ -8,7 +8,7 @@ from art import K, Y, W as WH, R, B, G
 P = os.path.abspath(sys.argv[1]); RAW = open(os.path.join(P, "vo.txt")).read().strip(); T0 = json.load(open(os.path.join(P, "times.json")))
 SPOKEN = re.sub(r"\{([^|}]+)\|([^}]+)\}", r"\2", RAW).split(); assert len(SPOKEN) == len(T0), (len(SPOKEN), len(T0))
 CLIPS = json.load(open(os.path.join(P, "clips.json"))) if os.path.exists(os.path.join(P, "clips.json")) else []   # real footage (made by _kit/clip.py or by hand): [file, start, seconds, "full"?]; scene tone "c" is see-through
-TAIL = .35; OUT_D = 3.0; LIMIT = 39.7; CTA_MIN = 3.4
+TAIL = .35; OUT_D = 3.0; LIMIT = float((re.search(r"^MAXD *= *([0-9.]+)", open(os.path.join(P, "spec.py")).read(), re.M) or [0, 39.7])[1]); CTA_MIN = 3.4
 def pads(ps):  # lengthen short gaps after sentences to `ps` seconds
     ins = []; sh = 0.0; o = []
     for i, (a, b) in enumerate(T0):
@@ -24,7 +24,7 @@ for ps in (0,) if CLIPS else (.36, .33, .30, .26, .22, .18, .14, 0):
 W = []; k = 0
 for m in re.finditer(r"\{([^|}]+)\|([^}]+)\}(\S*)|(\S+)", RAW):
     n = 1 if m.group(4) else len(m.group(2).split()); W.append({"text": m.group(4) or m.group(1) + m.group(3), "eos": SPOKEN[k + n - 1][-1] in ".?!", "start": TM[k][0], "end": TM[k + n - 1][1]}); k += n
-CTA_END = round(min(LIMIT - OUT_D, max(W[-1]["end"] + TAIL, [w["start"] for w in W if w["text"].lower() == "klik"][-1] + CTA_MIN)), 3); TOTAL = round(CTA_END + OUT_D, 3); assert TOTAL <= 40, TOTAL
+CTA_END = round(min(LIMIT - OUT_D, max(W[-1]["end"] + TAIL, [w["start"] for w in W if w["text"].lower() == "klik"][-1] + CTA_MIN)), 3); TOTAL = round(CTA_END + OUT_D, 3); assert TOTAL <= min(60, LIMIT + .3), TOTAL
 key = lambda t: t.lower().strip(".,?!:;\"'")
 def widx(q, after=-1.0):  # "raya" = first time it is said after `after` (the scene start); "raya#2" = 2nd time in the whole script
     if isinstance(q, int): return q

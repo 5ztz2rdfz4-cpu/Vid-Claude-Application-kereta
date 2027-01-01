@@ -21,8 +21,8 @@ for m in re.finditer(r"\{([^|}]+)\|([^}]+)\}(\S*)|(\S+)", RAW):
     if m.group(4): W.append({"text": m.group(4), "start": TIMES0[k][0], "end": TIMES0[k][1]}); k += 1
     else:
         n = len(m.group(2).split()); W.append({"text": m.group(1) + m.group(3), "start": TIMES0[k][0], "end": TIMES0[k + n - 1][1]}); k += n
-VEND = W[-1]["end"]; CTA_END = round(VEND + 0.45, 3); TOTAL = round(CTA_END + OUTRO_D, 3); assert TOTAL <= 40, TOTAL
-SP = {}; exec(open(os.path.join(P, "spec.py")).read(), SP)
+VEND = W[-1]["end"]; CTA_END = round(VEND + 0.45, 3); TOTAL = round(CTA_END + OUTRO_D, 3)
+SP = {}; exec(open(os.path.join(P, "spec.py")).read(), SP); assert TOTAL <= min(60, SP.get("MAXD", 40)), TOTAL   # 40 s; customer reviews may set MAXD up to 60
 def run(c): subprocess.run(c, shell=True, check=True)
 def dur(f): return float(subprocess.check_output(f'ffprobe -v error -show_entries format=duration -of csv=p=0 "{f}"', shell=True))
 for d in ["compositions", "assets/audio", "assets/img", "renders"]: os.makedirs(os.path.join(P, d), exist_ok=True)
@@ -332,7 +332,7 @@ if not os.path.exists(f"{AU}/bgm.wav") or "--audio" in sys.argv:
     parts.append(x[last:]); sf.write(f"{AU}/v_pad.wav", np.concatenate(parts), sr)
     run(f'ffmpeg -nostdin -loglevel error -y -i "{AU}/v_pad.wav" -af "highpass=f=75,equalizer=f=3200:t=q:w=1.1:g=2.2,acompressor=threshold=-20dB:ratio=2.6:attack=6:release=120,loudnorm=I=-14.5:TP=-1.5:LRA=8" -ar 48000 -ac 2 "{AU}/voice.wav"')
     bed, off = SP.get("BGM", "ads_punchy.mp3"), SP.get("BGM_OFF", 0.0)
-    run(f'ffmpeg -nostdin -loglevel error -y -ss {off} -i "{KIT}/bgm/{bed}" -t {TOTAL} -af "acompressor=threshold=-22dB:ratio=3:attack=8:release=160,loudnorm=I=-17:TP=-2:LRA=6,afade=t=out:st={TOTAL-1.6:.2f}:d=1.6" -ar 48000 -ac 2 "{AU}/bgm_n.wav"')
+    run(f'ffmpeg -nostdin -loglevel error -y -stream_loop 1 -ss {off} -i "{KIT}/bgm/{bed}" -t {TOTAL} -af "acompressor=threshold=-22dB:ratio=3:attack=8:release=160,loudnorm=I=-17:TP=-2:LRA=6,afade=t=out:st={TOTAL-1.6:.2f}:d=1.6" -ar 48000 -ac 2 "{AU}/bgm_n.wav"')
     run(f'python3 "{KIT}/tools/duck.py" "{AU}/bgm_n.wav" "{AU}/voice.wav" "{AU}/bgm.wav" {SP.get("BGM_DB", -1.5)}')
     for f in ("v_raw.wav", "v_pad.wav", "bgm_n.wav"): os.remove(os.path.join(AU, f))
 VD = dur(f"{AU}/voice.wav"); sfx_d = {}
