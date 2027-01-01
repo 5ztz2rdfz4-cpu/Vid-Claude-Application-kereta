@@ -7,6 +7,7 @@ KIT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, KIT); impor
 from art import K, Y, W as WH, R, B, G
 P = os.path.abspath(sys.argv[1]); RAW = open(os.path.join(P, "vo.txt")).read().strip(); T0 = json.load(open(os.path.join(P, "times.json")))
 SPOKEN = re.sub(r"\{([^|}]+)\|([^}]+)\}", r"\2", RAW).split(); assert len(SPOKEN) == len(T0), (len(SPOKEN), len(T0))
+CLIPS = json.load(open(os.path.join(P, "clips.json"))) if os.path.exists(os.path.join(P, "clips.json")) else []   # real footage (made by _kit/clip.py or by hand): [file, start, seconds, "full"?]; scene tone "c" is see-through
 TAIL = .35; OUT_D = 3.0; LIMIT = 39.7; CTA_MIN = 3.4
 def pads(ps):  # lengthen short gaps after sentences to `ps` seconds
     ins = []; sh = 0.0; o = []
@@ -16,7 +17,7 @@ def pads(ps):  # lengthen short gaps after sentences to `ps` seconds
             g = T0[i + 1][0] - b
             if g < ps: ins.append((round(b + g / 2, 3), round(ps - g, 3))); sh += ps - g
     return ins, o
-for ps in (.36, .33, .30, .26, .22, .18, .14, 0):
+for ps in (0,) if CLIPS else (.36, .33, .30, .26, .22, .18, .14, 0):
     INSERTS, TM = pads(ps)
     kl = [i for i, q in enumerate(SPOKEN) if q.lower().strip(".,?!") == "klik"]   # BB_CTA=2.8 asks for that many seconds of call to action, taken from the pauses
     if max(TM[-1][1] + TAIL, (TM[kl[-1]][0] if kl else 0) + float(os.environ.get("BB_CTA", 0))) + OUT_D <= LIMIT: break
@@ -209,7 +210,7 @@ for n, s in enumerate(SCN):
     if n and s.tr in TRI: a, b, d = TRI[s.tr]; s.ft(f"#{s.id}-wrap", a, b, d, 0)
     if nx in TRI: s.to(f"#{s.id}-wrap", {"whip": "x:-1000", "whipl": "x:1000", "zoom": "scale:1.4", "drop": "y:900"}[nx], .13, s.D - .13, "power2.in")
     s.ft(f"#{s.id}-drf", "scale:1", f"scale:{1+min(.035, s.D*.011):.3f}", s.D, 0, "none")
-    comp(s.id, f'<div class="sr {"lt" if s.lt else "dk"}{" wt" if s.tone == "w" else ""}" id="{s.id}-wrap" style="background:{art.TN[s.tone]["sky"]}"><div class="cam" id="{s.id}-cam"><div class="cam" id="{s.id}-drf">\n' + "\n".join(s.bg + s.h) + "\n</div></div></div>", "\n".join(s.tw)); SFX += s.sfx
+    comp(s.id, f'<div class="sr {"lt" if s.lt else "dk"}{" wt" if s.tone == "w" else ""}" id="{s.id}-wrap" style="background:{"transparent" if s.tone == "c" else art.TN[s.tone]["sky"]}"><div class="cam" id="{s.id}-cam"><div class="cam" id="{s.id}-drf">\n' + "\n".join(s.bg + s.h) + "\n</div></div></div>", "\n".join(s.tw)); SFX += s.sfx
 # ---------- overlay: progress bar, brand tag, small print, transitions ----------
 shutil.copy(os.path.join(KIT, "logo_s.png"), os.path.join(P, "assets/img")); shutil.copy(os.path.join(KIT, "logo.png"), os.path.join(P, "assets/img")); hs = SCN[1].s0
 ov = f'<div class="ab" style="left:0;top:0;width:1080px;height:16px;background:rgba(0,0,0,.35);z-index:50"></div><div class="ab" id="ov-pb" style="left:0;top:0;width:1080px;height:16px;background:{Y};transform-origin:0 50%;z-index:51"></div><div class="ab" id="ov-hd" style="left:60px;top:136px;display:flex;align-items:center;gap:14px;background:{K};border-radius:60px;padding:6px 28px 6px 6px;border:4px solid #fff;z-index:40"><img src="assets/img/logo_s.png" width="74" height="74" alt=""/><div style="font-family:Anton;font-size:31px;line-height:1.1;transform:skewX(-8deg);text-transform:uppercase"><span style="color:#fff">Bam Bil</span><br/><span style="color:{Y};font-size:24px">Jual Proton</span></div></div>'
@@ -248,7 +249,9 @@ for gi, g in enumerate(groups):
     st = max(0.0, g[0]["start"] - .06); nx = groups[gi + 1][0]["start"] - .06 if gi + 1 < len(groups) else CTA_END; en = min(nx, g[-1]["end"] + .8); tx = [H.escape(w["text"].rstrip(",.;:").upper()) for w in g]; lt = [q for q in SCN if q.s0 <= g[0]["start"] + .05][-1].lt; fs = min(72, 860 / (_M.getlength(" ".join(tx)) / 200 + .22 * len(tx))); co += f'<div class="ab" id="cg{gi}" style="left:90px;top:1318px;width:900px;text-align:center;font-weight:900;font-size:{fs:.0f}px;line-height:1.25;white-space:nowrap;visibility:hidden">' + "".join(f'<span style="position:relative;display:inline-block;margin:0 .11em;padding:0 .13em"><span style="color:{Y if not lt and (key(w["text"]) in HOT or w["text"].startswith("RM")) else "#fff"};-webkit-text-stroke:14px {K};paint-order:stroke fill">{x}</span><span id="cg{gi}w{wi}" style="position:absolute;inset:0;background:{K if lt else Y};color:{Y if lt else K};border-radius:.2em;opacity:0;text-align:center">{x}</span></span>' for wi, (w, x) in enumerate(zip(g, tx))) + "</div>"
     cj.append(f'tl.set("#cg{gi}",{{visibility:"visible"}},{st:.3f});tl.fromTo("#cg{gi}",{{scale:.86}},{{scale:1,duration:.14,ease:"back.out(2)"}},{st:.3f});tl.set("#cg{gi}",{{visibility:"hidden"}},{en:.3f});')
     for wi, w in enumerate(g): e = g[wi + 1]["start"] if wi + 1 < len(g) else en; cj.append(f'tl.set("#cg{gi}w{wi}",{{opacity:1}},{w["start"]:.3f});tl.set("#cg{gi}w{wi}",{{opacity:0}},{e:.3f});tl.fromTo("#cg{gi}w{wi}",{{scale:1}},{{scale:1.08,duration:.1,ease:"power2.out",immediateRender:false}},{w["start"]:.3f});')
+if not SP.get("CAPS", True): co, cj = "", []
 comp("captions", co, "\n".join(cj))
+if CLIPS: BD = Scene("bgc", 0.0, CTA_END, "", "k"); BD.plain(); comp("bgc", f'<div class="sr dk" style="background:{art.TN["k"]["sky"]}">' + "\n".join(BD.bg + BD.h) + "</div>", "\n".join(BD.tw))
 # ---------- audio ----------
 AU = os.path.join(P, "assets/audio")
 if not os.path.exists(f"{AU}/bgm.wav") or "--audio" in sys.argv:
@@ -256,6 +259,7 @@ if not os.path.exists(f"{AU}/bgm.wav") or "--audio" in sys.argv:
     run(f'ffmpeg -nostdin -loglevel error -y -i "{P}/voice.mp3" -ar 48000 -ac 1 "{AU}/v_raw.wav"'); x, sr = sf.read(f"{AU}/v_raw.wav"); parts = []; last = 0
     for at, d in INSERTS: c = int(at * sr); parts += [x[last:c], np.zeros(int(d * sr))]; last = c
     parts.append(x[last:]); sf.write(f"{AU}/v_pad.wav", np.concatenate(parts), sr); run(f'ffmpeg -nostdin -loglevel error -y -i "{AU}/v_pad.wav" -af "highpass=f=75,equalizer=f=3200:t=q:w=1.1:g=2.2,acompressor=threshold=-20dB:ratio=2.6:attack=6:release=120,loudnorm=I=-14.5:TP=-1.5:LRA=8" -ar 48000 -ac 2 "{AU}/voice.wav"')
+    if SP.get("SILENT"): run(f'ffmpeg -nostdin -loglevel error -y -f lavfi -i anullsrc=r=48000:cl=stereo -t {CTA_END} "{AU}/voice.wav"')
     run(f'ffmpeg -nostdin -loglevel error -y -stream_loop 1 -i "{KIT}/bgm/{SP.get("BGM","punchy")}.mp3" -t {TOTAL} -af "acompressor=threshold=-22dB:ratio=3:attack=8:release=160,loudnorm=I=-17:TP=-2:LRA=6,afade=t=out:st={TOTAL-1.4:.2f}:d=1.4" -ar 48000 -ac 2 "{AU}/bgm_n.wav"'); run(f'python3 "{KIT}/duck.py" "{AU}/bgm_n.wav" "{AU}/voice.wav" "{AU}/bgm.wav" {SP.get("BGM_DB", -2.0)}')
     for f in ("v_raw.wav", "v_pad.wav", "bgm_n.wav"): os.remove(os.path.join(AU, f))
 VD = dur(f"{AU}/voice.wav"); sfd = {}; tracks = {}; aud = []; lastn = {}
@@ -263,7 +267,8 @@ for k, (n, t, v, kw) in enumerate(sorted(SFX, key=lambda x: x[1])):
     if t < 0 or t > TOTAL - .1 or t - lastn.get(n, -9) < .07: continue
     sfd.setdefault(n, None); sfd[n] = sfd[n] or dur(f"{KIT}/sfx/{n}.mp3"); lastn[n] = t; d = min(kw.get("dur", sfd[n]), TOTAL - t); tr = next(q for q in range(12, 70) if tracks.get(q, -1) <= t); tracks[tr] = t + d + .01; aud.append(f'<audio id="sfx-{k:03d}-{n}" class="clip" src="assets/sfx/{n}.mp3" data-start="{t:.3f}" data-duration="{d:.3f}" data-track-index="{tr}" data-volume="{v}"' + (f' data-fade-out="{kw["fo"]}"' if "fo" in kw else "") + "></audio>")
 def cm(cid, s, d, tr, z, kind="graphics"): return f'<div id="{cid}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{s:.3f}" data-duration="{d:.3f}" data-track-index="{tr}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="position:absolute;inset:0;z-index:{z}"></div>'
-rows = [cm(s.id, s.s0, s.D, 1, 3) for s in SCN] + [cm("outro", CTA_END, OUT_D, 1, 6), cm("over", 0, CTA_END, 2, 4), cm("captions", 0, CTA_END, 3, 5, "captions"), f'<audio id="voice" class="clip" src="assets/audio/voice.wav" data-start="0.000" data-duration="{min(VD, TOTAL):.3f}" data-track-index="10" data-volume="1"></audio>', f'<audio id="bgm" class="clip" src="assets/audio/bgm.wav" data-start="0.000" data-duration="{TOTAL:.3f}" data-track-index="11" data-volume="1" data-timeline-role="music"></audio>']
+CS = {0: "left:70px;top:250px;width:940px;height:890px;border-radius:38px;border:12px solid #fff;box-shadow:14px 16px 0 rgba(0,0,0,.4)", 1: "left:0;top:0;width:1080px;height:1920px"}
+rows = ([cm("bgc", 0, CTA_END, 4, 1)] if CLIPS else []) + [f'<video id="cl{j}" src="{f}" data-start="{t:.3f}" data-duration="{min(d, CTA_END - t):.3f}" data-media-start="0" data-track-index="{5 + j % 2}" muted playsinline style="position:absolute;{CS[len(x)]};object-fit:cover;z-index:2"></video>' for j, (f, t, d, *x) in enumerate(CLIPS)] + [cm(s.id, s.s0, s.D, 1, 3) for s in SCN] + [cm("outro", CTA_END, OUT_D, 1, 6), cm("over", 0, CTA_END, 2, 4), cm("captions", 0, CTA_END, 3, 5, "captions"), f'<audio id="voice" class="clip" src="assets/audio/voice.wav" data-start="0.000" data-duration="{min(VD, TOTAL):.3f}" data-track-index="10" data-volume="1"></audio>', f'<audio id="bgm" class="clip" src="assets/audio/bgm.wav" data-start="0.000" data-duration="{TOTAL:.3f}" data-track-index="11" data-volume="1" data-timeline-role="music"></audio>']
 NL = "\n"; open(os.path.join(P, "index.html"), "w").write(f'<!doctype html>\n<html lang="ms">\n<head>\n<meta charset="UTF-8"/>\n<meta name="viewport" content="width=1080, height=1920"/>\n<script src="assets/gsap.min.js"></script>\n<style>\n{open(os.path.join(KIT, "bb.css")).read()}</style>\n</head>\n<body>\n<div id="root" data-composition-id="main" data-start="0.000" data-duration="{TOTAL:.3f}" data-width="1080" data-height="1920">\n{NL.join(rows + aud)}\n</div>\n<script>window.__timelines=window.__timelines||{{}};window.__timelines["main"]=gsap.timeline({{paused:true}});</script>\n</body>\n</html>\n')
 json.dump({"id": os.path.basename(P), "name": os.path.basename(P)}, open(os.path.join(P, "meta.json"), "w"))
 print(f"OK {os.path.basename(P)} total={TOTAL}s pause={ps} " + " ".join(f"{s.id}@{s.s0:.2f}+{s.D:.2f}" for s in SCN) + f" sfx={len(aud)}")

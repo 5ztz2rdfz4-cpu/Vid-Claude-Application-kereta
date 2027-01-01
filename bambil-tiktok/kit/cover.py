@@ -11,6 +11,7 @@ def who(k, x, y, h, a="down", b="down", m="smile", z=2): n[0] += 1; w = round(h 
 def car(c, x, y, w, z=3, rot=0): return ab(x, y, w, f'<img src="file://{KIT}/stk/{c}.webp" style="position:relative;width:100%;display:block"/>', rot, z)
 def baby(x, y, w, z=4): return ab(x, y, w, art.stick(art.baby(), (0, 0, 200, 220), "bb", w, round(w * 1.1)), 0, z)
 def cloth(x, y, w, z=3): return ab(x, y, w, art.stick(art.cover_car(), (0, 0, 600, 300), "cc", w, w // 2), 0, z)
+def photo(d, x=90, y=590, w=900, h=660, rot=-2, pos="50% 30%"): import glob; f = glob.glob(f"{V}/{d}*/cover/photo.*")[0]; return ab(x, y, w, f'<img src="file://{f}" style="display:block;width:{w}px;height:{h}px;object-fit:cover;object-position:{pos};border-radius:34px;border:14px solid #fff;box-shadow:16px 18px 0 rgba(0,0,0,.35)"/>', rot, 3)
 C = {  # slug part: (tag, title, objects)
  "2026-12-24": ("KERETA RAYA", "*76 HARI*|LAGI RAYA!", lambda: car("saga-ruby-red", 70, 760, 940) + pr("ketupat", 60, 660, 170, -10) + pr("ketupat", 850, 660, 170, 10)),
  "2026-12-25": ("BERITA PROTON", "SETIAP *6 MINIT*|1 SAGA TERJUAL", lambda: pr("clock6", 70, 620, 560) + car("saga-marine-blue", 450, 930, 590)),
@@ -23,6 +24,9 @@ C = {  # slug part: (tag, title, objects)
  "2027-01-01": ("AZAM 2027", "TAHUN NI|*BELI KERETA!*", lambda: who("dude", 110, 610, 690, "up", "up") + pr("key", 440, 700, 560, -18)),
  "2027-01-02": ("BERITA PROTON", "AMA02|*BERAPA HARGA?*", lambda: car("ama02", 50, 720, 980) + pr("q", 60, 600, 210, -12, 4) + pr("q", 820, 600, 210, 12, 4)),
  "2027-01-09": ("TIPS KERETA", "LAMPU NI|*BERHENTI ATAU JALAN?*", lambda: ab(60, 640, 440, tile("enjin", tips.YL, 440), -5) + ab(580, 640, 440, tile("suhu", tips.RD, 440), 5)),
+ "2027-01-10": ("DELIVERY", "JUMPA KAT *TIKTOK*|SEKARANG *PEGANG KUNCI*", lambda: photo("2027-01-10") + pr("key", 760, 1000, 260, -14, 5)),
+ "2027-01-18": ("DELIVERY", "*S70 FLAGSHIP X*|TAK PAYAH CAKAP", lambda: photo("2027-01-18", rot=0, pos="50% 20%")),
+ "2027-01-23": ("CERITA CUSTOMER", "*TENGAH SCROLL*|DIA TEKAN SATU BUTANG", lambda: photo("2027-01-23", rot=2, pos="50% 0%") + pr("hand", 780, 1000, 240, -8, 5)),
  "2027-01-11": ("TIPS LOAN", "SEBELUM SIGN|*TANYA 1 SOALAN NI*", lambda: who("dude", 90, 610, 690, "down", "think", "o") + pr("docs", 430, 660, 480, 4) + pr("q", 780, 600, 260, 12, 4)),
  "2027-01-13": ("TIPS KERETA", "TAYAR KAU|*LAHIR TAHUN BILA?*", lambda: ab(0, 640, 1080, tips.tyre("3522", True).replace("%%", "ty"))),
  "2027-01-14": ("TIPS LOAN", "DOKUMEN LOAN|*KAU KUMPULAN MANA?*", lambda: pr("docs", 320, 600, 440) + "".join(ab(100 + j * 310, 1010, 250, f'<div style="background:#10141B;border:10px solid #fff;border-radius:36px;font-size:170px;line-height:200px;text-align:center;color:#FFC629">{j+1}</div>', (-5, 0, 5)[j], 4) for j in range(3))),
