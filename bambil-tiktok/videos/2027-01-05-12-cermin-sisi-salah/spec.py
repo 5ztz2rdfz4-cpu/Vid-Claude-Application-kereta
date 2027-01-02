@@ -1,0 +1,16 @@
+import tips as T, noon as N
+BGM = "curious"
+HOT = ["cermin", "salah", "banyak", "takkan", "sebelah", "betul", "rapatkan", "keluar", "sikit", "kiri", "tengah", "toleh", "hantar"]
+NOTE = [("tengok", "cara", "Ilustrasi cermin kanan."), ("cara", "hantar", "Kaedah SAE. Laras masa kereta berhenti. Tetap toleh sebelum tukar lorong.")]
+def build(A):
+    def slide(s, i, sel, a, b, at, d=.5): s.add(f'tl.fromTo("#{i} [id$={sel}]",{{x:{a}}},{{x:{b},duration:{d},ease:"power2.inOut",immediateRender:false}},{s.L(at):.3f});')
+    s = A.scene(tone="y"); s.plain(); s.txt("CERMIN KAU|`MACAM NI?`", 236, 175, 0.0, "now"); s.el(N.mirror(.46), 130, 640, 820, 574, 0.0, "cut", snd=None, idle="bob"); T.f0(s); s.stamp("SALAH!", 330, 840, 190, "salah", -9)
+    s = A.scene("kereta#2", "bars", "k"); s.plain(); s.txt("BADAN KERETA *SENDIRI?*", 250, 120, 0.0, "slam"); s.car("saga-ruby-red", 110, 560, 860, .05, "left"); s.txt("DIA TAKKAN|!POTONG KAU!", 980, 130, "takkan", "slam")
+    s = A.scene("yang", "whip", "n"); s.plain(); s.txt("KENA NAMPAK NI:", 250, 140, 0.0, "slam"); i = s.el(N.mirror(.06), 130, 500, 820, 574, 0.0, "pop", snd=None); s.add(f'tl.fromTo("#{i} [id$=nb]",{{scale:.55,x:120,y:60,svgOrigin:"495 320"}},{{scale:1.15,x:0,y:0,duration:{max(.6,s.D-.4):.2f},ease:"power1.in"}},.2);'); s.txt("LORONG SEBELAH", 1110, 135, "lorong", "slam", cls="bx yb")
+    s = A.scene("cara", "check", "y"); s.plain(); s.txt("CARA|`BETUL`", 240, 200, 0.0, "slam", until="rapatkan"); s.txt("1. KEPALA KE|`TINGKAP KANAN`", 240, 150, "rapatkan", "slam"); s.who("dude", 300, 660, 630, 0.0, "up", "hold", "hold", "o"); s.el(f'<div style="position:absolute;inset:0;background:#BFE0F2;opacity:.75;border:14px solid #10141B;border-radius:30px"></div>', 620, 670, 260, 520, 0.0, "cut", snd=None, z=6)
+    h = s.h; s.add(f'tl.to("#{s.id}-4b",{{rotation:9,x:60,duration:.4,ease:"back.out(1.5)"}},{s.L("kepala"):.3f});')
+    s = A.scene("tolak", "whip", "k"); s.plain(); s.txt("2. TOLAK *KELUAR*", 250, 145, 0.0, "slam", until="nampak"); s.txt("NAMPAK ~SIKIT JE~", 250, 145, "nampak", "slam"); i = s.el(N.mirror(.44), 130, 500, 820, 574, 0.0, "cut", snd=None); slide(s, i, "bd", 0, -235, "keluar", 1.0); s.txt("BARU NAMPAK DIA", 1110, 115, "sikit", "pop", cls="bx gb")
+    s = A.scene("cermin#3", "bars", "n"); s.plain(); s.txt("3. CERMIN *KIRI*", 250, 150, 0.0, "slam"); s.el('<div style="transform:scaleX(-1);width:100%;height:100%">' + N.mirror(.06) + "</div>", 190, 480, 700, 490, 0.0, "left", snd=None); s.txt("KEPALA KE TENGAH", 1010, 110, "condongkan", "pop", cls="bx yb"); s.txt("BUAT BENDA SAMA", 1150, 90, "buat", "pop")
+    s = A.scene("titik", "zoom", "k"); s.plain(); s.txt("TITIK BUTA|~LAGI KECIL~", 240, 165, 0.0, "slam", until="tapi"); s.txt("TAPI TETAP|!TOLEH!", 240, 190, "tapi", "slam"); s.who("dude", 120, 690, 600, 0.0, "up", "down", "down", "smile", act="shake"); s.prop("warn", 560, 720, 420, "tapi", "slam", idle="pulse")
+    s = A.scene("hantar", "check", "y"); s.plain(); s.txt("HANTAR KAT|`KAWAN KAU`", 240, 170, 0.0, "slam"); N.phone(s, 90, 620, 480, "CERMIN KAU TU..."); s.who("blue", 580, 660, 620, .15, "up", "up", "down", "o", act="shake"); s.stamp("CERMIN SALAH", 190, 1120, 110, "dia", -4)
+    A.cta("saga-ruby-red", "bio", tag="TANYA JE!", model="Saga", form="TANYA AKU")

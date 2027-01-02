@@ -1,0 +1,17 @@
+import tips as T, noon as N
+BGM = "punchy"
+HOT = ["auto", "kiri", "kanan", "jangan", "terkejut", "serentak", "sekali", "rehat", "lampu", "haus", "betul", "je", "tepi", "jujur", "komen"]
+NOTE = [("kereta", "nak", "Panduan umum kereta auto. Pemandu OKU dengan kereta diubah suai: ikut latihan & kelulusan.")]
+def build(A):
+    def press(s, i, sel, at, n=1, d=.14): s.add(f'tl.fromTo("#{i} [id$={sel}]",{{y:0}},{{y:-46,duration:{d},yoyo:true,repeat:{2*n-1},ease:"power2.out",immediateRender:false}},{s.L(at):.3f});')
+    s = A.scene(tone="r"); s.plain(); s.txt("KERETA AUTO|_DUA KAKI?_", 236, 185, 0.0, "now"); i = s.el(N.pedals(), 160, 600, 760, 684, 0.0, "cut", snd=None); T.f0(s); press(s, i, "fl", "kiri"); press(s, i, "fr", "kanan"); s.stamp("JANGAN!", 250, 830, 210, "jangan", -8)
+    s = A.scene("bila", "zoom", "k"); s.plain(); s.txt("BILA *TERKEJUT...*", 250, 150, 0.0, "slam", until="dua-dua"); s.txt("!DUA-DUA! TEKAN", 250, 150, "dua-dua", "slam"); i = s.el(N.pedals(glow="ba"), 190, 500, 700, 630, 0.0, "pop", snd=None); press(s, i, "fl", "dua-dua", 4); press(s, i, "fr", "dua-dua", 4); s.shake("serentak", 14); s.txt("SERENTAK!", 1130, 130, "serentak", "slam", cls="bx rb")
+    s = A.scene("brek#2", "cut", "r"); s.plain(); s.txt("BREK + MINYAK|_SEKALI JALAN_", 240, 165, 0.0, "slam"); s.car("saga-snow-white", 110, 720, 860, .05, "left", rumble=True); s.prop("warn", 720, 590, 260, "sekali", "slam", idle="pulse", z=8)
+    s = A.scene("kaki#4", "bars", "n"); s.plain(); s.txt("KAKI KIRI *REHAT*|ATAS BREK", 240, 150, 0.0, "slam"); s.el(N.pedals(right=False, glow="b"), 200, 560, 680, 612, .05, "pop", snd=None, idle="bob"); s.stamp("SIKIT JE PUN KIRA", 150, 1130, 100, "atas", -4)
+    s = A.scene("lampu", "whip", "k"); s.env("road", drive=420); s.txt("LAMPU BREK|*NYALA SEPANJANG JALAN*", 240, 150, 0.0, "slam", until="orang"); s.txt("ORANG BELAKANG|*KELIRU*", 240, 165, "orang", "slam"); s.car("saga-snow-white", 90, 780, 760, 0.0, "cut", rumble=True, sweep=None, snd=False)
+    k = s.el('<div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,#FF3B30,rgba(255,59,48,.55) 45%,transparent)"></div>', -10, 830, 260, 260, 0.0, "cut", snd=None, z=8, idle="pulse"); s.bubble("DIA BREK KE TAK?", 300, 620, 720, "tak", 90, .2)
+    s = A.scene("brek#5", "zoom", "r"); s.plain(); s.txt("BREK PUN|_CEPAT HAUS_", 240, 190, 0.0, "slam"); s.el(N.caliper(), 290, 690, 520, 520, .05, "pop", snd=None, idle="jit")
+    s = A.scene("cara", "check", "y"); s.plain(); s.txt("CARA *BETUL:*", 250, 150, 0.0, "slam", until="kaki"); s.txt("`KAKI KANAN JE`", 250, 150, "kaki", "slam"); i = s.el(N.pedals(left=False), 190, 500, 700, 630, 0.0, "pop", snd=None); t = s.L("kanan"); s.add(f'tl.fromTo("#{i} [id$=fr]",{{x:0}},{{x:-380,duration:.45,ease:"power2.inOut",yoyo:true,repeat:{max(1,int((s.D-t)/.45)-1)},immediateRender:false}},{t:.3f});'); s.txt("KAKI KIRI: LETAK TEPI", 1140, 105, "kiri", "pop", cls="bx gb")
+    s = A.scene("jujur", "whip", "w"); s.plain(); s.txt("JUJUR, *KAKI MANA?*", 250, 130, 0.0, "slam"); s.bubble("KANAN JE", 60, 490, 600, .3, 120, .2); s.bubble("DUA-DUA...", 420, 730, 600, .6, 120, .7); s.stamp("KOMEN!", 330, 1060, 150, "komen", -5)
+    s = A.scene("nak", "bars", "n"); s.plain(); s.txt("ADA|*SOALAN?*", 250, 210, 0.0, "slam"); s.prop("speech", 330, 760, 420, .05, "pop", idle="bob"); T.lab(s, "?", 330, 820, 420, 170, .2)
+    A.cta("s70-marine-blue", "bio", tag="TANYA JE!", model="S70", form="TANYA AKU")

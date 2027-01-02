@@ -1,0 +1,14 @@
+import tips as T, noon as N
+BGM = "punchy"
+HOT = ["kaki", "relaks", "turunkan", "airbag", "meletup", "tiga", "ratus", "lutut", "muka", "takkan", "kelip", "betul", "bawah", "belt", "tag"]
+NOTE = [("kaki", "kau", "Ilustrasi sahaja. Laju airbag ikut kereta, anggaran laporan media."), ("kau", "tag", "Rujuk buku manual kereta kau untuk kedudukan duduk yang selamat.")]
+def build(A):
+    s = A.scene(tone="r"); s.plain(); s.txt("KAKI ATAS|_DASHBOARD_", 236, 185, 0.0, "now"); i = s.el(N.legs(), 60, 610, 960, 690, 0.0, "cut", snd=None); T.f0(s); s.add(f'tl.fromTo("#{i} [id$=lg]",{{y:0}},{{y:-14,duration:.3,yoyo:true,repeat:{int(s.D/.3)},ease:"sine.inOut"}},0);'); s.stamp("TURUNKAN!", 190, 820, 190, "turunkan", -8)
+    s = A.scene("sebab", "bars", "k"); s.plain(); s.txt("DALAM TU ADA|*AIRBAG*", 240, 170, 0.0, "slam"); s.el(N.legs(False), 90, 640, 900, 620, 0.0, "pop", snd=None); s.prop("airbag", 390, 760, 300, "airbag", "slam", idle="pulse", z=8)
+    s = A.scene("bila", "zoom", "r"); s.plain(); s.txt("BILA MELETUP...", 250, 140, 0.0, "slam"); i = s.el(N.blast(), 140, 420, 800, 600, "meletup", "slam", idle="jit"); s.shake("meletup", 22); s.flash("meletup", .8); s.odo("300", 1050, 200, "tiga", .8, pre="", suf="KM/J")
+    s = A.scene("lutut", "whip", "k"); s.plain(); s.txt("LUTUT KAU", 250, 170, 0.0, "slam"); s.who("girl", 300, 560, 700, 0.0, "up", "up", "up", "o", act="shake"); s.prop("excl", 90, 640, 240, "terus", "slam", idle="pulse"); s.prop("excl", 760, 640, 240, "terus", "slam", idle="pulse"); s.txt("KE MUKA SENDIRI", 1130, 125, "muka", "slam", cls="bx rb")
+    s = A.scene("kau#2", "check", "y"); s.plain(); s.txt("KAU *TAK SEMPAT*|TARIK KAKI", 240, 155, 0.0, "slam", until="semua"); s.txt("LAGI LAJU DARI|`KELIP MATA`", 240, 155, "semua", "slam"); s.prop("clock", 290, 660, 500, .05, "pop"); s.stamp("ZAPP!", 360, 1090, 150, "kelip", -6)
+    s = A.scene("airbag#2", "bars", "n"); s.plain(); s.txt("DUDUK *BETUL:*", 250, 160, 0.0, "slam"); s.slots([480, 710, 940], h=190); s.row("1", "KAKI BAWAH", 480, "bawah", "Dua-dua kat lantai", h=190, size=104, tick="tick"); s.row("2", "SEAT BELT", 710, "seat", "Atas pinggul, bukan perut", h=190, size=104, tick="tick"); s.row("3", "BADAN SANDAR", 940, "badan", "Jangan dekat sangat", h=190, size=104, tick="tick")
+    s = A.scene("tag", "whip", "y"); s.plain(); s.txt("TAG ORANG|`YANG SELALU BUAT`", 240, 165, 0.0, "slam"); s.who("girl", 130, 650, 630, .05, "up", "point", "down", "smile"); N.phone(s, 540, 660, 450, "NI KAU KAN?!", .1); s.txt("KAU TAHU SIAPA", 1150, 105, "tahu", "pop", cls="bx rb")
+    s = A.scene("nak", "bars", "n"); s.plain(); s.txt("ADA|*SOALAN?*", 250, 210, 0.0, "slam"); s.prop("speech", 330, 760, 420, .05, "pop", idle="bob"); T.lab(s, "?", 330, 820, 420, 170, .2)
+    A.cta("x50-teal-bayou-green", "bio", tag="TANYA JE!", model="X50", form="TANYA AKU")

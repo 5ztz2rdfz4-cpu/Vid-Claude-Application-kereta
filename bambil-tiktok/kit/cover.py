@@ -1,6 +1,6 @@
 # Uniform Bam Bil covers, 1080x1440 (3:4 profile grid). Usage: python3 bambil/kit/cover.py [slug-part ...]   -> bambil/videos/<slug>/cover.jpg
 import sys, os, re, json, html, subprocess, tempfile
-KIT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, KIT); import art, tips
+KIT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, KIT); import art, tips, noon
 def tile(k, c, z): return f'<div style="position:relative;width:{z}px;height:{z}px">{tips.lamp(k, c, z)}</div>'
 from PIL import Image, ImageFont
 V = os.path.join(os.path.dirname(KIT), "videos"); CH = json.load(open(KIT + "/stk/h.json")); F = ImageFont.truetype(KIT + "/fonts/Anton.ttf", 200); n = [0]
@@ -12,6 +12,8 @@ def car(c, x, y, w, z=3, rot=0): return ab(x, y, w, f'<img src="file://{KIT}/stk
 def baby(x, y, w, z=4): return ab(x, y, w, art.stick(art.baby(), (0, 0, 200, 220), "bb", w, round(w * 1.1)), 0, z)
 def cloth(x, y, w, z=3): return ab(x, y, w, art.stick(art.cover_car(), (0, 0, 600, 300), "cc", w, w // 2), 0, z)
 def photo(d, x=90, y=590, w=900, h=660, rot=-2, pos="50% 30%"): import glob; f = glob.glob(f"{V}/{d}*/cover/photo.*")[0]; return ab(x, y, w, f'<img src="file://{f}" style="display:block;width:{w}px;height:{h}px;object-fit:cover;object-position:{pos};border-radius:34px;border:14px solid #fff;box-shadow:16px 18px 0 rgba(0,0,0,.35)"/>', rot, 3)
+def svg(x, y, w, inner, vw, vh, rot=0, z=3): n[0] += 1; return ab(x, y, w, f'<div style="height:{w * vh // vw}px">' + inner.replace('%%', f'v{n[0]}') + '</div>', rot, z)
+def hrt(x, y, w, k, rot): return pr('heart', x, y, w, rot, 2) + pr(k, x + w * .27, y + w * .22, round(w * .46), rot, 3)
 C = {  # slug part: (tag, title, objects)
  "2026-12-24": ("KERETA RAYA", "*76 HARI*|LAGI RAYA!", lambda: car("saga-ruby-red", 70, 760, 940) + pr("ketupat", 60, 660, 170, -10) + pr("ketupat", 850, 660, 170, 10)),
  "2026-12-25": ("BERITA PROTON", "SETIAP *6 MINIT*|1 SAGA TERJUAL", lambda: pr("clock6", 70, 620, 560) + car("saga-marine-blue", 450, 930, 590)),
@@ -41,6 +43,20 @@ C = {  # slug part: (tag, title, objects)
  "2027-01-24": ("RAMAI TAK TAHU", "BUTANG NI|*JANGAN TEKAN!*", lambda: ab(300, 680, 480, '<div style="position:relative;width:480px;height:480px">' + tips.escbtn(True, 480) + "</div>", -5, 4) + pr("warn", 60, 940, 280, -8, 5) + pr("x", 740, 940, 280, 6, 5)),
  "2027-01-19": ("KERETA RAYA", "*50 HARI LAGI*|KIRA UNDUR!", lambda: car("s70-snow-white", 70, 800, 940) + pr("ketupat", 60, 640, 180, -10) + pr("ketupat", 840, 640, 180, 10)),
  "2027-01-21": ("PROTON SAGA", "SAGA 1985|*VS SEKARANG*", lambda: ab(40, 640, 620, tips.oldsaga().replace("%%", "os"), 0, 3) + car("saga-ruby-red", 380, 930, 680, 4)),
+ "2027-01-04-12": ("BERITA PROTON", "X30 NI ADA|*DUA JANTUNG*", lambda: hrt(40, 600, 340, "fuel", -8) + hrt(700, 600, 340, "bolt", 8) + car("ama02", 60, 830, 960, 4)),
+ "2027-01-05-12": ("TIPS KERETA", "CERMIN KAU|*MACAM NI?*", lambda: svg(110, 610, 800, noon.mirror(.42), 800, 560, 0) + pr("x", 720, 890, 300, 6, 5)),
+ "2027-01-06-12": ("BERITA PROTON", "MPV PROTON|*BILA SAMPAI?*", lambda: cloth(80, 760, 920) + pr("q", 60, 600, 230, -12, 4) + pr("q", 790, 600, 230, 12, 4)),
+ "2027-01-07-12": ("SIMPAN VIDEO NI", "KAKI ATAS|!DASHBOARD?!", lambda: svg(90, 610, 900, noon.legs(True), 1000, 800, 0)),
+ "2027-01-08-12": ("BERITA PROTON", "*202,668*|PROTON TERJUAL", lambda: car("s70-marine-blue", 240, 600, 620, 3) + car("saga-ruby-red", 20, 830, 580, 4) + car("x50-teal-bayou-green", 490, 840, 580, 5)),
+ "2027-01-09-12": ("TIPS KERETA", "MENGANTUK|*MASA DRIVE?*", lambda: car("saga-snow-white", 60, 790, 920) + pr("speech", 620, 570, 400, 6, 4) + ab(675, 650, 290, '<div style="font-family:Anton;font-size:110px;line-height:1.05;color:#10141B;text-align:center">ZZZ</div>', 6, 5)),
+ "2027-01-10-12": ("TIPS LOAN", "GAJI BERAPA|*NAK BELI SAGA?*", lambda: car("saga-ruby-red", 60, 830, 940, 4) + pr("coin", 60, 610, 300, -8, 3) + pr("cash", 640, 590, 380, 10, 3)),
+ "2027-01-11-12": ("BERITA PROTON", "DIBUAT KAT SINI|*LOGO BUKAN PROTON*", lambda: pr("map", 330, 570, 430, -4) + car("x50-teal-bayou-green", 60, 800, 950)),
+ "2027-01-12-12": ("TIPS LOAN", "KAWAN MINTA|!JADI PENJAMIN!", lambda: who("red", 90, 620, 680, "wave", "point", "smile") + pr("docs", 500, 690, 480, 5) + pr("warn", 770, 600, 230, 8, 4)),
+ "2027-01-13-12": ("TIPS KERETA", "KERETA AUTO|!DUA KAKI?!", lambda: svg(210, 690, 640, noon.pedals(), 800, 720)),
+ "2027-01-14-12": ("PROTON S70", "S70 *RS*|RS TU APA?", lambda: car("s70-snow-white", 60, 770, 960) + pr("q", 800, 700, 190, 12, 2)),
+ "2027-01-15-12": ("TIPS LOAN", "ADA REKOD *CTOS*|BOLEH BELI KERETA?", lambda: pr("docs", 70, 640, 500, -5) + who("dude", 620, 600, 690, "down", "think", "o")),
+ "2027-01-16-12": ("TIPS LOAN", "LOAN KERETA|*7 KE 9 TAHUN?*", lambda: "".join(ab(x, 620, 440, f'<div style="background:{c};border:12px solid #fff;border-radius:44px;font-size:430px;line-height:560px;height:590px;text-align:center;color:#fff">{t}</div>', r, 4) for x, c, t, r in ((70, "#F43B30", "7", -5), (570, "#2F6BFF", "9", 5)))),
+ "2027-01-17-12": ("TIPS KERETA", "BREK KECEMASAN|!JANGAN PAM!!", lambda: ab(280, 620, 520, tile("abs", tips.YL, 520), -4)),
 }
 def title(t):
     ls = t.split("|"); mk = lambda q: re.sub(r"!(.+?)!(?=$|!| )", r'<span class="r">\1</span>', re.sub(r"\*(.+?)\*", r'<span class="y">\1</span>', html.escape(q))).replace("</span>!", "</span>"); o = ""
@@ -55,7 +71,7 @@ FT = f'<div style="position:absolute;left:0;bottom:0;width:1080px;height:128px;b
 def main():
     want = sys.argv[1:]; jobs = []; T = tempfile.mkdtemp()
     for d in sorted(os.listdir(V)):
-        k = d[:10]
+        k = d[:13] if re.match(r"\d{4}-\d\d-\d\d-12-", d) else d[:10]  # 12pm slot folders have their own key
         if k not in C or (want and not any(w in d for w in want)): continue
         tag, tt, fn = C[k]; h = f"{T}/{k}.html"; open(h, "w").write(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style><body>{BG}<div class="g">{tag}</div><div class="t">{title(tt)}</div>{fn()}{FT}</body>'); jobs.append((h, f"{V}/{d}/cover.jpg"))
     js = "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1440}});for(const [h,o] of " + json.dumps(jobs) + "){await p.goto('file://'+h);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(120);await p.screenshot({path:o,type:'jpeg',quality:93});}await b.close()})()"
